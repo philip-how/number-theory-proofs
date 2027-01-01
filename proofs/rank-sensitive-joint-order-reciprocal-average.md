@@ -1,5 +1,5 @@
 # Rank-k reciprocal joint-order average; actual fixed +C nonprivate mass constant 2/3
-A rank-sensitive version of the reciprocal-order average via a global collision-prime inventory. The input differs from the one-base Kim bound. Application is to the actual full nonprivate part, including when it consists entirely of simple factors in a true ordinary private singleton row. Not a general squareowner rarity theorem.
+1 January 2027, 10:00 pass. New rank-sensitive version of the reciprocal-order average via a global collision-prime inventory. This is a genuinely different input from the one-base Kim bound. Application is to the actual full nonprivate part, including when it consists entirely of simple factors in a true ordinary private singleton row. Not a general squareowner rarity theorem.
 
 ## 1. Joint exponent average for k independent fixed generators
 Let a_1,...,a_k be fixed nonzero rational numbers multiplicatively independent modulo sign (no nonzero integer vector u gives ∏a_i^{u_i}=±1), k≥1. Consider positive integers m coprime to the support primes of all generators. Let
@@ -53,7 +53,7 @@ In fact the sum over all d of reciprocal joint exponent obeys the same, and ever
 ### Application to prior actual mass theorem
 On the fixed reduced mismatch prime AP from prior proofs/fixed-shift-nonprivate-mass-totient-overlap.md, we already have M_r≡B mod r, M_r≠B, hence M_r=j r+B, j≥1. We show that for every fixed c_*<2/3, relative density-one prime rows on the same AP satisfy
     M_r> r exp(c_* B(r)).
-This improves the earlier coefficient 1/2 with exactly the same actual sieve framework and no additional conditional assumption.
+This improves the earlier coefficient1/2 with exactly the same actual sieve framework and no additional conditional assumption.
 
 Details of the reduction are recalled to make the scope exact. Put X<r≤2X, J=ceil(exp(c0 B(X))) for c_*<c0<2/3. Prior validated complementary-factor cutoff in proofs/fixed-shift-nonprivate-mass-smoothed-order-refined.md applies for every J=X^o(1): among hypothetical M_r≤XJ, discard o(X/log X) rows so every prime factor is ≤y=J^(3/2)log^4X. As in the existing totient-overlap proof, r→M_r is injective for (bounded j) M_r−B<X²; the only possible collision would give r s|M−B. Let x=XJ. The number of candidate integers X<M≤x with rad M<X^(1−η) is O(x X^(−η/2)) by summing over their large powerful part. Also by Erdős–Luca–Pomerance Theorem11, https://math.dartmouth.edu/~carlp/PDF/gcdnphin14.pdf, Σ_{m≤x}gcd(m,φ(m))=x^(1+o(1)), so all but o(X/log X) candidate M have G=gcd(rad M,φ(rad M))≤X^δ0 for any fixed δ0>0. This uses injection as before. Remove G; the remaining R=rad M/G has size ≥X^(1−η−δ0), and for every d|R, gcd(d,ord_d(A))=1 because no prime of R divides q−1 for q|rad M.
 
@@ -62,4 +62,39 @@ Choose fixed α<1−η−δ0 sufficiently near 1 so c0<α·(2/3), then c1<2/3 wi
 This excludes small M_r density-one after adjustment from X to r in dyadic interval (c0>c_* absorbs constants). Full true valuations retained in M_r; if unique repeated owner is private, this M_r is squarefree and belongs entirely to its actual simple cofactor. No statement about the unrestricted individual p² owner follows.
 
 ## Scope
-The rank-sensitive order average is independent of the owner application and applies to any fixed independent rational generators. It is an unconditional analytic catalogue result, not a proof of Artin's conjecture, individual large order, or fixed-shift squarefree infinitude. The actual nonprivate mass application uses the previously proved within the linked argument mismatch AP and smoothness reduction, not a new argument for arbitrary APs. The improvement does not force its simple factors to supply the fresh Fermat digits from the earlier symmetric-source theorem.
+The rank-sensitive order average is independent of the owner application and applies to any fixed independent rational generators. It is an unconditional analytic catalogue result, not a proof of Artin's conjecture, individual large order, or fixed-shift squarefree infinitude. The actual nonprivate mass application uses the previously validated mismatch AP and smoothness reduction, not a new argument for arbitrary APs. The improvement does not force its simple factors to supply the fresh Fermat digits from the earlier symmetric-source theorem.
+
+
+## 3. Prime-tail consequence and self-contained complementary-factor cutoff
+The inventory (1) also gives, with ρ=k/(k+1),
+    Σ_{q>Y} 1/(q D(q)) ≪_a Y^(−ρ),  Y≥2.               (3)
+For q∈[P,2P], split D(q)≤P^ρ and the rest. The former joint order dyads H≤P^ρ contain O(H^(1+1/k)/log H) primes, so Σ 1/D(q)≪P^(ρ/k) (including fixed small order). After dividing P this is O(P^(−ρ)). The latter contribute at most O(P/(P·P^ρ))=O(P^(−ρ)). Sum dyadic P. No prime-distribution input beyond the inventory is needed.
+
+For the +C application in §2, this supplies the used smoothness reduction directly, avoiding dependence on its earlier proof. With j≤2J, choose K>2 fixed and y=J^(3/2+ε) for any fixed ε>0. If a nonprivate q|M_r lies in y<q≤X/J^K, then q>j and q∤B for large X. The congruence jr+B≡0 modq fixes r modq; A^r=C modq fixes r modulo D(q)=ord_q(A); those moduli are coprime. Thus aggregate row count is
+    O(J · X/J^K + JX Σ_{q>y}1/(q D(q)))
+      = O(X J^(1−K)+X J y^(−2/3))=o(X/logX).
+If q>X/J^K, put m=M_r/q≤O(J^(K+1)), a positive integer. From M_r=jr+B and actual A^r=C modq,
+    A^(q m−B)=C^j modq,
+    A^(m−B)=C^j modq
+(the latter by Fermat), as a rational congruence if m−B<0. Its numerator is nonzero by independence and j≥1, with log height O_C(m+j+1). Thus for each m,j there are O_C((m+j+1)/log X) such large q; each determines r=(qm−B)/j uniquely. Summing gives O_C(J^(2K+3))=X^o(1)=o(X/logX). Consequently apart from o(X/logX) rows every prime factor of hypothetical small M is ≤y=X^o(1). The rest of §2 applies unchanged using this y in place of the previously cited J^(3/2)log^4X.
+
+This also makes the rank-two actual mass application independent of the previous complementary-factor sieve; the mismatch AP and classical totient-overlap input remain.
+
+## 4. Independent corollaries
+
+The rank-sensitive bound yields a [simultaneous Fermat pseudoprime count across all composite moduli](rank-dependent-simultaneous-fermat-pseudoprime-upper-bound.md) and an [actual arbitrary rational-residue divisor density-zero theorem](actual-rational-index-residue-divisor-density-zero.md). Those notes include standalone proofs and scope statements.
+
+## 5. Number-field rank extension (including Kim unit-group average)
+Let K be a fixed number field and u_1,...,u_k∈K^× multiplicatively independent modulo roots of unity, with k≥1. For nonzero integral ideals I coprime to the numerator/denominator support, define D(I) as exponent of generated finite subgroup in (O_K/I)^×. For each fixed c<k/(k+1),
+    sup_n #{I: NI≤x, D(I)=n} ≪_{K,u,c} x exp(−c B(x)),
+    Σ_{NI≤x} 1/D(I) ≪_{K,u,c} x exp(−c B(x)).
+Prime ideal support and conventions as above. If U=O_K^× has rank k≥1 and U(I)={u∈U:u≡1 modI}, then
+    Σ_{NI≤x} 1/[U:U(I)] ≪_{K,c} x exp(−c B(x)).
+Indeed choose a fixed independent unit basis modulo torsion; D(I) divides the order of its image, which in turn divides [U:U(I)]. For an imaginary quadratic field (unit rank0), this theorem makes no claim.
+
+Proof: the §1 argument applies with these explicit replacements. At a prime ideal 𝔭, the reduction is in a finite cyclic field group of size N𝔭−1; D(𝔭) is subgroup order. Choose fixed denominator ideals for u_i. For H≤D(𝔭)<2H, grid collision gives one nonzero algebraic difference ∏u_i^{v_i}−1 with |v_i|≤M=O(H^(1/k)); multiplicative independence ensures nonzero. Clear denominators by a fixed integer to power O(M), so each collision numerator has log absolute norm O_{K,u}(M) by bounding its embeddings. Every relevant 𝔭 divides one numerator. Product ideal norm log O(H^(1+1/k)); N𝔭≥D(𝔭)+1>H gives the same O(H^(1+1/k)/log H) prime ideal inventory. For Rankin on ideals, N I factors into prime-ideal norms, and the condition D(I)=n implies D(𝔭)|n for every 𝔭|I. Also D(I)≤|(O_K/I)^×|≤NI. At most [K:Q] prime ideals have a given integer norm: a prime ideal norm is a rational prime power, and above that rational prime there are at most [K:Q] primes. Thus for exact d=D(𝔭) the low-norm sum N𝔭≤d^θ is bounded by [K:Q] times the same sum over 1+jd. High norms use the inventory. The Euler product correction Σ𝔭(N𝔭)^(−2σ) is O_K(1) for σ≥3/4, by the same bounded multiplicity and convergence. The remaining divisor-sigma bound depends on the integer n≤x exactly as in §1, so the fixed exponent and harmonic sum results follow. All finite denominator-support exclusions merely remove terms.
+
+Primary comparison: Kim 2016 author PDF cited §1, Theorems 1.1 and 2.4, gives coefficient 1/2 for the unit congruence index reciprocal sum in any number field with infinite unit group, through a single infinite-order unit. The present proof exploits the full unit rank and yields every c<k/(k+1). No priority assertion without further literature review.
+
+
+AI-assisted research note. The rank extension and its applications were independently checked internally. No claim of literature priority.
