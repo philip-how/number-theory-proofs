@@ -6,6 +6,8 @@ Proofs, LaTeX sources, and Lean formalizations collected from December 2026 onwa
 
 ### Latest partial results (1 January)
 
+- **Logarithmic anchor and growing prime-power mass.** The [conditional logarithmic-anchor theorem](proofs/fixed-plusC-logarithmic-anchor-conditional-mass-screen.md) combines an exact small-prime-square screen with actual prime-row mass bounds after the specified exceptional-character deletion. The [weighted prime-power Kim theorem](proofs/prime-power-row-nonprivate-mass-weighted-kim.md) extends the nonprivate-mass lower bound to a growing menu of actual prime-power exponent rows. These are partial screens, not exclusions of unrestricted high squareowners.
+
 - **Bounded quadratic L-values on actual growing-anchor prime rows.** The [inverse-anchor theorem](proofs/plus3-growing-inverse-anchor-bounded-L.md) gives X^(1−o(1)) actual prime exponents r≤X with no square factor through log^δ X, a log-free genus-refined squarefree-kernel bound, and simultaneous near-optimal nonprivate mass and private first-power rank bounds. The [general fixed-shift version](proofs/general-inverse-anchor-bounded-L.md) handles both signs, all prime-power bases and odd composite bases, with a logarithmic loss in the remaining even composite case. It does not control arbitrary high square owners.
 
 - **High actual factorial opposite-source exclusion.** The [exact carry/cubic-elliptic theorem](proofs/factorial-high-owner-opposite-carry-cubic-elliptic.md) excludes every opposite prime congruent to ±1 modulo a true square-divisor owner P whenever P³≥(n!/|c|)/(log n)^B for fixed B. The proof uses an exact carry, moving nonsplit cubic exclusion and the established rank-zero elliptic curve 54.a2. It does not exclude the original squareowner.
