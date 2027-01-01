@@ -1,5 +1,8 @@
 # Sparse reciprocal square bank: actual simplex geometry yields many compatible ordinary owner promotions
 
+**Subsequent strengthening (1 January):** The [private native-source density obstruction](bilateral-target-native-private-density-sparse-reciprocal-bank.md) proves that the sparse reciprocal square-bank assumption here is incompatible with a sublinear-logarithmic target-native contact bank. Thus the many-source promotion consequences under those sparsity regimes are formally valid but their simultaneous hypotheses are impossible. The stronger conclusion is the direct lower bound on the actual native simple-source bank, not an unconditional repeated-owner exclusion.
+
+
 1 January 2027. This is a genuine actual-cofactor refinement of the bilateral reciprocal-part congruence and logmass theorem (03:26 pin), using the integer-product entropy mechanism of the earlier cross-base-unbounded-prime-depth-reciprocity.md §10. Its new point is to isolate the reciprocal SIMPLE sources whose base in the reciprocal family is native but whose original base is ordinary, force MANY in individual actual prime rows, and exploit height versus order to promote them simultaneously to genuine repeated owners, even retaining a preexisting actual private repeat portfolio. This gives conditional exclusions of globally bounded repeat counts/true-singleton behavior under sparse bank hypotheses. It does not exclude an individual isolated owner or prove fixed-shift squarefree infinitude.
 
 We state for a=2,c=3 and then signed generalization. Let N_r=2^r+3 at prime r∈(X,2X], r≡3mod4 (or any fixed reduced refinement). Write T=log X,U=loglog X,V=logloglog X, and
