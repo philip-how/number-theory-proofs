@@ -63,3 +63,8 @@ by the strict parameter choice. This contradicts any j≤Y at a retained row. If
 ## Scope
 
 This is for actual private first-power contacts, consequently actual ordinary/common-W squareowners, not merely formal order candidates. It is stronger in direction breadth than fixed-slope shifted-prime divisor estimates, because both signed coefficients grow. It does not exclude arbitrary high f, arbitrary polynomial-length directions (including the Minkowski direction O(√f)), nonprivate owners or fixed-shift nonsquarefreeness. The source inventory and weighted sieve are unconditional classical inputs; no ABC or conjectured Wieferich sparsity.
+
+
+## Actual quadratic-height corridor corollary
+
+In the retained near-critical rows of the theorem write T=(p−1)/r, so f|T. For every integer A0≥1, 1≤B0≤H and 1≤J≤Y with J|A0 T, one has |A0 T/J−B0 r|>H. Otherwise the signed direction a=A0 T/J−B0 r, b=B0 is in the prescribed menu and nonzero. But f|J(a+rb), so f/gcd(f,a+rb)|J≤Y, contrary to (2). Equivalently the actual prime cannot satisfy |A0(p−1)−J B0 r²|≤J r H whenever J|A0 T in this parameter range. In particular J=1 gives all simultaneous small-numerator rational quadratic corridors, and every divisor J≤Y of T gives the corresponding quotient restriction. This is a genuine actual prime-height constraint, not a claim that every prime lies in one of these corridors.
