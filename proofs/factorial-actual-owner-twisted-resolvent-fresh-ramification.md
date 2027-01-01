@@ -38,3 +38,24 @@ No proof that this forced fresh ramification contradicts a known class bound, an
 ## 3. Negative normalized shift: unrestricted height via the smooth factorial modulus
 
 For s=−1 the high-height hypothesis is unnecessary. In fact T=µF−2 gives the exact congruence R_p(T)≡R_p(−2)=(-1)^k mod F. Since F is n-smooth and p>n, gcd(p,φ(F))=1: the prime factors of φ(F) divide q or q−1 for q|F, all strictly below p. The pth-power map is therefore bijective on (Z/FZ)^×. If R_p(T)=y^p, then its residue forces y≡(-1)^k mod F (±1 are their own odd-p powers). But for large F the arch estimate gives 1<y<sqrt T<F−1, so neither 1 nor F−1 nor any other representative of the indicated class works. Contradiction. This uses no U cap whatsoever, no primality beyond the exterior p, and in fact proves R_p(µF−2) non-pth even without a square contact. At an actual contact p²|F−1, the preceding p-unit and own/companion-bank arguments then ensure the same fresh q≡±1 modp, non-p-multiple valuation, and tame ramification in the normalized twisted resolvent. Positive s=+1 instead has R_p(2)=p modulo F; this simple unique-root argument does not yield a contradiction in that sign.
+
+
+## Small quadratic descent via a cyclotomic resolvent: exact virtual-unit obstruction
+
+Exploratory follow-up to actual primary units, no singleton exclusion. Let K be real quadratic, p≥5 odd unramified in K, and ε a positive real norm-one unit which is congruent 1 modulo p² at every p-place (replace an actual root-of-unity reduction by a prime-to-p power). Put F=K(ζ_p). The usual primary-unit radical ε gives a Kummer translation line of character ωχ, not a class over K; ordinary reflection can differ by one, even when p∤h_K. The following explicit twisted resolvent describes what would be required for a genuine degree-p descent to K.
+
+For a=1,...,p−1 choose e_a∈{1,...,p−1} with e_a a≡1 modp and set
+    W=∏_(a=1)^(p−1) ((1−ζ_p^a ε)/(1−ζ_p^a))^(e_a) ∈F^×.
+Its class modulo pth powers transforms by ω under the cyclotomic group: σ_b permutes indices c=ab and e_(c/b)≡b e_c. Under the quadratic conjugation τ, ε→ε^-1, and the normalized factors satisfy
+    (1−ζ^a ε^-1)/(1−ζ^a)=ε^-1 (1−ζ^-a ε)/(1−ζ^-a).
+Since Σe_a≡0 modp and e_-a≡−e_a, τ sends W to its inverse modulo pth powers. Thus W has radical character ωχ, so if nontrivial its Kummer translation has character χ (cyclotomic automorphisms act trivially). K and Q(ζ_p) disjoint because K unramified at p.
+
+At every p-place, each normalized factor is
+    1−ζ^a(ε−1)/(1−ζ^a)
+and its deviation valuation ≥2−1/(p−1), normalized by v_p(p)=1. The local extension Kζ_p has p-ramification index p−1; log-exp on the radius >1/(p−1) shows these are pth powers, since dividing their logarithm by p leaves valuation ≥1−1/(p−1)>1/(p−1). Hence W is locally pth power everywhere above p.
+
+At any prime Q of F of residue characteristic q≠p, all denominators 1−ζ^a are units and at most one numerator can vanish in the residue field (the primitive pth roots remain distinct). If a numerator vanishes its valuation is exactly v_Q(Φ_p(ε)), by product identity. Consequently W is a virtual unit modulo p, i.e. all finite valuations divisible by p, IF AND ONLY IF every valuation of Φ_p(ε) outside p is divisible by p. The p-primary local statement above controls the remaining places, but the original square contact imposes no such global condition on the new cyclotomic factors.
+
+If W is virtual-unit and not pth power, F(W^(1/p))/F is ordinary everywhere unramified and split above p. Over K it is Galois with abelian group C_p×Gal(F/K) (scalar action trivial, prime-to-p complementary order), so its degree-p subextension over K is everywhere unramified: inertia over K injects into prime-to-p group of F/K because M/F unramified, and hence dies in the p quotient. Therefore p|h_K. Equivalently when p∤h_K, virtual-unit condition on Φ_p(ε) forces W globally pth power, while W non-pth forces a new prime of Φ_p(ε) with valuation not divisible by p, giving tame ramification and defeating ordinary descent. If ε is an actual class construction primary unit, these new primes need not be in any existing opposite-row factor bank.
+
+Unlike the ordinary ε-radical, W uses the correct character for a genuinely small-field K descent; it makes explicit the unresolved additional virtual-unit/nontriviality requirements. We have not found an arithmetic mechanism forcing both at arbitrary actual square contacts, nor a contradiction to known class bounds. No new owner exclusion or fixed-shift result claimed.
