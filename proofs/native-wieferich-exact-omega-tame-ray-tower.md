@@ -1,5 +1,7 @@
 # Exact tame ray class characterization of actual native repeated depth
 
+**Literature and scope.** The ray-class invariant factors in this note are the base-2 specializations of Su Hu and Min-Soo Kim, [*Ray class groups in the cyclotomic tower*, arXiv:2610.17649v2 (2026)](https://arxiv.org/abs/2610.17649v2), Theorem 1.1 and Propositions 3.3 and 3.5. We retain the elementary derivation, ordinary-class vanishing argument, and splitting interpretation as contextual material for the native square-owner problem; the local invariant-factor computation is not a new result. Their introduction also credits earlier work of Hu–Kim and Finat on refined class-number growth.
+
 This is an exact all-depth structural characterization, not an owner-scarcity theorem. Fix an odd prime \(p\) with even \(d=\operatorname{ord}_p(2)\), write \(k=(p-1)/d\), and \(h=v_p(2^{d/2}+1)\ge1\). Let \(K=\mathbb Q(\zeta_p)\), \(G=\operatorname{Gal}(K/\mathbb Q)\) and \(\omega:G\to\mathbb Z_p^\times\) the Teichmuller character. Put \(\mathfrak m=\prod_{\lambda\mid 2}\lambda\), the product of all \(k\) distinct primes over 2.
 
 **Theorem.** The \(p\)-primary kernel of \(\operatorname{Cl}_{\mathfrak m}(K)\to\operatorname{Cl}(K)\), as a \(\mathbb Z_p[G]\)-module, consists of one cyclic component of order \(p^h\) for every character \(\chi\ne\omega\) with \(\chi(\operatorname{Frob}_2)=\omega(\operatorname{Frob}_2)\), and one cyclic component of order \(p^{h-1}\) with character \(\omega\). Other character components vanish in the kernel. In particular its abstract group is
