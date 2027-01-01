@@ -139,3 +139,24 @@ Using uniform repeated cutoff and λ→6/11 as earlier, loss s+(δ−s/h)/λ<δ(
     simple smooth product > r^[1−(11/6)δ0−ε'].
 
 For exact repeated depth h=2, loss ≤(29/15)δ+small, hence exponent strengthens to 1−(14/15)δ0−ε'. Positivity limits at δ0→1/3 are 7/18 and 31/45 respectively. This supersedes §§4 simpler nonprivate exponents and previous stripped joint-anchor theorem. True private simple-cofactor bound 1−5δ0/6 remains stronger. Under H, the conditional result M_r>r^(4/3−ε) holds for all singleton types; no unconditional high-owner exclusion.
+
+
+## 6. Rough Pratt-forest counting works for every fixed ν>0
+
+The graph enumeration in §1 can be strengthened, removing ν>1/2 and permitting the full growing rough moment range. For fixed upper primes product U, unfold a finite forest whose children at each prime p are all distinct prime divisors of D_p (or p−1) that exceed Y. Strict decrease: for odd child q>Y>2, q|p−1 gives p≥2q+1. Each node's sum of children's log prime weights is ≤log p. Hence total log weights of forest leaves ≤log U, and each leaf weight≥log Y. Number of leaves ≤log U/log Y; number of roots ≤leaves, branching nodes ≤leaves. Compress all maximal unary chains between roots, branching nodes and leaves; number of resulting vertices and chains O(log U/log Y). Every full chain length ≤O(log U) by strict factor-two decrease.
+
+Any actual lower set with upper roots fixed has a spanning rooted directed forest, choosing for each lower prime one actual larger parent whose order it divides. Lift this forest into the unfolded prime-child forest recursively. This produces a rooted connected subforest with full upper roots. Duplicate labels across unfolded trees only overcount. To specify a connected subforest, each compressed unary chain may be kept only through a prefix (possibly length zero), with O(1+log U) options, and branching child subsets can be specified by at most O(number compressed chains) bits. Consequently total lower-set multiplicity is at most
+
+    exp(O((log U/log Y) loglog(3U)))=U^{o(1)}.
+
+Uniformly U≥Y=exp((log X)^ν), U≤X^O and any fixed ν>0, the o(1) exponent is O(loglog X/(log X)^ν)→0. This improves §1 E_X to a bound relative to actual upper product. In §2 low no-J case U^{-a} absorbs this loss, giving X exp(−c(log X)^ν) again, hence relative-density-one throughout for every fixed ν>0.
+
+For joint repeated anchor §5: if q upper and q>Y, add q as a fixed root to unfolded forest; its total root product becomes U q, giving (U q)^o lower multiplicity; if q≤Y it has no rough descendants and can be omitted. Low no-J cases with U≥Y or q≥Y absorb this via U^-a and W^−(1−1/h) (W≈q^h, h≥2), including q-only upper root. If q lower and q>Y it is an ordinary rough vertex of forest, distinguish its label among the polylogarithmically many vertices (forest depth O(log U), leaves≤log U/log Y, nodes≤O((log U)^2)). If q lower and q≤Y, it cannot be ancestor of any rough vertex; it is one extra leaf attached to selected rough vertex, with O(polylog U) candidate choices because each order has O(log U) prime divisors. This also gives U^o relative enumeration. h and band choices cost polylog X = U^o. The high counts merge all losses into X^o as before. Thus same no-strip both private and nonprivate proof valid for any fixed ν∈(0,1).
+
+For explicit smaller smooth cutoffs, choose any λ<Λ(ν), c>B(ν)−1/2 from growing rough means, with parameters satisfying
+
+    δ < min(1/3, λ, λ/[2(λ+c)]).                              (5)
+
+This ensures generic high bounds γ≈δ/λ<1 and δ+γ c<1/2. All fixed-prefix estimates unchanged and λ<6/11<a_k. Thus rough radical upper n^(δ/λ+ε) and joint simple rough upper n^[(δ−s/h)/λ+ε] hold throughout (5). Stratified private smooth mass exponent 1+δ−δ/λ>0; in all-status joint nonprivate case loss bound s+(δ−s/h)/λ maximized at s upper if λ≥1/2 for h2, but for smaller λ could have negative coefficient 1−1/(hλ). Then its maximum over s≥0 is at s=0, giving merely δ/λ, still bounded by δ(1+1/λ). Uniform all h smooth exponent ≥1−δ/λ−ε remains positive under δ<λ. Thus no need assume λ>1/2 for this generalized positive-mass result.
+
+Conditional illustration: if one has ANY fixed logarithmic-power bound H_K : Σ_(q≤y)1/D_q≪(log y)^K (K≥0), then previous BT and φ-factor estimate bound expected smooth logmass by O((log X)^{ν(K+1)+o(1)})=o(log X) whenever ν<1/(K+1). Hence both true singleton types would have a polynomial nonprivate mass gap with any δ satisfying (5) for such ν, λ,c. For K≥1 let ν↑1/(K+1)≤1/2, λ↑2ν/3, c↓B(ν)−1/2; allowed limiting δ is min(1/3,2ν/3,(2ν/3)/[2(2ν/3+B(ν)−1/2)]). For example K=1 permits δ<7/23 (since B(1/2)=5/7), and for K→∞ the gap is asymptotically 2/[3(K+1)]. H_K remains unproved; this is only a parameterized conditional implication, strictly weaker mean hypothesis than H. No unconditional smooth mass contradiction.
