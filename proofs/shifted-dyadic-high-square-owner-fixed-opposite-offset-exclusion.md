@@ -134,3 +134,27 @@ Integer polynomial degree <=4, coeff H^C2. The last quadratic has nonzero leadin
 ## Scope
 
 This directly treats arbitrary fixed positive odd shifts at odd dyadic exponents and every fixed odd offset b on the opposite x+b row, plus even +3 with b=±3 and other stated offsets. All same-base p² owners genuine; no native assumption, no q existence. Combining finitely many offsets takes min positive δ. No fixed-shift squarefree-infinitude or generic ordinary first-hit rarity conclusion.
+
+
+## Part III: Even-offset extension of the high-owner opposite-bank theorem
+
+1 January 2027. Strengthens the peer-GREEN fixed-offset theorem the preceding general fixed-offset theorem (Part II), without changing its EffectiveSubspace proof. Its carry, Vieta and quartic hold also for even offsets b.
+
+**Theorem.** For any fixed positive odd C and fixed nonzero integer b (odd OR even), high actual p² owners of 2^(2m+1)+C, x=2^m, have no odd q|x+b with q≡±1 modp whenever p>=x^(1/2−δ(C,b)), δ>0. More generally a fixed positive a with odd v₂(a), N=a x²+C, has the same conclusion for all fixed b≠0. For even exponents a=1 and any odd C≡3 mod4, it also holds for every fixed nonzero EVEN b. For odd b in this latter case, it holds whenever b²+C is nonsquare in Q_2 (its 2-adic valuation odd or its odd part not 1 mod8). Thus for fixed +3 EVERY parity has the following direct dyadic restriction: at odd n=2m+1, for any fixed j>=0 high actual owner p excludes q|2^(2(m−j))−1 congruent ±1; at even n=2m, for any fixed j>=1 it has the same exclusion. Take b=±2^j, since odd q dividing x±2^j divides 2^(m−j)±1. Any fixed finite menu of j can be used simultaneously by minimizing δ. No assertion of existence of any such q.
+
+Proof. All exact algebra from 7474b carries over with K0=a b², S=K0+C, q=kp+χ (k positive even), t=(x+b)/q. Since q odd and x even, t has same parity as b, so y0=χt−b is always even. Thus u=(a y0²+C)/p and L=(u+2kT)/p odd, including even b. The carry and equations remain
+  K0 p u=T²+2χCT+C S,   Lp=2kT+u,
+  Lp²=2ab x+a t²−4aχ b t−2χ S q+5K0+3C,
+where T=ab t−χS. For all b≠0, elementary t and q inequalities and carry again give p²<<x; if no fixed width then p²=x^(1+o), |L|=p^o.
+
+Scaled Vieta integers obey odd quadratic F_j=[Z²+2χC(-L)^s Z+C S(-L)^{2s}]/K0, negative discriminant, and even quadratic F_j=K0 Z²−C S L(-L)^{2s}. Thus only potential obstacle is C S L/K0 being rational square. For any v2(a) odd, K0 has odd 2-adic valuation regardless of b parity, S,C,L odd, so impossible.
+
+For a=1,C≡3 mod4 and b even, K0=b² is a square; S=b²+C≡3 mod4. At large m x≡0 mod8, t≡bq mod8 (odd q inverse itself). Thus t²≡b² mod8, −4χbt≡0 mod8 (b even), and carry gives
+  Lp² ≡ 6b²+3C−2χ S q ≡ C(3−2χq) mod8.
+Here 6b² multiple8, and 2b²χq vanishes mod8. Since p²≡1 and χq odd, L≡C or5C mod8. Consequently C S L≡S or5S mod8, both 3 mod4, impossible square (an odd rational square which is integral has residue1 mod8). Negative values cannot be real squares either. This proves nonvanishing for all even offsets.
+
+For a=1,C≡3 mod4 and b odd, t odd, S≡0 mod4, the carry mod8 instead gives L≡1−4+5+3C≡2+3C≡C mod8. Therefore odd C L≡1 mod8, and C S L is a Q2 square iff S=b²+C is a Q2 square. If S nonsquare, even exchange cannot vanish. This generalizes the previous even +3 b²≠1 mod32 criterion and includes v2(S) odd.
+
+With nonvanishing established, every step of the previous proof applies unchanged: fixed-depth integer exponent squeeze proves k=p^o, complete square w²=(K0²k²+K0 L)p²+2χ C K0 k p−C K0, ab x=q w−K0 k²p², first-order approximation y−αp−β≪H^C/p for dyadic y=2^floor(m/2), same bounded-degree monic field and named EffectiveSubspace conjugate frames, rational descent, nonidentity quartic (quadratic discriminant4 C K0²(Sk²+L) nonzero because k even,L odd), Cauchy contradiction. Hence no p²=x^(1+o) sequence and some positive δ. All constants may depend on fixed a,b,C.
+
+Scope: these are direct actual p²/opposite q incompatibilities for fixed shifted powers, not existence of a q, nor squarefree infinitude. In particular fixed +3 both exponent parities now have high-owner exclusion throughout arbitrary fixed finite menus of opposite dyadic x±2^j banks (j>=1 always, j=0 for odd exponents).
