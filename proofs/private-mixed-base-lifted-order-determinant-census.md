@@ -57,3 +57,18 @@ The per-prime determinant also gives a pointwise cross-base restriction on an ac
 ## Scope
 
 The result is a direct actual lifted-order cross-color exclusion. It gives a substantially larger critical target-order threshold under a growing two-dimensional mixed-base menu and a summability restriction over fixed bases, independently of any prime-height upper bound. It does not imply that one prescribed base avoids these owners on a density-one set, does not control all nonprivate or common-native depth-two primes, and does not exclude owners with higher target order. The fixed-shift squarefree-infinitude problem is not solved.
+
+
+## 4. Stronger pointwise lifted determinant at target order beyond the color numerator
+
+When f>U, there is a second determinant lower bound, sometimes much stronger than (2), exploiting the actual private source r dividing p−1. For two distinct actual labels the nonzero integer in (1) can be written
+   p^e f K=(u'−u)+r D_{12},  K∈Z\{0}.
+Modulo r, since p≡1 mod r,
+   f K≡u'−u mod r.
+As |f K|≥f>U>|u'−u|, their difference is a nonzero multiple of r. Consequently |K| f≥r−|u'−u|>r−U. Returning to the exact equation yields
+   |D_{12}| ≥ p^e(1−U/r)−U/r.
+Thus for U≤r/2 and f>U each distinct pair has determinant at least (p^e−1)/2, as well as the previous p^(e−1) f²−1 lower bound. The same triangle packing gives at most
+   1+O(UV / max(p^e,p^(e−1) f²))
+owned labels in this regime. In particular uniqueness is automatic if UV=o(p^e) and f>U. At the critical f≈sqrt X in the ordinary branch this improves the earlier area exclusion from area≪f² to area≪p, which is at least X f. It is pointwise in the actual owner and independent of any mean distribution assumption.
+
+For completeness, fixing U≤X/2 and e≥1, the contribution in (3) from f>U admits the alternative bound O_C((F²+UV F/X)/log X), because p≥X f and hence UV/max(p^e,p^(e−1)f²)≤UV/(X f). The contribution from f≤U retains the earlier bound O_C((min(F,U)²+UV log(2+min(F,U)))/log X). This does not change the leading F² critical cutoff; it strengthens the cross-color uniqueness and the repeated-label error for the larger target orders.
