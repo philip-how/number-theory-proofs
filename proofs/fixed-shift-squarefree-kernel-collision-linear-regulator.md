@@ -1,5 +1,7 @@
 # Fixed-shift squarefree-kernel collisions force a linear regulator
 
+For prime-power bases and the other rank-one ideal settings, [earlier eventual kernel injectivity](shifted-power-eventual-kernel-injectivity.md) is stronger as a multiplicity theorem. The present argument yields an independent regulator lower bound for an actual norm-ideal collision, including arbitrary bases.
+
 1 January 2027. This is a different strengthening of the [general quadratic norm barrier](shifted-power-squarefree-kernel-regulator-barrier.md). Even for +3 (which does not meet the supported-shift condition of [supported-shift addendum](supported-shift-linear-regulator-squarefree-kernel.md)), two rows with the same squarefree kernel can eliminate the moving Pell coefficient by comparing their small-norm ideal classes. The result is unconditional and pointwise on actual rows. It is a collision restriction, not a bound for every singleton.
 
 Fix integers a>=2 and c!=0, and take n1<n2 sufficiently large of the SAME parity tau. Suppose
