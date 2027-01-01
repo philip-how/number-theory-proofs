@@ -1,0 +1,41 @@
+# Exact paired square exclusion at every fixed factorial transfer-square scale
+1 January 2027. A direct restriction on actual paired exterior contacts for fixed signed nonzero shifts, not a restriction on arbitrary isolated owners. This uses classical Siegel finiteness for the higher-degree case, so that part is ineffective. It complements (rather than replaces) the quantitative small-relative-digit estimates in proofs/factorial-gap-two-four-relative-lift-pell.md.
+
+Fix nonzero signed integers c,d, a positive integer lag h, and a>0. Suppose p is prime, n+h<p, both shifted integers are nonzero, and
+p² | n!+c, p² | (n+h)!+d, p >= a n^(h/2).
+Then:
+(i) For h=1, eventually no such pairs, even without the height assumption.
+(ii) For h=2, O_{c,d}(1) actual pairs per dyadic prime interval, and per dyadic n interval (no height assumption needed). In particular O_{c,d}(log Y) up to n<=Y. This includes arbitrary signs and nonsquarefree c, unlike the prior gap-two relative lift theorem which assumed c positive squarefree and d positive.
+(iii) For every h>=3, finitely many pairs, except the h=4 opposite-shift resonance d=-c. In that resonance, the transfer condition is exactly p | n²+5n+5; no existence conclusion for actual owners follows.
+(iv) At the displayed transfer-square height, depth>=3 for both contacts is impossible for all sufficiently large n, including the resonance.
+
+## 1. Exact transfer and algebraic dichotomy
+
+Write P_h(T)=prod_{j=1}^h(T+j), F(T)=c P_h(T)-d. The actual congruences imply p²|F(n). For sufficiently large n, F(n) is nonzero and |F(n)| asymptotic to |c| n^h. Thus p<=C n^(h/2) and F(n)=k p² with nonzero integer k in a fixed finite range, depending on a,h,c,d. For h=1 the exterior condition p>n+1 already yields |F(n)|<p² for large n.
+
+Factor F into primitive irreducible integer polynomials with fixed nonzero content, F=b prod f_i^{e_i}. Outside a finite set of primes dividing its content and pairwise nonzero resultants, at most one f_i(n) is divisible by p, and there must be one such f_i when p²|F(n). If e_i=1 and deg f_i<h then p²|f_i(n), impossible for large n since |f_i(n)|=O(n^deg f_i)=o(p²). If e_i>=2 and deg f_i<h/2 then p|f_i(n), impossible for large n since |f_i(n)|=o(p). Therefore either F is irreducible over Q up to a nonzero constant (one factor, multiplicity one, degree h), or h is even and F is a nonzero constant times the square of an irreducible degree h/2 polynomial. All other factorizations admit no such contacts for large n. The finitely many primes excluded at the start cannot be exterior for unbounded n.
+
+For h>=3 and irreducible F, every fixed nonzero k gives the affine integer curve (kp)^2=k F(n), where k F is squarefree over Q and has degree h. Its smooth projective model is a hyperelliptic curve of genus floor((h-1)/2)>=1. By Siegel's classical theorem on integral points, there are finitely many integer solutions (n,kp). The finite k menu proves finiteness for this branch. This argument is ineffective and applies only at the transfer-square height p>=a n^(h/2); it gives no power saving for nonzero lift tolerances.
+
+## 2. Pure square classification
+
+For completeness the usual critical-magnitude argument, as used in proofs/factorial-signed-residue-census.md, is recalled in the even-degree case. Center P_(2m) at T=-(2m+1)/2. It becomes Q(t)=prod_{j=1}^m(t²-(j-1/2)²), a real even polynomial with 2m distinct real roots. There is exactly one derivative root in every gap between consecutive roots, by Rolle and the derivative degree. On each gap the unique critical point has the maximum of |Q| there, positive because the polynomial is nonzero in the gap. The central gap (-1/2,1/2) has critical point 0. Successive gaps on the nonnegative axis have strictly increasing extremal magnitudes: if t is the nonnegative maximizing point in a gap that is not the last, then t+1 lies in the next gap and by telescoping the root products,
+|Q(t+1)/Q(t)| = |(t+m+1/2)/(t-m+1/2)| > 1.
+Here t>=0 and t<m-1/2, hence the denominator is m-1/2-t. This includes t=0 for the central gap. Reflection gives the matching negative gaps. Thus any fixed nonzero critical value occurs at at most two distinct critical points. Every root of F which is repeated is such a critical point of P_h; all derivative roots are simple, so repeated roots have multiplicity exactly two. A constant times pure square would require h/2 such distinct roots, impossible when h>=6. Odd h is already impossible.
+
+For h=4 the explicit identity P_4(T)=(T²+5T+5)²-1 shows d/c=-1 is the only pure square possibility, because the central critical root is unique whereas the two symmetric noncentral critical roots both have value -1. For h=2 the same completion gives P_2(T)=((2T+3)²-1)/4, so pure square iff d/c=-1/4. These statements are independent of the chosen signs of c,d.
+
+In the h=4 resonance, F=c(n²+5n+5)², and for p outside the fixed content, p²|F iff p|n²+5n+5. Given either actual square contact at this p, the other follows by the exact transfer identity. No distribution of such actual first contacts is asserted.
+
+## 3. Uniform signed gap two and its singular reflection
+
+For h=2 we need no lower height assumption: n+2<p and |F(n)|=O(n²) imply n and p comparable whenever p²|F(n), so F(n)=k p² for a bounded nonzero integer k depending only on c,d. For large n, k has the sign of c, hence kc>0. Completing the square gives
+(2kp)²-kc(2n+3)²=-k(c+4d).
+If c+4d is nonzero and kc is a square, there are only finitely many integer solutions for fixed k by factoring the difference of squares. If kc is positive nonsquare, take |2kp|+(2n+3)sqrt(kc), a positive algebraic integer in the real quadratic field with fixed nonzero signed norm -k(c+4d). Its principal ideal is one of finitely many integral ideals with the corresponding absolute norm. Generators of each ideal differ by units, whose positive real values form a discrete geometric progression. In a dyadic prime interval [P,2P] this algebraic integer lies in a fixed multiplicative interval [C1 P,C2 P], because n and p are comparable. Therefore each ideal contributes O_{c,d,k}(1) generators; summing fixed k gives O_{c,d}(1) pairs in each prime dyad. The same proof works for a row dyad by comparability. The finite initial n values require care if a shifted value is zero, but for fixed n and h the two shifted integers cannot both be zero unless the fixed menu is chosen to make both zero. Such exceptional fixed rows have infinitely many possible p, so all statements count only sufficiently large n, with both shifted values nonzero. For a global count up to Y restrict to those nonzero rows; any finite initial nonzero pair has only finitely many common prime factors.
+
+The singular case c+4d=0 forces 4 | c and p | 2n+3, for sufficiently large p not dividing c. Since n+2<p, one has 0<2n+3<2p, hence 2n+3=p. Thus the distinct rows n and n+2 are exactly Wilson reflections: n+(n+2)=p-1. Ordinary contacts at these two rows alone imply cd=(-1)^(n+1) mod p. Indeed n!(p-1-n)! = (-1)^(n+1) mod p, and the two unit residues are -c and -d. But cd=-c²/4 is a fixed integer of absolute value at least 4, since 4|c and c is nonzero. For large p the congruence is impossible. This eliminates the singular branch using actual physical contacts, rather than a bare polynomial congruence. For fixed equal shifts the simpler bound |P_2(n)-1|<p² excludes all sufficiently large actual pairs directly.
+
+Finally at p>=a n^(h/2) one has |F(n)|=O(p²) and F(n) is nonzero for sufficiently large n. Thus p³|F(n) is impossible there for large n, including h=4 opposite shifts. This proves the all-depth statement.
+
+## Scope and sources
+The fixed-degree transfer, Pell orbit method and small tolerance estimates have antecedents in proofs/factorial-gap-two-four-relative-lift-pell.md (December 22). The outward critical comparison is in proofs/factorial-signed-residue-census.md. The new exact-only observation uses factor degrees and classical Siegel integral-point finiteness to remove every higher-lag exact shared-square pair at its transfer-square height, with one completely explicit opposite-shift exception, and removes the signed/non-squarefree restrictions in the direct gap-two bound. No priority claim. This applies to paired owners, not arbitrary p² singletons below or above the specified scale, and does not resolve #1102.
