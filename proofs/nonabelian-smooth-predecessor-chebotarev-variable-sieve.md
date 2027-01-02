@@ -1,6 +1,6 @@
-# Smooth predecessors among completely split primes: an abelian-subgroup-index sieve
+# Smooth shifted primes in Chebotarev classes: abelian-subgroup-index distribution
 
-This source-based refinement uses the classical Chebotarev Bombieri–Vinogradov theorem and the dimension-one upper linear sieve, not the prime-predecessor PD theorem. In many nonabelian fields it improves the earlier commutator-size threshold. It is a fixed-field palette theorem, not squarefree infinitude or an unrestricted square-owner exclusion.
+This source-based refinement uses the classical Chebotarev Bombieri–Vinogradov theorem, not the prime-predecessor PD theorem. **The strongest fixed-field threshold is in §7:** for a class met by an abelian subgroup of index a, let α=1/max(2,a−2). Positive proportions of primes in every compatible fixed progression have all h prescribed shifted values q−s_i simultaneously X^θ_i-smooth whenever Σ_i(1−θ_i)<α. In particular θ>1−α for one shift and θ>1−α/2 for two. The earlier variable upper sieve in §§1–6 also gives explicit relative upper bounds for nonsmoothness. These are palette theorems, not squarefree infinitude or an unrestricted square-owner exclusion.
 
 ## Theorem
 
@@ -151,3 +151,77 @@ An important special case is a Frobenius conjugacy class consisting of involutio
     log lcm_(q in palette)(q²−1)≪X^θ,
 
 since q²−1≤4X² and all prime bases are ≤X^θ. Thus reduction of fixed algebraic roots to F_(q²) provides the same period-freezing entropy as split primes, even for a prescribed nonsplit involution. In particular, if an abelian subgroup of index at most 4 meets that class, then θ>(1+exp(−1/4))/2=0.8894003915... suffices unconditionally. No assertion is made for arbitrary higher residue degrees, whose cyclotomic polynomial factors are not covered by the linear-shift sieve.
+
+## 7. Stronger cutoff by medium prime factors: no upper sieve needed
+
+The following short direct method improves the *positive-density* threshold of the upper sieve for every fixed number of shifts. Keep the class C, abelian-subgroup index a_C, fixed compatible (u,M), shifts s_i and level α_C of §6. Let δ_i=1−θ_i>0 and suppose
+
+    Σ_(i=1)^h δ_i < α_C.
+
+Then there are ≫_{K,C,M,u,s_i,θ_i} X/log X primes q in that universe with P⁺(q−s_i)≤X^θ_i simultaneously for all i. In fact the same result holds whenever this prime universe has a level of distribution α_C≤1/2 in coprime moduli. Under the named Dedekind GRH one may take α_C=1/2 for any fixed class. The bound is stronger than §6's equal-cutoff threshold and than §1 for one shift, although it does not give the numerical upper nonsmooth proportion (1) in all its parameter range.
+
+Choose ε>0 small enough that Σ_i(δ_i+2ε)<α'<α_C for some α', and δ_i+2ε<θ_i for each i; this is possible because δ_i<α_C≤1/2. For each shift use the prime interval
+
+    I_i=(X^(δ_i+ε), X^(δ_i+2ε)].
+
+For an ordered tuple of pairwise distinct primes ℓ_i∈I_i, require ℓ_i | q−s_i. For sufficiently large X, all ℓ_i are coprime M and to s_i. By CRT these requirements define a single reduced residue modulo r=∏_i ℓ_i≤X^α'. The prime universe is a Chebotarev class in fixed K Q(ζ_M), so the same Murty–Murty distribution estimate applies. The main term of the tuple count is
+
+    Y_C · Σ_(ordered distinct ℓ_i∈I_i) ∏_i 1/(ℓ_i−1)
+         = (c+o(1))Y_C,     c=∏_i log[(δ_i+2ε)/(δ_i+ε)]>0.
+
+The equal-prime tuples omitted from the product contribute o(1), by Σ_{ℓ≥min I_i}1/(ℓ−1)^2=o(1). The actual summed error is o(Y_C) by the level α' estimate (each r has at most h! tuples, and the relevant residues are among the reduced residue max in BV). Thus the tuple count has positive dyadic mass.
+
+Every q is counted at most O_{h,δ_i,ε}(1) times: an integer q−s_i≤3X has at most (log(3X))/((δ_i+ε)log X) prime factors ≥X^(δ_i+ε). Each q counted has a factor ℓ_i of q−s_i with X^(δ_i+ε)<ℓ_i<X^θ_i, so every distinct factor is at most (q−s_i)/ℓ_i≤3X^(1−δ_i−ε)<X^θ_i. A repeat of ℓ_i causes no issue. This proves the assertion.
+
+For split primes and one shift, θ>1−α replaces the earlier upper-sieve positive-density threshold. For h=2, choose s_1=1, s_2=−1: a palette of any prescribed compatible Frobenius involution has q²−1 smooth at every θ>1−α_C/2. Where α_C=1/2, all such cyclic period palettes work for θ>3/4. The LCM and kernel entropy applications in §6 follow with this improved constant.
+
+A related single-shift upper mass bound is also immediate. In the prime universe the mean of Σ_{X^ε<ℓ≤X^β,ℓ|q−s} logℓ/log X tends to β−ε for any β<α_C, by the same BV input with bounded (or logarithmic) weights. This is a submass of log(q−s)/log X. If P⁺(q−s)>X^θ with θ>β, the missing mass is ≥θ+o(1). Hence the relative upper nonsmooth proportion is at most (1−α_C)/θ for θ>α_C, by letting ε→0, β→α_C. The medium-factor argument supplies positive density without needing any moment interpretation. For single θ, take the stronger of this numerical bound, the variable-sieve bound when applicable, and the fixed-one-progression PD subtraction bound where compatible.
+
+## 8. Uniform moving-field palette under Dedekind GRH, including involutions
+
+Here is a separate conditional extension that permits the number field and its cyclotomic conductor to move with X. It uses the classical GRH prime ideal theorem only, with normalized degree. In this section GRH is an explicit hypothesis for all Dedekind zeta functions used.
+
+For every sufficiently large X let K=K_X be finite Galois over Q, E its maximal abelian subfield, D'=[K:E], and M an even integer with E⊂Q(ζ_M). Suppose the following upper exponents (and exact modulus exponent) hold uniformly:
+    
+    D'≤X^(ν+o(1)),       log rd(K)≤X^(η+o(1)),
+    M=X^(μ+o(1)),       ν,η,μ≥0,      ν+η+μ<1/2.
+    
+Here rd(K)=|disc(K)|^(1/[K:Q]). Let C be the identity Frobenius class or any class of involutions in Gal(K/Q), allowed to move. Take u modulo M with u²≡1 mod M, gcd(u,M)=1, compatible with the action of C on E. In the prime universe q∼X of class C and q≡u mod M, write
+   
+    Y_{C,u}=|C| [π(2X)−π(X)]/(D' φ(M)).
+    
+Then under GRH its size is (1+o(1))Y_{C,u}. For a subset of signs s_i∈{1,−1}, set g_i=gcd(M,u−s_i) and let g_i=X^(μ_i+o(1)); a uniform version uses the actual exponents log g_i/log X in the strict margin below rather than assuming limits. Fix 0<δ_i=1−θ_i<1/2. If
+
+    Σ_i max(δ_i−μ_i,0) < 1/2−ν−μ−η,                         (6)
+
+a positive relative proportion, with uniform positive lower bound under a fixed strict margin, has every P⁺(q−s_i)≤X^θ_i. Its cardinality is at least X^(1−ν−μ−o(1)).
+
+For split primes and u=1, one sign s=1 has μ_i=μ. Hence θ>1/2+ν+η suffices (if δ≤μ, (6) is automatic). In particular there is a θ<1−ν−μ satisfying this whenever 2ν+μ+η<1/2. This permits the same period-freezing entropy with a moving splitting field as long as the polynomial palette exponent and smoothness exponent remain separated. For two signs, the forced divisor g_i reduces the amount of medium-prime mass that needs to be supplied for each. For the involution class with both signs, the LCM of the q²−1 periods has log ≪X^max(θ_i).
+
+### Uniform GRH count
+
+For any finite Galois L/Q, the prime ideal theorem under GRH, divided by [L:Q], counts completely split rational primes in the dyad with the main term Y/[L:Q] and absolute error
+
+    O(√X (1+log rd(L)+log X) log^O(1) X).                   (7)
+
+To see the normalization, the standard GRH prime ideal error has factor log |disc L|+[L:Q]log X; division by degree replaces it by log rd(L)+log X. Higher-residue-degree prime ideals and prime powers, after this normalization, contribute O(√X log^O(1)X). For rational primes ramified in L, one has log rad(disc L)≤2 log rd(L): in a Galois extension each ramified prime has discriminant exponent at least [L:Q](1−1/e)≥[L:Q]/2. Thus these terms, even when discarded from a subfield count, are harmless at the scale (7). The main term can be written using Li or Y since rational GRH gives their difference O(√X log^O(1)X).
+
+For a class of involutions C_L, choose σ∈C_L, and F=L^<σ>. Its root discriminant is at most rd(L). For an unramified rational prime, the number of degree-one primes above it in F is the number of Frobenius-fixed cosets in Gal(L/Q)/<σ>. Dividing by [F:Q], this is 1 for the identity, 1/|C_L| for Frobenius in C_L (because the fixed-coset count is |Cent(σ)|/2), and zero for every other class. Subtract the normalized degree-one count in L itself. The resulting quantity counts C_L primes divided by |C_L|. Applying the same GRH prime ideal theorem to F and L therefore gives
+
+    π_{C_L}(X,2X)/|C_L| = Y/[L:Q] + O(√X(1+log rd(L)+log X)log^O(1)X).
+
+This covers moving degrees and noncentral involutions without any Artin-holomorphy assumption, as an immediate consequence of GRH for these two Dedekind zeta functions.
+
+### Moving tuple proof
+
+Put L=K Q(ζ_M). The class with K-component C and cyclotomic component u is one class of size |C| in L, identity or involution; [L:Q]=D'φ(M). This proves the asserted universe size because (7) divided by the normalized main term is X^(ν+μ+η−1/2+o(1))=o(1).
+
+Choose ε>0 small enough for a fixed margin in (6), and b<1/2−ν−μ−η with Σ_i(max(δ_i−μ_i,0)+2ε)<b. Use medium prime intervals with endpoints X^(max(δ_i−μ_i,0)+ε) and X^(max(δ_i−μ_i,0)+2ε); choose ε also so that every endpoint exponent is <θ_i. Require pairwise distinct ℓ_i outside M. There are only O_{μ,ε}(1) prime divisors of M in these intervals, since every such prime is ≥X^ε; their removed reciprocal sums are o(1). As before, equal primes contribute o(1). The tuple reciprocal main constant is bounded below under a fixed strict margin (and fixed number of signs).
+
+For tuple product r, combine q≡u mod M with q≡s_i mod ℓ_i. In K Q(ζ_{Mr}), the resulting class lifts C with cyclotomic component of order at most two, since u²=1 and s_i=±1. It is still an identity or involution class of cardinal |C|. The degree is D'φ(M)φ(r). The logarithmic root discriminant is at most log rd(K)+log(Mr), using the compositum discriminant inequality for root discriminants and the cyclotomic bound. Hence (7) gives each tuple main term Y_{C,u}/φ(r) and error |C| X^(1/2+η+o(1)). There are O(X^(b+o(1))) tuples (each r≤X^b has at most h! decompositions), so their summed error relative to Y_{C,u} is X^(b+ν+μ+η−1/2+o(1))=o(1). Consequently a positive relative fraction of q has all the required ℓ_i, by the same bounded-multiplicity argument as §7 (now all ℓ_i>X^ε).
+
+For each such q the product g_i ℓ_i divides q−s_i, is >X^(δ_i+ε+o(1)), and all its prime factors are below X^θ_i because g_i≤M=X^(μ+o(1)) with μ<1/2<θ_i and the chosen ℓ_i exponent is less than θ_i. The remainder is ≤3X/(g_i ℓ_i)<X^θ_i. This proves uniform simultaneous smoothness. Taking the maximum θ across both signs bounds every prime factor of q²−1, and the LCM argument in §6 is unchanged.
+
+In the special split one-sign setting the moving analogue of §7's logarithmic mass inequality also gives upper relative nonsmooth proportion (1/2+ν+η)/θ for θ>1/2. Indeed all q−1 contain M (mass μ+o(1)), and the expected distinct-prime log mass from ℓ∤M, ℓ≤X^β, is β+o(1) for β<1/2−ν−μ−η. This follows from (7) summing over moduli Mℓ as above. The omission Σ_{ℓ|M} logℓ/(ℓ−1)=O(loglog(3M))=o(logX): split at (log(3M))², use the prime harmonic log bound below, and bound the tail by log M divided by the cutoff. Let β approach its level; apply the missing-mass argument with all factors of M below X^θ. This gives the same stronger one-shift threshold directly.
+
+The uniform moving-field assertions in this section are conditional on GRH and do not use the fixed-field unconditional constants as though uniform in moving fields. They are not a resolution of the remaining arbitrary-owner tail.
