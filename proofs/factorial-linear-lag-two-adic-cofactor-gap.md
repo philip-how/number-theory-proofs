@@ -12,7 +12,7 @@ where x,y>1 are arbitrary actual integral square-root divisors and A,B their pos
       4f                 if fcd ≡ 5 mod 8.
 Then for some explicit η=η(δ,ρ0)>0 and all sufficiently large n,
     |a A−B|≥F^η.                                               (1)
-For the first case the actual scale-matched roots are w x,y; in the second they are (w/2)x,y. In both cases the roots are automatically distinct.
+For the first case the actual scale-matched roots are w x,y; in the second they are (w/2)x,y. In both cases the roots are automatically distinct. The normalization a is itself subpower-sized uniformly even at linear lags: a≤4 rad((n+r)!)≤exp(O(n+r))=F^{o(1)}, by the elementary Chebyshev bound ∑_{p≤N}log p=O(N).
 
 In fact, for every t²|K with a'=K/t² and a'cd not congruent to 0 or 5 modulo 8, one has
     |a' A−B|≥F^η,
