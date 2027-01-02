@@ -1,8 +1,8 @@
 # New literal factorial continued-fraction short-period exclusions beyond the midpoint criterion
 
-**Scope:** AI-assisted proof note, independently checked by a separate review pass. Exact statements and limitations below; no fixed-shift closure is claimed.
+**Scope:** AI-assisted mathematical proof note, checked by a separate review pass. No resolution of the fixed-shift cases of Erdős #1102 is claimed.
 
-Uses the previously checked [midpoint theorem](factorial-literal-Pell-midpoint-continuant-exact-erasure.md). These are exact exclusions of specified short-period sectors at genuinely large actual square-erasure height, not an arbitrary isolated owner exclusion.
+Uses the [midpoint theorem](factorial-literal-Pell-midpoint-continuant-exact-erasure.md). These are exact exclusions of specified short-period sectors at genuinely large actual square-erasure height, not an arbitrary isolated owner exclusion.
 
 Fix c>0, s=±1, F=n!/c=D A² and F+s=T z², D,T>1 squarefree, A,z positive, gcd(D A,T z)=1. The canonical integer Pell unit beta=2F+s+2Az sqrt(DT) has canonical word length 2k, the number of digits through its convergent in the standard CF of sqrt(DT), which equals an odd multiple of the minimal period if beta is not fundamental. Let delta=(-1)^(k−1), and N=[[u,v],[w,t]]=M(a1)...M(a_(k−1)), M(a)=[[a,1],[1,0]], be the palindromic half-prefix. In the small-erasure branch z<A, delta=s, exact midpoint identities give
     u=z,  A=j z+v,  D A=l z+w,
@@ -58,3 +58,13 @@ For all sufficiently large n the second term dominates. Consequently negative ca
 ## 3. Scope and exact sizes
 
 These results improve the existing period exclusion significantly in the restricted large-erasure/short-length sector: the elementary continuant size bound alone only forces z^k <=(C D A)^(k−1), which permits z roughly A^(2/3) at k=3 and A^(3/4) at k=4. Here actual midpoint congruences force the much smaller scale sqrt A, or the explicit cubic nonprimitive exception. They apply to FULL square erasure z, not necessarily to a chosen p alone. In particular when p^e|z and p^e>F^(1/4+epsilon), the indicated short canonical lengths are impossible (positive outside the cubic exception, negative unconditionally). Generic actual squareowners may have longer periods; nothing here forces any row into the excluded period sectors.
+
+## 4. Exact nonrecurrence of the large full erasure in positive canonical length six
+
+The decisive identity (5) has another direct actual consequence without primitivity or any named preprint input. Suppose two positive signed rows n<m both have canonical length6 and the SAME full square erasure z, with
+    z>3 max(D_n,D_m)^2.
+Then (5) applies at each row, so
+    z−1=D_n v_n²=D_m v_m².
+The unique squarefree kernel of z−1 is therefore both D_n and D_m. Thus m!/n!=(A_m/A_n)^2 is a square. This is impossible for m−n>=2 by the classical Erdős–Selfridge theorem for consecutive products. For lag1 the ordinary actual common p² transfer already forbids the pair: choose ANY prime p|z, exterior to both n,m, then p² divides both normalized F_i+1, so p² divides m!/n!−1=m−1, impossible p>m. Hence no two such rows exist.
+
+In particular in the actual sector where the chosen full erasure consists of a single prime power z=p^e and z>3D_i², the SAME prime with the SAME square-erasure depth e cannot recur in two positive canonical-length-six rows satisfying that height threshold. This is exact nonrecurrence of a full erasure (or a lone repeated prime at fixed depth), considerably stronger than a gap bound in that narrow structural sector, but it is not an exclusion of an isolated p owner. If the prime occurs alongside other repeated factors so that the two full erasures differ, no such conclusion is asserted.
