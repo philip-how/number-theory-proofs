@@ -1,6 +1,6 @@
 # Simultaneous actual parity-genus log-star growth for any fixed shifted-power menu
 
-2 January 2027. AI-assisted proof note. Root's simultaneous exact-depth freezing improvement of the actual parity-genus construction. This unconditional result applies to any finite menu of fixed integer bases b_i≥2 and nonzero signed shifts c_i, i=1,...,r. No ERH, no ordinary-prime distribution and no EffectiveABC/Subspace input. It concerns parity kernels of true fixed-shift integer rows, not prime exponents or generic square-owner rarity.
+2 January 2027. AI-assisted proof note. The simultaneous exact-depth freezing improvement of the actual parity-genus construction. This unconditional result applies to any finite menu of fixed integer bases b_i≥2 and nonzero signed shifts c_i, i=1,...,r. No ERH, no ordinary-prime distribution and no EffectiveABC/Subspace input. It concerns parity kernels of true fixed-shift integer rows, not prime exponents or generic square-owner rarity.
 
 Write D_i(n)=sf(b_i^n+c_i) for sufficiently large n so all entries are positive, and define λ_i=0 if b_i is a prime power or if b_i is odd and coprime to c_i, λ_i=1 otherwise. Then for every sufficiently large X there are X^(1−o(1)) actual integer exponents n∈[X,2X] which satisfy simultaneously for all i
     ω(D_i(n)) ≥ log^* X−O_menu(1),
