@@ -63,11 +63,15 @@ No high-rank singleton in one family is excluded. The theorem instead prevents c
 
 ---
 
+---
+
 # Page-exceptional squareclass counting sharpens the reciprocal two-edge sieve to near-linear logarithmic rank loss
 
-2 January 2027. AI-assisted extension of the baseline sieve above. In the same setting, r,s∈[X,2X] primes, actual common ordinary p²|2^r+3 and p²|3^s+2, put D=ord_p(−2). For every fixed ε>0, take
+2 January 2027. AI-assisted extension of the baseline reciprocal two-edge sieve above. In the same setting, r,s∈[X,2X] primes, actual common ordinary p²|2^r+3 and p²|3^s+2, put D=ord_p(−2). For every fixed ε>0, take
 
-    L=log X/(log_2 X)^(5+ε).
+    L=log X/(log_2 X)^(2+ε). 
+
+Sections 1–4 first obtain exponent 5+ε; Sections 5–6 establish the stronger displayed bound.
 
 Then the number of ordered prime pairs admitting any such p with D≥X/L is o(X/log X). As before it applies also to shared contacts above the first native plateau at both rows, where pD divides the actual lifted order. The theorem does not apply to isolated singleton owners or plateau-only common contacts.
 
@@ -128,3 +132,27 @@ For exceptional pairs the quadratic could lose almost all its small-prime roots 
 by (2)–(1). The remainders were already negligible over the entire parameter bank. This proves the theorem without any assumption excluding the possible real zero. The arithmetic cost of that single squareclass is small enough to lose one full sieve dimension.
 
 All claims remain common-contact restrictions. In a shared native plateau with min depth≤w_p the wild prime p is not forced into the true period dividing rs−1, so the linear/quadratic system and the small hk parameter bank do not follow. No unpaired ordinary or native singleton elimination is asserted.
+
+## 5. Recover one small-prime dimension and improve the endpoint
+
+The preceding estimates can be improved to L=log X/(log_2 X)^(3+ε) for every fixed ε>0. Keep exactly the same two-polynomial sieve roots at l>z_0, but additionally sieve the linear polynomial hD+1 at every prime l≤z_0 not dividing h. These are legitimate exclusions because the actual prime p≥X/L exceeds z_0. Their product is at most
+    C (h/φ(h))/log z_0.
+Indeed Mertens gives the complete prime product, and restoring all primes dividing h multiplies by at most h/φ(h). Thus for nonexceptional pairs the full product is bounded by C (h/φ(h)) (log Q_0)²/(log X)². Bounded dimension remains at most 3 with the same uniform CRT error used above. The total weight is
+    Σ_{hk≤4L²} (h/φ(h))/sqrt(hk) ≪ L Σ_{h≤4L²} 1/φ(h) ≪ L log(2L).
+For the last estimate use h/φ(h)=Σ_{d|h} μ²(d)/φ(d), interchange the finite sums, bound the remaining harmonic sum by O(log(2L)), and use convergence of Σ μ²(d)/(d φ(d)). Hence the total nonexceptional main term is O(X L log(2L) (log Q_0)²/(log X)²)=o(X/log X) for the improved choice of L. For the exceptional family sieve the linear polynomial alone over all primes l≤z, yielding product at most C(h/φ(h))/log X. Using the crude bound h/φ(h)≤Σ_{d|h}1/φ(d)≪log(2L) and the exceptional capacity smaller than every inverse fixed power of log L again gives o(X/log X). All uniform sieve remainders are unchanged. This improves only the rank-loss endpoint for shared two-edge contacts, not singleton rarity.
+
+## 6. Effective L-value bound improves the endpoint to exponent 2+ε
+
+A further improvement follows using the entire nonexceptional Euler product. We prove the effective bound L(1,χ)≫1/log(2Q_0) uniformly for real primitive nonprincipal χ of conductor q≤Q_0 other than the Page exception. Use the classical zero-free region (shrink the absolute Page constant as needed), and the exact real-part logarithmic derivative identity for the primitive completed Dirichlet function, as in Davenport, Multiplicative Number Theory, Chapter 12, equations (17)–(18); see also H. Kadiri, Explicit Zero-Free Regions for Dirichlet L-Functions, https://www.cs.uleth.ca/~kadiri/articles/explicit_zerofree_regions_for_dirichlet_l_functions.pdf. For real s≥1 the identity reads
+    F_χ(s)=Σ_ρ (s−β)/[(s−β)²+γ²] = L'(s,χ)/L(s,χ)+(log q)/2+O(1),
+where ρ=β+iγ runs over the nontrivial zeros with multiplicity. The O(1) is uniform over 1≤s≤2, from the two possible gamma factors. Put s_0=1+1/log(2Q_0). The absolutely convergent Euler derivative at s_0 is at most −ζ'(s_0)/ζ(s_0) in absolute value, hence F_χ(s_0)≪log(2Q_0). Each summand is nonnegative. For |γ|≤1 the classical zero-free region and absence of the Page exceptional zero imply 1−β≥b'/log(2Q_0) for a fixed b'>0, so s−β≤s_0−β≤(1+1/b')(s−β) whenever 1≤s≤s_0. Therefore the summand at s is at most a fixed constant times that at s_0. For |γ|>1 the same comparison follows directly from 0≤s−β≤s_0−β≤2 and γ²>1. Summation and the same identity at s show |L'/L(s,χ)|≪log(2Q_0) throughout this interval. Integration across its width gives a bounded logarithmic ratio L(1,χ)/L(s_0,χ); both values are positive by continuity from the Euler product and nonvanishing. Finally the real Euler factors are bounded below by those with χ(l)=−1 at each prime, so
+    L(s_0,χ)≥ζ(2s_0)/ζ(s_0)≫1/log(2Q_0),
+proving the effective claimed bound at 1.
+
+For a nonzero nonsquare discriminant sieve all roots at every prime l≤z=X^η with l not dividing 6hkΔ. This excludes the respective bad primes; their removal is allowed. At every remaining prime the root count is 2+χ(l), and for l≥5 the sieve factor is bounded by
+    (1−2/l−χ(l)/l) ≤ (1−1/l)² (1−χ(l)/l) exp(C/l²).
+For primitive nonexceptional χ, the partial Euler product Π_{l≤z}(1−χ(l)/l)=(1+o(1))/L(1,χ) uniformly: the PNT bound established in §1 applies for every t≥z because z≥z_0, and partial summation bounds the omitted character prime reciprocal tail by o(1), uniformly; higher prime powers are absolutely summable with tail O(1/z). This also justifies passage from Euler products at σ>1 to 1. Restoring the excluded finite Euler factors costs at most Π_{l|6hkΔ}(1−1/l)^−3 ≪ (loglog(3·6hk|Δ|))³ (with a harmless fixed positive lower bound on the log-log). As hk≤4L² and |Δ|≪L⁴, that factor is O((log_3 X)^3) for L at the endpoint below. Hence the generic sieve product is
+    ≪ log(2Q_0) (log_3 X)³/(log X)².
+For zero discriminant use two distinct roots away from the bad primes dividing 6hk, and for nonzero square discriminant use three, giving equally strong or better estimates without any nonprincipal L-value input. All root counts are at most 3, and the bounded-dimension upper sieve and its remainders remain as in §2. The weighted parameter sum is O(L log(2L)) as before. With the improved endpoint
+    L=log X/(log_2 X)^(2+ε), every fixed ε>0,
+we get total nonexceptional main terms O(X L log(2L) log(2Q_0) (log_3 X)^3/(log X)^2)=o(X/log X). The Page-exceptional family remains negligible by the original §3 arithmetic capacity and the single linear sieve of §5. This proves the improved theorem for the same shared reciprocal contacts. No singleton restriction is claimed.
