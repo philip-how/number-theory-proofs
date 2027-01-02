@@ -62,3 +62,16 @@ Finally if a²|n!+c then K(n!+c) divides (n!+c)/a² up to its sign (and n!+c pos
 
 
 AI-assisted research note. The derivation was separately checked internally, relying on the stated external preprint theorem; that theorem itself has not been reproduced here. No claim of fixed-shift closure.
+
+
+## 5. Further inverse-Dickman endpoint (2 January 2027)
+
+The fixed-shift window can be sharpened without additional arithmetic input. Put \(L=\log X\), \(l=\log L\), \(y=X/(2r+3)), and let (u_X>1) be the unique solution of \(\rho(u_X)=1/X\). Set \(T=y^{u_X-10}\). The standard fixed-shift Dickman ratio, obtained by integrating \(-\rho'(v)/\rho(v)=\xi(v)+O(1/v)\) over the length-ten interval, gives
+
+\[\rho(u_X-10)=X^{-1}\exp(10\xi(u_X)+o(1))=X^{-1}(\log X)^{10+o(1)}.\]
+
+Here \(u_X\sim L/l\) and \(\xi(u_X)=l+o(1)\). The smooth bank argument of §2 applies directly with \(T\) in place of \(Q\); there are \(\gg T\rho(u_X-10)\) odd squarefree test integers in \([T,2T)\). The named dyadic quadratic sieve, taking \(|D|\le T\), gives \(O(\log T/\rho(u_X-10))\) admissible signed normalized discriminants. The classical primitive-character large sieve instead gives \(O(1/\rho(u_X-10))\) when \(|D|\le\sqrt T\). In both cases the uniform \(O_r((\log X)^2)\) row multiplicity of §1 applies after selecting one offending shift per physical row. Thus the number of exceptional rows in \([X,2X]\) is \(O_r(X/(\log X)^{6-o(1)})\) with the named sieve, and even smaller with the classical sieve. For all remaining rows simultaneously for every nonzero \(|c|\le n^r\), the normalized kernel exceeds \(T\) (named input) or \(\sqrt T\) (classical). For the unnormalized kernel of \(n!+c\), divide these bounds by \((2X)^r\), using the relation in §1.
+
+For an explicit expansion, the classical de Bruijn saddle-point estimate gives, writing \(U=\log u,V=\log\log u\),
+\[ -\log\rho(u)/u=U+V-1+(V-1)/U+O(V^2/U^2).\]
+Indeed solving \(e^\xi=1+u\xi\) gives \(\xi=U+V+V/U+O(V^2/U^2)\); integration by parts gives \(I(\xi)/u=1+1/\xi+O(1/\xi^2)\) for \(I(\xi)=\int_0^\xi(e^t-1)\,dt/t\). Substitution into the saddle-point formula proves the displayed expansion. If \(u=(1+1/l+\mu/l^2)L/l\), then the \(1/l\) terms in \(U+V-1+(V-1)/U\) cancel, yielding \(-\log\rho(u)=L[1+(\mu-1+o(1))/l^2]\). Therefore the new inverse-Dickman threshold includes every fixed \(\mu<1\) in the exponent coefficient \(1+1/l+\mu/l^2\) with the named input, and half this coefficient classically. The constant ten is conservative slack, not an optimal boundary; changing \(y\) to \(X\) and subtracting the polynomial shift-loss changes only the lower-order \(O_r(L)\) term in \(\log T\). This is still only a bound on individual extreme square-root-height divisors, not a joint-product theorem or arbitrary square-owner exclusion.
