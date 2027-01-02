@@ -1,4 +1,4 @@
-# Explicit all-color ordinary-square-free multiplier density exceeds 48.733%
+# Explicit all-color ordinary-square-free multiplier density lies between 48.733% and 48.785%
 
 2 January 2027. AI-assisted partial proof. Consolidated exact finite arithmetic and analytic tail certificate, extending the [redundancy-pruned bound](all-color-ordinary-density-redundancy-pruned.md). Only ordinary squares are screened, not native baseline squares.
 
@@ -203,4 +203,82 @@ Every list is sorted because p>d_p and the trial factorization produces ascendin
        = .487338838805404797... > .48733.
 
 Thus more than **48.733%** of odd multipliers simultaneously avoid every ordinary square divisor across all signed dyadic colors 2^(2^s m)±1. The artificial bank still overcounts ordinary events at native primes; no native baseline-square exclusion and no fixed-shift squarefree-infinitude claim.
+
+
+
+---
+
+## Part 3: Two-sided certificate for simultaneous ordinary-square-free colors: 48.733%–48.785%
+
+2 January 2027. Companion to the exact cyclotomic-tail and prime-prefix-trie lower certificates. Adds a rigorously rounded finite ordinary-prime Bonferroni UPPER bound, giving a narrow interval for the true simultaneous ordinary-safe density (not just its artificial-bank sufficient subset).
+
+For odd prime p, let e=ord_p2=2^s d (d odd), and w_p=v_p(2^e−1). Call p ordinary when w_p=1, equivalently 2^(p−1)≠1 mod p² by LTE. An odd m avoids ordinary squares across all signs and colors 2^(2^j m)±1, j≥0, if and only if m avoids every multiple of p d for ordinary primes p. Necessity from the previous LTE argument: any ordinary square requires p d|m. Conversely if p d|m, when s=0 use minus color j=0, and when s≥1 use plus color j=s−1. In the former ord_p2=d divides m and LTE lifts p because p|m; in the latter, 2^e≡1 and 2^(e/2)≡−1 mod p, m/d odd, so the half-order plus factor gains at least one p-adic valuation by LTE. Since p∤d, this gives an actual square. (For e even, v_p(2^(e/2)+1)=w_p since the minus factor is prime to p.) Thus this is the exact ordinary forbidden-modulus bank, rather than only a sufficient screen. A natural density on odd multipliers exists by finite CRT limits and summable tails, because the ordinary bank is a subfamily of the summable artificial bank.
+
+The lower density from the previous prime-prefix trie and cyclotomic/AP tail certificate is .487338838805404797... . For an upper bound, retain only finitely many *genuine ordinary* forbidden moduli. Use the same exact redundancy deletion through P0=4,000,000, although here deleting even a genuinely nonredundant ordinary modulus would only weaken the upper bound. Separate all retained pure-order primes (odd rank d=1), verify ordinariness by exact BigInt exponentiation mod p², and let C be the product of their ordinary avoidance densities (1−1/p). Every retained nonpure modulus p d is coprime to all pure-order primes in this bank: if a pure q divides d then q d_q=q divides d and the redundancy test would delete p d; if q=p, that modulus would be pure, contrary; no larger q divides d<p. Hence the event of avoiding all ordinary pure moduli is CRT-independent from the event of avoiding any union/intersection of retained nonpure moduli.
+
+Take the 2000 smallest retained nonpure moduli, then discard any from nonordinary p by exact mod p² test. There are 1999 surviving genuinely ordinary moduli. For these m_i, relative density on odd multipliers of their union of forbidden multiples is at least
+
+    S1−S2,  S1=Σ_i 1/m_i,    S2=Σ_{i<j} gcd(m_i,m_j)/(m_i m_j),
+
+by the first two Bonferroni terms and exact CRT multiple densities. Consequently true all-color ordinary-safe density is ≤ C(1−S1+S2). This upper bound uses no approximation of dependence among nonpure moduli.
+
+The following exact code computes an upward rational bound at scale 10^18. It uses downward-rounded individual S1 terms, upward-rounded S2 and pure product terms, and exact upward-rounded final bound. Order-finder modular multiplication below P0² is exact in IEEE doubles. The mod p² ordinariness checks and all probability denominator products are BigInts, since those products need not fit exactly in double precision. The gcd arguments themselves are integer moduli below P0² and exact.
+
+~~~javascript
+const P=4000000,sieve=new Uint8Array(P+1),pr=[];
+for(let i=2;i<=P;i++){
+  if(sieve[i])continue;
+  pr.push(i);
+  if(i*i<=P)for(let j=i*i;j<=P;j+=i)sieve[j]=1;
+}
+const ds=new Uint32Array(P+1);
+function pow(a,k,p){
+  let r=1;while(k){if(k%2)r=r*a%p;a=a*a%p;k=Math.floor(k/2)}
+  return r;
+}
+function pf(n){
+  let a=[];
+  for(const q of pr){
+    if(q*q>n)break;
+    if(n%q===0){a.push(q);do n/=q;while(n%q===0)}
+  }
+  if(n>1)a.push(n);return a;
+}
+let arr=[],pure=[];
+for(const p of pr.slice(1)){
+  let e=p-1;
+  for(const q of pf(e))while(e%q===0&&pow(2,e/q,p)===1)e/=q;
+  while(e%2===0)e/=2;ds[p]=e;
+  if(pf(e).some(q=>e%(q*ds[q])===0))continue;
+  if(e===1)pure.push(p);else arr.push({p,e,m:p*e});
+}
+function ordinary(p){
+  let x=2n,r=1n,k=BigInt(p-1),M=BigInt(p)**2n;
+  while(k){if(k&1n)r=r*x%M;x=x*x%M;k>>=1n;}
+  return r!==1n;
+}
+let goodpure=pure.filter(ordinary),S=10n**18n;
+const ceil=(a,b)=>(a+b-1n)/b;
+let pureprod=S;
+for(const p of goodpure)pureprod=ceil(pureprod*BigInt(p-1),BigInt(p));
+arr=arr.sort((a,b)=>a.m-b.m).slice(0,2000).filter(a=>ordinary(a.p));
+function gcd(a,b){while(b){let t=a%b;a=b;b=t;}return a;}
+let s1=0n,s2=0n;
+for(let i=0;i<arr.length;i++){
+  let m=BigInt(arr[i].m);s1+=S/m;
+  for(let j=0;j<i;j++)
+    s2+=ceil(S*BigInt(gcd(arr[i].m,arr[j].m)),m*BigInt(arr[j].m));
+}
+let U=ceil(pureprod*(S-s1+s2),S);
+console.log(goodpure,String(pureprod),arr.length,String(s1),String(s2),String(U));
+// [3,5,17,257,641,65537,114689,274177,319489,974849,2424833]
+// 499211514816820881 1999 23676950051935375 916542523556340
+// 487849257296730609
+~~~
+
+Every finite tested modulus is genuine ordinary, so the density upper bound is .487849257296730609. The exact lower certificate .487338838805404797... comes from a stronger artificial avoidance event and is therefore valid for the true ordinary-safe event. Together:
+
+    .4873388388054047 < δ_ord < .4878492572967307.
+
+Equivalently the proportion of odd multipliers simultaneously avoiding every ordinary square in every signed dyadic color is between **48.733% and 48.785%**, an interval of width under .052 percentage points. The density refers specifically to simultaneous avoidance across all colors and signs, not an individual color or full squarefreeness. Unknown native base-two square divisors remain outside the statement; no fixed-shift squarefree-infinitude result follows.
 
