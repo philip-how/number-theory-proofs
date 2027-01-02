@@ -168,3 +168,42 @@ As K>n, the second term is always o(H²). Therefore for ANY fixed delta>0 and AN
 Thus the full theorem is: for every fixed gamma>0, any fixed 0<delta<2gamma, every large n and every actual rough factorization F+sigma=K²uv with K>n, almost the entire specified primitive rectangle of side proportional to n^gamma has pairwise distinct discriminant squareclasses exceeding exp(delta (log n)²/loglog n). No upper restriction on gamma. This uses Ma/JLT as named research inputs. With Ma but ordinary LS only, allow delta<gamma; with only classical inputs (ordinary LS, the PNT, and the earlier Burgess/gcd dichotomy), allow delta<gamma/2. Taking gamma suitably large therefore gives an arbitrarily large FIXED multiplier delta in the superpolynomial kernel threshold, even on entirely classical inputs.
 
 The new multiplicity argument requires no small-weight bound at all beyond fixed polynomial H. Its denominator and interval lengths both contain M, which cancels without any height estimate on u,v. The resulting theorem is stronger than just choosing more weights inside the earlier small-height sector: it controls repeated compatible kernels even when integer determinant integrality alone is insufficient. It is still an every-row structural screen for actual weighted-discriminant images, not an argument forcing an image with a small kernel, and does not exclude an arbitrary isolated squareowner.
+
+## 7. Stretched-exponential weight menus and kernels; arbitrary actual heights or a stronger high-owner sector
+
+The preceding multiplicity method also gives substantially larger thresholds with no appeal to Ma's valuation asymptotic at all. Let 0<alpha<1 be fixed and now put D=exp(n^alpha). Set s=1 when using the JLT lossless quadratic large sieve (named research preprint), and s=2 when using the ordinary primitive-character large sieve (classical). For the ordinary LS version no new research preprint input is needed. Put beta=s alpha. We claim the following UNIFORM inventory bound: for any fixed R>0, for all real t with n^R<=t<=D,
+
+  #{positive squarefree d<=t compatible with all odd-valuation primes of F}
+      <= t^(beta+o(1)).                               (11)
+
+The o(1) is uniform over this whole t range, with alpha,R fixed.
+
+Use just the exact-once prime bin n/2<q<=n, which contains P~n/(2log n) primes all having v_q(F)=1. Put k=ceil(s log t/log(n/2))+2 and T=n^k. This ensures T>=t for s=1 and T>=(4t)^2 for s=2, uniformly for all large n. Use all products of k distinct primes in this bin, with support U of size binom(P,k). Since k=O(n^alpha/log n)=o(P), the elementary inequality binom(P,k)>=(P/k)^k gives
+
+  log(T/|U|) <= k(log k+log log n+O(1)).                (12)
+
+Uniformly for the t range, this is <=(s alpha+o(1)) log t. To see the uniformity, if k<=sqrt(log n), then log k+log log n=O(loglog n) and k=O(log t/log n+1) so (12) is o(log t) because log t>=R log n. Otherwise k=(s+o(1))log t/log n and log k+loglog n<=alpha log n+O(1).
+
+A candidate d has at most f<=log t/log(n/2)=O(k) prime factors in the bin. The nonzero Jacobi values are +1 and their fraction among U is at least
+
+  binom(P−f,k)/binom(P,k) >= exp(−O(k f/P)) = t^(−o(1)),
+
+uniformly, since k,f=o(P) and k/P→0. The binomial quotient follows from the product of the k ratios 1−f/(P−i), and the final estimate uses k=O(log t/log n). We do not require this fraction to tend to1; for alpha>=1/2 the loss may grow, but its logarithm is still o(log t).
+
+The ordinary LS with maximal primitive conductor 4t, or JLT with squarefree numerator limit t, now gives (11): each candidate contributes at least |U|² t^(−o(1)), while the total squared sum is <=T |U| times t^{o(1)} (logs from the dyadic JLT version are harmless, since log T=O(log t)). Divide by |U|² and use (12). Polynomial t<=n^R also have the stronger polylogarithmic bound from §6, using fixed k and ordinary LS.
+
+The weighted reciprocal inventory consequently satisfies:
+* If beta<1/2, for fixed kappa>0 choose R sufficiently large. The contribution n^kappa<d<=n^R is n^{−kappa/2+o(1)} by the fixed-k inventory. The remaining contribution up to D is at most n^{−R(1/2−beta)+o(1)} by dyadic summation of (11), using its uniformity and a geometric series with exponent bounded strictly below zero. Thus the full reciprocal square-root sum is n^{−kappa/2+o(1)}.
+* For beta>=1/2, the same dyadic summation gives for every fixed eps>0 a total O(D^(beta−1/2+eps)) over n^kappa<d<=D. At beta=1/2 the arbitrarily small positive eps dominates the logarithmic number of dyadic scales.
+
+Now take H=floor(exp(tau n^alpha)) with fixed tau>0. Assume actual K>n as always, and optionally assume K>=D^zeta for a fixed zeta>=0 (zeta=0 imposes no additional height restriction). Require
+
+  beta < 2 tau < zeta+1/2.                             (13)
+
+All conclusions of §6 remain valid with this H except that the previously polynomial weight budget is replaced by this stretched-exponential one. Indeed H=o(sqrt F) since alpha<1, so the gap |K(au−bv)|>>H sqrt F≫H² throughout the primitive rectangle gives positive nonsquares. Mobius inversion still counts (6/pi²)(H²/16)+O(H log H) primitive pairs; the aggregate gcd bound per a is exactly the same O((H+n)log n) because the q-adic affine root count has no restriction on H. Consequently the low polynomial kernels (<=n^kappa for arbitrary fixed 0<kappa<4sqrt(e)) occur in only O(H(H+n)log n/n)=o(H²) pairs.
+
+For larger d<=D, sum the multiplicity bound (9), which has no weight-height restriction. The inventory term is D^(beta+o(1))=o(H²) by the first inequality in (13). The weighted term is H²/K times the reciprocal square-root sum. If beta<1/2, this is automatically o(H²) by the first weighted inventory estimate and K>n. If beta>=1/2, we have zeta>beta−1/2 from (13), and choose eps<zeta−beta+1/2. The second weighted estimate then gives weighted term O(H² D^(beta−1/2+eps−zeta))=o(H²). Thus almost the entire primitive rectangle has sf(Delta)>D. The large kernels are pairwise DISTINCT: the ratio-spacing argument (8)–(9) gives uniqueness when its interval width is smaller than the rational denominator separation, which here follows from H²/(K sqrt D)<=D^(2tau−zeta−1/2)=o(1) by (13).
+
+In particular, with no additional bound on the actual owner K, take zeta=0. For every fixed alpha<1/2 using JLT only, or every alpha<1/4 using the entirely classical LS variant, one may choose beta/2<tau<1/4, and EVERY actual row/factorization has (6/pi²)(H²/16)−o(H²) distinct genuine discriminant kernels exceeding exp(n^alpha), with H=exp(tau n^alpha). No Ma input at all is needed here. For any fixed alpha<1, the same statement holds in the higher owner sector K>=exp(zeta n^alpha) provided zeta>beta−1/2 and tau satisfies (13). This is a true larger analytical range, but the owner-height condition in the latter extension is a hypothesis, not a proved generic property.
+
+These stretched-exponential weight menus are auxiliary coefficients chosen in an explicit rectangular sector; there is still no argument forcing an actual discriminator to have a small squarefree kernel in that sector. The result is not a proof of the factorial fixed-shift squarefree-infinitude problem.
