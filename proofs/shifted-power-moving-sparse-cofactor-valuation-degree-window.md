@@ -71,3 +71,29 @@ This is linear positive mass by the assumed upper owner-height cutoff. If A'_n i
 This result removes an actual sparse-cofactor shape for a substantial exponential owner-height window, even when the owner p itself has no compressed representation. The lower bound on p is needed for the two moving-gcd exclusions localizing the entire p-depth to one factor and eliminating a denominator p-valuation. The upper bound is needed because the cofactor removes p² from the factor of minimal possible degree. Neither bound is relaxed here. For c with a prime ℓ∤b occurring to exact exponent one, g=1 and the protected window reaches arbitrarily close to the maximum possible exponent 1/2, while keeping a fixed positive distance. If all primes of c divide b, the degree argument supplies no g and the theorem is not asserted.
 
 As with the owner theorem, for fixed shape bounds there is an ineffective uniform ε_0>0 such that every such cofactor profile at all large n must have some coefficient of height ≥ε_0 n: otherwise diagonalize a counterexample sequence with all normalized coefficient heights tending to zero. This does not prove that every actual cofactor admits a short expression, and no generic singleton-owner or #1102 closure is claimed.
+
+## 5. Stronger arbitrary balanced-divisor version, without any large-prime localization
+
+The same hypotheses on b,c,g and expression shape in fact yield a broader theorem: take ANY positive divisor m=N/E of N=b^n+c>0 with E an integer and
+    δ n log b ≤ log E ≤ (1/g−δ)n log b.                 (2)
+There cannot be infinitely many such m having bounded rational S-unit expression profiles with slow coefficients. No prime or repeated-square condition on E is needed. For c=3, g=1, this says that no divisor with both it and its complementary divisor of exponential height has a bounded rational S-unit formula of slow coefficients. It directly subsumes the actual prime-square cofactor theorem above by taking E=p² (adjust δ by a fixed factor).
+
+Keep f_n,A'_n,B'_n,s_n,t_n,u_n,w,z from §1, now for an arbitrary divisor m=N/E. For a nonzero S-integral rational x define L_S(x)=Σ_{ell∉S}v_ell(x)log ell≥0. From the quotient relation A'_n(z)/B'_n(z)=t_n u_n m and positivity/integrality of m, for every ell outside S,
+    v_ell(B'_n(z)) ≤ min(v_ell(A'_n(z)),v_ell(B'_n(z))) + max(0,−v_ell(t_n)).
+Therefore
+    L_S(B'_n(z)) ≤ N_gcd,S(A'_n(z),B'_n(z))+h(t_n).
+The outside-S gcd of coprime A'_n,B'_n is o(n): if it were ≥ε n on an infinite subsequence for some fixed ε>0, the moving gcd theorem on that subsequence, with fast-coordinate small-translate alternative excluded and relative threshold chosen small enough, would contradict this lower bound. If a factor is constant primitive ±1 the same o(n) conclusion is immediate. Thus L_S(B'_n(z))=o(n). The quotient relation then implies
+    L_S(A'_n(z)) = log m + o(n),
+using that the fixed-S mass of the integer divisor m is at most that of N, which is O_S(log n) by the fixed-prime bound in §2, and that the signed outside-S valuation sum of the scalar t_n has absolute value ≤h(t_n)=o(n). Likewise L_S(f_n(w))=log N+o(n), since f_n(w)=s_n N with s_n slow.
+
+In the integral polynomial ring of all fast coordinates (w is one), let D_n be a primitive gcd of f_n and A'_n and put R_n=f_n/D_n. Because f_n is squarefree, R_n and A'_n are coprime. The integer factorizations f_n=D_nR_n and A'_n=D_nA''_n hold by Gauss and preserve nonnegative outside-S valuations at the S-unit tuples. If R_n is constant, then R_n=±1 because f_n is primitive, so L_S(A'_n(z))≥L_S(f_n(w)). This would imply log m≥log N−o(n), contradicting log E≥δ n log b. Thus R_n is nonconstant eventually.
+
+It contains at least one irreducible binomial factor H_n of f_n. All factors are equivalent to the fixed-variable univariate factors in w because f_n is univariate with nonzero constant. Applying §2 to this H_n and using nonnegative outside-S valuations of all other evaluated factors gives
+    L_S(R_n(w))≥(n/g)log b−o(n).
+At each prime ell outside S, v_ell(R_n(w))≤v_ell(N)+v_ell(s_n), while v_ell(A'_n(z))≥v_ell(m)+v_ell(t_n) by S-integrality of B'_n. Since v_ell(m)=v_ell(N)−v_ell(E), this yields
+    min(v_ell(R_n(w)),v_ell(A'_n(z)))
+      ≥ v_ell(R_n(w))−v_ell(E)−max(0,v_ell(s_n))−max(0,−v_ell(t_n)).
+Summing with log ell gives
+    N_gcd,S(R_n(w),A'_n(z)) ≥ L_S(R_n(w))−log E−h(s_n)−h(t_n)
+       ≥ δ n log b−o(n)
+by (2). The moving gcd theorem contradicts this lower bound for the coprime slow-height R_n and A'_n, again fixing positive degree subsequences and excluding a constant A'_n directly. This proves the stronger theorem. All scalar corrections are slow, and the proof does not assume existence or size of any prime factor of E. The fixed-shape uniform positive linear coefficient-height cost of §4 also follows for the balanced-divisor version by the same diagonal argument.
