@@ -183,3 +183,50 @@ All other ranks (composite odd d) can be assigned by the original model rules. T
 For any fixed odd prime p with assigned rank d>1, membership on odd PRIME multipliers r occurs only if d=r, at most one r. This is true whether d equals the genuine actual rank or is a completely incorrect label. Thus asymptotic p-divisibility or p²-divisibility agreement on all prime rows, even for every fixed p separately, only constrains rank-one seed factors; it cannot reconstruct actual higher ranks by the positive-density symmetric-difference argument valid on all odd composite multipliers. Here we prove the much stronger exact congruence agreement at the growing prime-range/depth (1) despite that invisible rank-label freedom.
 
 The obstruction applies to approaches that reduce to prime exponents and prove growing local modular information there while retaining only abstract homogeneous divisibility and rank congruence/height constraints. It does not apply to approaches genuinely using ord_p2=2d at the high new owners, or coupling prime rows to all-multiplier arithmetic strongly enough to invoke residue rigidity. No original squarefree-infinitude conclusion follows.
+
+
+---
+
+# Growing local residue countermodels also match rough composite multipliers and fixed small cores
+
+2 January 2027. AI-assisted extension. Extends the prime-row growing-residue countermodels substantially: one can match every actual cyclotomic layer modulo growing primes depending on its LARGEST prime index factor, despite fake primitive rank labels and opposite squarefree behavior. Consequently the same growing local agreement holds not just on prime rows, but on arbitrary rough composite multipliers and fixed small cores times rough multipliers. This remains a precise logical limitation of restricted-row congruence/arithmetic criteria, not a statement about the original sequence.
+
+Use the homogeneous cyclotomic-lattice opposite countermodels (clean and bad) with fixed exact prefix D0, possibly enlarged to D1 as before. Fix nondecreasing f(R)→∞, integer h(R)≥1 nondecreasing, with f(R)<R and h(R)f(R)≤C log R for all sufficiently large R (can adjust finitely small values). Put
+
+    Q(R)=prod_{p≤f(R)} p^{h(R)}.
+
+Thus log Q(R)=O_C(log R), and Q(R) is a divisibility-nondecreasing function. For d>1 odd write L=P^+(d), its largest prime factor. In BOTH models we can arrange
+
+    F_d G_d ≡ Φ_{2d}(2) mod Q(P^+(d))                            (1)
+
+at every such rank d, where F_d is its abstract primitive layer and G_d its inherited imprimitive correction. Every prior property remains: exact divisor-LTE/gcd lattice, disjoint primitive label sets p≡1 mod2d, exact initial prefix, near-layer relative error d^{-2}, radical defect O(log m), clean SF on all sufficiently large prime rows, and bad eventual nonsquarefreeness across all odd rows.
+
+## 1. Layer congruence compatibility despite index primes in the modulus
+
+The actual primitive/imprimitive decomposition at rank d is
+
+    Φ_{2d}(2)=F_d^* G_d^*,
+
+where every prime of F_d^* has true order 2d and hence is ≡1 mod2d, and G_d^*=1 or the largest prime L of d, with exponent exactly one. For the latter, the actual imprimitive source p=L has earlier genuine rank r with d=r p^j (j≥1), p≡1 mod2r. This follows from actual LTE and the inherited cyclotomic grouping proved in the base countermodel note, or the usual Möbius valuation formula. The model also has G_d=1 or L, from an earlier assigned rank r' with d=r' L^j and L≡1 mod2r'. Thus both actual and modeled imprimitive corrections are either 1 or this same index prime, regardless of whether their rank identities agree.
+
+At a new rank d, write F_d=M_d q_d, where M_d=1 or the distinct marked prime p_d squared, p_d≡1 mod2d and p_d>2d. As f(L)<L, every prime factor of Φ_{2d}(2), G_d and M_d is >f(L): all primitive primes exceed2d, and the only possible imprimitive prime is L. Therefore prescribe the reduced CRT class
+
+    q_d ≡ Φ_{2d}(2)(G_d M_d)^−1 mod Q(L),
+    q_d ≡1 mod2d.
+
+These two constraints are compatible even when Q(L) shares small index primes with d. Indeed let H=gcd(2d,Q(L)). All primes ℓ|H are strictly smaller than L (including 2), so whenever G_d or G_d^* equals L with earlier rank r'=d/L^j, one has H|2r' because removing L-powers does not remove any ℓ-primary factor of 2d. Its congruence label L≡1 mod2r' then gives L≡1 mod H. Thus G_d≡G_d^*≡1 mod H. Also M_d≡1 mod2d and F_d^*≡1 mod2d, so Φ≡1 mod H. The required quotient class is precisely 1 mod H, as desired. The largest index prime L is the only possible genuine incompatibility in this reasoning and is deliberately excluded by f(L)<L.
+
+The combined modulus is ≤2d Q(L)≤d^{O_C(1)}. The same near-target interval T'_d=Φ_{2d}(2)/(G_d M_d) has log T'_d≫d/loglog d and relative length d^{-2}. Thus Siegel–Walfisz with fixed sufficiently large log-power exponent still gives far more than O(d²) new primes in its reduced CRT class, as before. Choose q_d there unused. This proves (1) uniformly for every sufficiently large d, not only prime ranks. Since d≤D1 layers are exact, (1) also holds there; choose D1 beyond the uniform threshold as in base proof. All mark sets and valuation-lattice conclusions remain unchanged.
+
+## 2. Transfer to rough multipliers, fixed small cores, and balanced prime products
+
+Let m=u v be odd where u≤D1, all prime factors of v exceed D1, and v>1. Put R=P^−(v). Any divisor d|m either divides u (hence d≤D1, its layer exact), or contains a prime from v, in which case P^+(d)≥R. Nondecreasing f,h ensure Q(R)|Q(P^+(d)). Apply (1) to every nonexact layer and multiply, using the exact modeled and actual cyclotomic products:
+
+    Y_m=prod_{d|m} F_d G_d ≡ prod_{d|m} Φ_{2d}(2)
+        =2^m+1 mod Q(R).                                      (2)
+
+For u=1 this covers every multiplier with least prime factor >D1, with growing congruences whenever that least prime factor tends∞. In particular it matches all sufficiently large prime multipliers, all fixed-length balanced prime products, and arbitrary growing numbers of prime factors as long as the least prime factor grows. For any fixed small core u≤D1 it does the same along u times such rough products. The modulus bound is in terms of R, not m; no claim of growing complete local data along every integer multiplier.
+
+Furthermore fix any u≤D1 with actual 2^u+1 squarefree, including u=1. Let v be a product of one or more distinct odd primes in [R,2R) with R sufficiently large (depending on retained prefix and u), so m=u v as above. In the clean model every assigned rank d|m not dividing u contains a prime≥R, hence d>D1; all its labeled primes p>2d≥2R are ordinary simple in the model and cannot divide m (all factors of u below R, factors of v below 2R). Thus no inherited exponent increase occurs at those new layers. For d|u all labels and native depths are actual retained values, and as R increases none of their finitely many primes divides v. Hence their valuation contributions in Y_m equal those in the squarefree Y_u=2^u+1. All primitive supports disjoint, so the entire Y_m is squarefree. The bad model makes every sufficiently large odd m nonsquarefree, including ALL these balanced prime products with fixed core. Congruence agreement (2) therefore holds on the same rich structured multiplier families on which the models have opposite squarefree behavior.
+
+This substantially extends the prime-row-only obstruction: even growing complete local congruences on all increasingly rough multipliers, and on every bounded exact small core times rough multipliers, can coexist with the full abstract divisor-LTE lattice and opposite squarefree behavior. It does not contradict all-multiplier rigidity: roughness tends∞ excludes the positive-density sets of multiples of any FIXED fake rank where rank discrepancies would be visible. The model necessarily sacrifices local agreement on those fixed-rank-rich multiplier families. It also sacrifices true ord_p2=2d for newly assigned labels and the exact global exponential recurrence. No original squarefree-infinitude conclusion follows.
