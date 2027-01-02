@@ -1,6 +1,6 @@
 # Exact literal shifted-factorial ring-class systole and repeated-owner order laws
 
-2 January 2027. AI-assisted partial result. For a positive fixed shift, the natural imaginary quadratic order has an exact minimum for its actual oriented factor ideals. This differs from the cofactor-product Pell field: the order and its discriminant depend only on the literal factorial and fixed normalization, not on its factorization. The minimum and the resulting exact owner order restrictions are unconditional at all heights. They do not exclude arbitrary isolated squareowners.
+2 January 2027. AI-assisted proof note. For a positive fixed shift, the natural imaginary quadratic order has an exact minimum for its actual oriented factor ideals. This differs from the cofactor-product Pell field: the order and its discriminant depend only on the literal factorial and fixed normalization, not on its factorization. The minimum and the resulting exact owner order restrictions are unconditional at all heights. They do not exclude arbitrary isolated squareowners.
 
 ## 1. Literal order and prime-to-conductor restriction
 
@@ -85,3 +85,34 @@ For a chosen so that h|ar, this recovers near the complementary order bound. The
 ## Scope
 
 These laws use the literal order Z[√(−n!/c)] and the exact one-sided ideal factorization of 1+√(−n!/c). The shortest relation law is specific to the actual norm; it is not the assertion that an arbitrary abstract ray bank can have high rank. However the ring class group has size on the order of √F times arithmetic factors, leaving huge capacity for the orders in (3)–(5). No arbitrary p² rarity, no fixed-shift squarefree infinity. Exact normalized squares (and pure-power rows for the single-owner law) have not been excluded by these arguments.
+
+## 6. Sharper direct lattice separation (no local determinant needed)
+
+All inequalities in Sections 3–5 for a singleton can in fact be sharpened by the exact systole itself. The order relation vector ar at p and the actual multiple m(h_q) are both in the relation lattice, so their difference is a nonzero relation. If a,m≥1 and C>1, it cannot equal ±(h_q): its cofactor coordinates equal −m h_q, which forces m=1 and the negative sign in any equality, but then the p coordinate equation ar−h=−h forces ar=0. Thus the strict exact law is
+
+    |ar−mh| log p + m log C > log N      (all integers a,m≥1).
+
+Taking a=m=1 (and r>h) gives r>2h directly. Taking a=1,m=2 then gives the sharper p^r > p^(3h)/C (instead of F p^(2h)/C²), in particular r≥3h if C≤p. Taking a=h/gcd(r,h), m=r/gcd(r,h), gives strict r/gcd(r,h) > log N/log C. For residue-sensitive rounding write r=jh+d, 0≤d<h; comparing m=j and m=j+1 gives respectively
+
+    (j−1) log C > (h−d) log p,
+    j log C > d log p.
+
+At h=2, if r is odd this yields r>2 log p/log C+3, and if r is even the stronger r>4 log p/log C+2. All follow exactly from lattice separation and preserve the nontrivial-cofactor hypothesis. The determinant proof in Section 5 is an independent weaker bound and may be omitted when this concise argument is used.
+
+## General actual divisor and whole square-part order
+
+For any proper divisor d=∏p^b_p of N, 0≤b_p≤h_p, with oriented ring class order k, the relation lattice gives for every integer m
+
+    Σ_p |k b_p−m h_p| log p ≥ log N
+
+unless k b_p=m h_p for all p (the exact proportional zero vector); equality occurs only at the ±full vectors. In particular a nontrivial proper d has class order at least 3 unless d²=N: if k=2 then the coordinates 2b_p−h_p have absolute values ≤h_p; the only permitted nonzero vectors at that weighted length are ±(h_p), which would give d=N or d=1. This is a direct sharpening/simplification of Section 3.
+
+Write N=T z² with T squarefree, and suppose z>1, T>1. The oriented ideal of z has some ring class order k. If k is even, choosing m=k/2 leaves precisely the nonzero vector −(k/2)(h_p mod 2). It cannot equal ±full actual exponents because at an even-depth prime the parity coordinate is zero while h_p>0; if there are no even-depth primes, a mixed odd-depth profile h_p>1 also cannot have equality unless all h_p equal k/2 (the exact proportional power case). To avoid overstatement, the uniform conclusion uses non-strict systole:
+
+    (k/2) log T ≥ log N,   k ≥ 2 log N/log T.
+
+If k is odd, set m=(k−1)/2; the vector equals b_p−m(h_p mod2), with b_p=floor(h_p/2). It cannot vanish at any even-depth actual p. More generally if it vanishes identically then all nonzero h_p equal k (odd), i.e. N is an exact kth power of its squarefree kernel; that is a genuine proportional exceptional case. Outside it, the triangle inequality bounds the weighted length by log z + m log T, so
+
+    k ≥ 3 + 2 log z/log T = 2 + log N/log T.
+
+This gives whole-square-part class order pressure when T is small, with the exact large repeated-prime case retained; no assertion that the proportional perfect-power exceptions are impossible. The exact vector inequality is usually more informative than the coarse odd-order bound.
