@@ -67,3 +67,22 @@ For every fixed γ<exp(d_w) (approximately 1.6073), choose d'<d_w such that γ<e
 ## 5. Uniform moving signed shifts and menus
 
 The palette depends on b and X only. In section 1 omit q|b v, but need not omit q|c: a zero coordinate q∤b automatically has q∤c, and nonzero coordinates at q|c cause no difficulty. Thus the entire palette and character/lift counts are uniform over all nonzero signed integers c. The sole size dependence is the four-row multiplicity in section 2: if log max(2,|c|)≤ε_b X with fixed ε_b<log b/8, then b^n+c>0 and the approximation error there is O(|c| T^(−1/2)b^(−n/2)) with an absolute constant. Comparing two rows as before gives error ≤O(exp(ε_b X)b^(−X/4))=o(1) uniformly. Hence the same multiplicity and exceptional estimate O(X^(1−κ)) hold separately for every such moving c. One may union any prescribed shift menu of at most X^β elements with β<κ, obtaining O(X^(1−κ+β)), still power-saving. The same statement applies on the good scales of section 4. This does not require the shifts to be pairwise distinct except for menu counting, nor any distribution of ordinary primes conditional on shifts.
+
+## 6. The larger cutoff holds uniformly at every scale
+
+2 January 2027 strengthening. The preceding Section 4 can be replaced by an all-scale power-saving result, with cutoff
+```
+γ < exp(1−R/I) = 1.607334...,
+R=1957/576−(169/144)log 2−0.182568−109/2520,
+I=50/11−2/35.
+```
+In particular it holds for every γ<exp(0.4745826489) on **all** integer and prime exponent scales, not merely a positive lower density of doubly logarithmic scales. The small difference between the two constants is immaterial.
+
+The additional named input is Ogarko v2 Proposition 7.1 (equations 7.1–7.3, [primary source](https://arxiv.org/html/2612.36233v2)), the pre-averaging determinant inequality
+```
+F(t)=max(0,min(11t/12−1,t/3,1−t/12)),
+Σ_{q Wieferich} F(q/m) log q ≤(R+o(1))m.
+```
+The function F is supported in [12/11,12], with maximum 4/5 and integral I. Fix θ>exp(R/I−1), with θ<1 and choose A such that γ<A<1/θ, A>1. Such θ,A exist by the stated cutoff. Use PNT and the named PD law to calculate natural prime density d=1+log θ for D={q : log P⁺(q−1)/log(q−1)≤θ}; here θ>1/2, so this is the Dickman consequence. Its weighted localized count is (dI+o(1))m for the weight F(q/m) log q, by fixed proportional interval PNT and step-function approximation. Subtract the Wieferich upper bound and obtain (dI−R−o(1))m ≫m weighted mass on D∩ordinary. With m=floor(Q/12), Q=(log X)^A, it implies ≫Q/log Q ordinary primes q∈[aQ,Q] for some fixed a>0, for every sufficiently large Q. Omit fixed q|bv. All remaining q satisfy P⁺(q−1)≤(q−1)^θ≤Q^θ.
+
+This supplies exactly the palette of Section 1 with the enlarged γ range, at **every sufficiently large X**. Sections 2 and 3 are unchanged: log lcm(q−1)=o(log X), q∤P, and t≫Q/log Q; both quadratic character and exact lifted congruence counts have fixed power savings. Section 5's uniform moving-shift condition and prescribed polynomial-size menu extension follow as before. The result is a partial exclusion of near-perfect-power rows, not the generic fixed-shift squarefree-infinitude theorem. The named preprint inputs are not independently reproved.
