@@ -68,3 +68,40 @@ For all sufficiently large n Ma's same theorem on fixed power band (n^(1/4), n^(
 ## Scope and what remains open
 
 The arithmetic point exists for *every* literal fixed-shift factorial row (squarefree or not). The twist-normalized canonical height is factorial-scale, and the small-prime saturation argument rules out all global rational divisibility primes even if T or the actual removed squarepart z is huge or composite. It uses Ma's explicitly named modulus-3 pointwise full-band and fixed subband weighted valuation theorem (research preprint, not an assumption about distribution of actual exterior owners); if one elects not to invoke that input, §§1–2 give the same primitive conclusion conditional on the displayed weighted mod3 mass and existence of the one bad prime with j≥1. No assumption on Mordell rank, torsion classification or cofactor period is made. It does NOT imply that every actual T has rank one or that actual squareowner z is 1; a primitive point can have an arbitrarily deep local reduction at exterior primes. No fixed-shift closure or priority claim.
+
+## 5. Every actual reciprocal companion is globally primitive as well
+
+This addendum (Pell agent's observation) supplies a second genuine point at every factorial row, also primitive for all rational division primes. It uses the full fixed-modulus-six weighted factorial mass in the same named Ma theorem. The reciprocal twist is distinct; no rank equality between the two curves is assumed.
+
+Write the same F=n! as A U^6 with A>0 sixth-power-free and U positive integer. On the genuine reciprocal Mordell twist
+   E'_T: y²=x³+B' T³,   B'=c² A,
+take
+   Q'=(cT/U², cT² z/U³).
+This is a rational point, since y(Q')²=c²T³(F+c)/U^6=c²A T³+c³T³/U^6. The signed fixed c is allowed. Normalize by the twist isomorphism x↦x/T over Q(sqrt T), denoting the image Q_rec. Its rational x-coordinate is c/U², with
+   h(c/U²)=2 log U+O_c(1)=(1/3)log F+O_c(n),
+because log A≤5 sum_(q≤n)log q=O(n). Also log(2+|B'|)=O_c(n). Thus the same elementary uniform canonical height comparison (1) gives
+   hhat_(B')(Q_rec)=(1/6+o(1))log F,
+so Q' is non-torsion.
+
+Suppose Q'=[ell]P for a rational prime ell. For any q≤n with q∤6c ell, again T,z are q-units. Write v_q(F)=6j+e, 0≤e<6. Select nonzero e as specified below. The integral short Mordell model E'_T at q≥5 has coefficient valuation e∈{1,…,5}, hence is minimal with additive potentially good reduction. By the standard Kodaira table for Mordell models in residue characteristic≥5, the types for these five valuations are II, IV, I0*, IV*, II*, with geometric component group orders 1,3,4,3,1 respectively (rational component order divides these). The quotient by the formal H_q therefore has order q times a divisor of the stated component order. Select residues e according to the division prime:
+- for ell=2 take e∈{1,2,4,5}, avoiding component order4;
+- for ell=3 take e∈{1,3,5}, avoiding component order3;
+- for ell≥5 take all e∈{1,2,3,4,5}.
+At every such q (and q≠ell) multiplication [ell] is an automorphism on that quotient and is an automorphism/isometry on H_q.
+
+Discard j=0 for now. The actual Q' has x-valuation −2j and y-valuation −3j, so it lies in H_q with exact formal depth j. The unique local ell-preimage P is in H_q with the same depth, giving
+   v_q(x(P)/T)=−2j=−(v_q(F)−e)/3.
+Therefore its rational denominator logarithmic height is at least the sum of these 2j log q weights. The omitted fixed primes dividing 6c, plus moving ell, cost O_c(n) in full factorial log mass as before. The discarded j=0 valuations are at most5, costing ≤5 sum log q=O(n); also subtracting the e terms costs O(n). Ma's named full-band theorem at modulus6 and the selected residues gives
+   h(x(P)/T) ≥ (w_ell/3+o(1))log F,
+where w_2=4/6, w_3=3/6, w_ell=5/6 for ell≥5. All possible selections are from these three fixed menus, hence the o(1) is uniform in a moving ell. The normalized twist height comparison gives hhat(P_rec)≥(w_ell/6+o(1))log F. But hhat(Q_rec)=ell² hhat(P_rec), impossible since ell² w_ell>1 uniformly in every case (already 4·(4/6)>1 at ell2, and 9·(3/6)>1 at ell3).
+
+Thus Q' has no exact rational division [m]P for any m>1, pointwise on every sufficiently large fixed-shift factorial row. This proof uses only the formal depth at small primes dividing the sixth-power-free part, with exact named Ma weighted mass. It does not require any exterior prime, nontrivial T, rank assumption, or torsion classification. The original Q and reciprocal Q' are both globally primitive actual points on their respective Mordell twists; no claim that these two twists are isogenous or their Kummer extensions independent is made. The original generic squareowner question remains open.
+
+
+## 6. Saturation modulo torsion and exact local rank-one index
+
+The standard rational torsion classification for y²=x³+b (replace b by its sixth-power-free part) gives only trivial torsion, order 2 when b is a cube, order 3 when b is a square or b=−432, or order 6 when b=1. For the original coefficient b=cD²T³, Ma's fixed modulus 3 weighted valuation mass supplies q≥5 outside c with v_q(b)=2 or 4, excluding a cube or the exceptional coefficients; thus torsion is trivial or C3 on x=0. For the reciprocal coefficient b'=c²AT³, modulus 6 weighted mass supplies primes q≥5 outside c in both residue sectors e=1 and e=2. These primes are units of T, so b' is neither square nor cube even after removing sixth powers, and has neither exceptional coefficient. Hence reciprocal torsion is trivial.
+
+For the original point suppose Q=[ell]P+τ with ell prime and τ torsion. For ell≠3, [ell] is an automorphism of torsion, so shifting P by torsion contradicts exact primitivity. For ell=3 and τ≠0, at every selected q|D of §3 with j≥1, τ must equal the local 3-torsion point S in the coset Q+H. Indeed the component quotient E(Q_q)/H has 3-primary order 3, and H is pro-q, making its torsion-free prime-to-q quotient injection exact on C3. Then Q−τ is formal of exact depth j. The class of P in E/H is killed by 3, so either P itself is formal of depth j by [3]-isometry, with v_q x(P)=−2j, or P=S''+R' where S''=±S is a nonzero 3-torsion point and R' is formal of depth j: by the same addition formula v_q x(P)=e+j. Both cases imply |v_q(x(P)/T)|≥j. For rational x(P)/T the logarithmic height is at least half the sum of absolute finite valuations weighted by log q. By modulus 3 mass and deletion of j=0 primes as above, ∑_{q|D}j log q≥(2/9+o(1))log F, hence hhat(P)≥(1/18+o(1))log F. Then hhat(Q)=9 hhat(P)≥(1/2+o(1))log F, impossible. The τ=0 case was excluded in §3. Thus both points are primitive modulo torsion (not only in the literal rational group).
+
+Consequently, if the rank of either curve over Q is 1, the point is a generator modulo torsion. Let p>n be an actual exterior owner with h=v_p(F+c)≥2 and e=floor(h/2). For n large, p≥5 and p∤c,D,A,U,X_0. On either curve the actual x-coordinate has valuation 0 for even h or 1 for odd h, the y-coordinate has valuation e for even h or e+2 for odd h, and the coefficient b has valuation 0 or 3 respectively. The duplication identity x(2Q)=x(Q)(y²−9b)/(4y²) therefore gives v_p x(2Q)=−2e, so 2Q lies in the formal subgroup H with parameter of exact valuation e; Q does not lie in H, and its class in E(Q_p)/H has order 2. The same computation applies to Q'. For rank one, the rational subgroup is generated by Q and torsion of order at most 3 (or by Q' alone). Any odd multiple of Q lies outside H even after translation by torsion, since the class of Q has order 2 and the torsion has odd order. An even multiple belongs to H after torsion translation only if the translation is trivial, because H is pro-p and p≥5. By continuity this remains true in the local closure, since H is open. Hence the formal logarithm of closure(E(Q)) intersect H is exactly p^e Z_p, of index p^(e−1) in the full formal logarithm group p Z_p. This is a precise detector of the erased owner's squarepart depth in rank one, not an exclusion of actual owners; there is no contradiction from arbitrarily large local index alone.
