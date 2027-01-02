@@ -128,4 +128,51 @@ In particular for ACTUAL POLYNOMIAL-HEIGHT native p (log p∈[c_1 logR,c_2 logR]
 
 Finally in the unconditional power-scale theorem one may state margin M_C+e M_R−e log A≥R^λ with β≤λ, instead of the finite-J ratio θ_J condition, after choosing J sufficiently large in terms of fixed e. Indeed if M_R−logA≤0, the discrepancy from θ_J−e is at most |θ_J−e| logA≤2|θ_J−e|R^β≤R^λ/4; if M_R−logA>0 and θ_J≥e the discrepancy helps. Even without using θ_J≥e, root mass is at most 2logA+O(1) from the two fixed neighbors, so |M_R−logA|≤logA+O(1). The same vanishing relative coefficient error is therefore absorbed by a fixed fraction of the margin. The flexible logarithmic-scale versions similarly permit the exact coefficient e after enlarging fixed J if G≥Z. This makes the improvement of the root-neighbor coefficient explicit.
 
-AI-generated mathematical note with independent internal checks. This does not claim an unrestricted fixed-shift squarefree-infinitude result or a refereed theorem.
+## 7. Low-period exceptional graph roots: restore the stronger count for ALL actual roots of b^h+c
+
+For the linear target F=X+c with fixed nonzero c, the stronger count (2) actually requires NO fixed-A privacy, primeness, ordinary depth, high-level order, or sparse composite support if λ>β. This is the genuine power-saving range when λ>β+γ. The proof uses the literal same-owner progression for each exceptional fixed A in the polynomial localization, and separates the very high q-adic contact levels rather than bounding their valuations by the full archimedean height R. It combines the previous source-progression mean with the actual grid's small list of assigned cofactor primes.
+
+Retain all hypotheses of §3 with fixed e,J and logA∈[R^β,2R^β], λ>β, G=R^λ, Z=R^β, support U≤R^γ. The fixed-A bound is no longer assumed. In the flexible scales (§6), the same proof applies provided G≥C_{e,J}(Z+1) for a sufficiently large fixed constant, with grid bound
+
+    O((1+R/G) D_R (1+log(2D_R))^K_1
+                          (Z+1+log(2D_R))),        (7)
+
+for arbitrary actual A (including plateau prime or nonsparse composite roots). In particular the logarithmic-root/polylog radical density exclusion now needs only v>u+1 as in §6, without the extra u<1 restriction for plateau.
+
+Here is the needed fixed-A estimate inside ONE determinant grid, where the cofactor support and assigned offset a_q at each nonbase prime are fixed. Because M_R≤log|A−1|+log(A+1)≤2logA, the weighted margin M_C+θ_J(M_R−logA)≥G forces
+
+    M_C≥G−θ_J logA≥G/2
+
+for all sufficiently large R when λ>β, or for the stated flexible G constant bound. This holds equally with full base root credit, and all credited cofactor primes remain nonbase.
+
+Fix an actual exceptional A from §4. The base-prime part A_b (all primes dividing b) is bounded uniformly at large h by fixed c: indeed for q|b, v_q(b^h+c)=v_q(c) eventually, and A_b^e divides the target. Remove it, A'=A/A_b coprime to b. The congruence A'^e|b^h+c is exactly one residue class h modulo L=ord_(A'^e)b, if it has any solutions, since gcd(b,A')=1. For A'=1 use L=1. This actual progression contains all qualifying rows for fixed A, and the fixed base-part divisibility imposes no additional class beyond a possible eventual finite threshold. If L exceeds the bin length H0, at most one row occurs. Otherwise there are T≤1+H0/L consecutive progression positions in the bin, and T L≪H0+1 (for finitely short bins the result is trivial).
+
+Fix one nonbase cofactor prime q assigned an actual neighbor C_h−a_q with C_h=(b^h+c)/A^e. For q∤A, the valuation contact at level j is equivalent to b^h≡a_q A^e−c mod q^j. For q|A' let f=e v_q(A)≥e, then the corresponding congruence is modulo q^(f+j). If q|A' the RHS is a unit because q∤c (actual divisibility and q∤b). In either case a contact is empty or a single residue class of progression position modulo D_j=ord_(q^j)(b^L), respectively ord_(q^(f+j))(b^L). These D_j are nondecreasing and tend to∞, by the order-lifting lemma. Let j0 be the FIRST level with D_j0>T. At that level at most one progression row lies in the bin, and all deeper contacts are nested subsets of that one row. Remove this row if present. Repeating for each assigned q removes at most ω(U) rows total; any zero neighbor was ineligible anyway and may also be excluded.
+
+For every remaining row and q, all contributions to v_q(C_h−a_q) are at levels j<j0, where D_j≤T. Each such level has at most T/D_j+1≤2T/D_j contacts in the entire contiguous progression-position interval. The exact LTE reciprocal-period sum from the source mean proof gives
+
+    log q Σ_(j≥1) 1/D_j ≪_b L.
+
+For q∤A this uses r=ord_q(b^L), w=v_q((b^L)^r−1), w logq≤r L logb, geometric extension beyond w (and the usual q=2 case). For q|A', b^L≡1 modq^f, f≥2, so D_j=q^max(0,f+j−w_L) with w_L=v_q(b^L−1)≥f, and the sum bound follows from w_L logq≤L logb. Thus across all remaining rows, the TOTAL logarithmic valuation mass from this one assigned q is O(T L)=O(H0+1). This is the decisive improvement over a crude endpoints error O(R) in a short bin: all levels with period beyond the bin were concentrated in at most one removed row per q.
+
+Summing the assigned cofactor primes, the total actual cofactor retained mass over all remaining fixed-A grid rows is O((1+ω(U))(H0+1)), since retained mass is no more than the full valuations of the assigned literal neighbors. Each qualifying row requires M_C≥G/2, and H0=O(G), so at most O(1+ω(U)) such rows remain. Add the ≤ω(U) removed rows. This establishes O(1+ω(U)) qualifying rows per exceptional fixed A, regardless of its actual order or factorization.
+
+The nonexceptional roots still localize to O(Z+1) h rows by §4. There are only O(1) exceptional A values from the polynomial relation, so each graph grid contains at most O(Z+1+ω(U)) rows. On the power scales U≤R^γ and Z=R^β with β>0, this is O(Z) since ω(U)=O(logR), recovering (2) without any privacy assumption. The same support sum and bins in §6 give (7). For logarithmic-height A and U≤(logR)^u, log(2D_R)=O(loglogR), the additional term is negligible compared to Z, so (7) is o(R) for v>u+1, irrespective of u.
+
+This strengthening directly covers arbitrary actual repeated divisor roots A with A^e|b^h+c, including arbitrary composite or native plateau roots, under the weighted retained-neighbor margin. It uses no unconditional distribution result on the high-index owner itself and no named theorem. The cofactor-mass forcing M_C≥G/2 here is conditional on the large stated combined margin and does not establish that a generic owner has such a margin.
+
+## 8. General separable polynomial target: q-adic root-ball replacement
+
+The nested high-level trimming argument of §7 also gives the full stronger count (2) for any fixed monic irreducible F of nonzero constant term, with actual prime roots A or sparse composite roots ω(A)=o(log R). It no longer requires high-level order (5). The fixed-A actual rows split into at most R^o(1) progressions with a common period L, rather than one: after removing the bounded base-supported part of A as before, use L=ord_(A'^e)b and the at most C_F d^ω(A) roots of F mod A'^e by the simple-root/finite bad-prime Hensel argument in §5. For prime roots this count is bounded. If L exceeds H0, each progression gives at most one row, otherwise treat each as in §7. The following q-adic root-ball bound replaces the one-class linear congruences, even when the shifted cofactor polynomial has repeated roots.
+
+Fix an assigned nonbase cofactor prime q and offset a_q. At cofactor valuation level j, the actual condition is
+
+    F(b^h)−a_q A^e ≡0 mod q^(f+j),  f=e v_q(A)≥0.
+
+The monic degree-d polynomial F(X)−a_q A^e factors over the algebraic closure of Q_q, with all d roots α integral in its extended normalized valuation v_q(q)=1. If v_q(F(x)−a_q A^e)≥f+j for integer x, then v_q(x−α)≥(f+j)/d for at least one α (sum of d valuations, with multiplicities). Any two INTEGER x assigned to that same root ball differ by q-adic valuation ≥(f+j)/d and hence by integer valuation ≥s_j=ceil((f+j)/d). Therefore all such integer x fall in at most d residue classes modulo q^s_j, without any discriminant or simple-root condition on F−a_q A^e. Empty root balls can be dropped.
+
+Along a fixed actual h progression modulo L, these x=b^h residues give at most d t classes modulo D_j=ord_(q^s_j)(b^L), since q∤b. The sequence D_j is nondecreasing, tends to infinity, and each depth s occurs at most d times as j varies. For T positions in an h bin, the first j with D_j>T therefore has at most d actual contact rows; all higher-level contacts are nested subsets and can be removed by deleting those at most d rows. At every remaining level D_j≤T, at most d(T/D_j+1)≤2dT/D_j contacts occur. The same LTE sum over ALL s≥1 gives logq Σ_j 1/D_j≪_b,d L because each s is repeated at most d times. Thus the total truncated mass from the assigned q is O_b,d(T L)=O(H0+1), with at most d high-level rows removed. This holds for q|A and q∤A alike, and does not require the shifted polynomial's discriminant to be small or nonzero.
+
+Sum over assigned primes and use M_C≥G/2 from the margin as in §7. Each fixed actual A now contributes O(1+ω(U)) rows per actual h progression and hence R^o(1)(1+ω(U)) across its R^o(1) progressions. The exceptional graph roots therefore still cost only R^o(1) rows, while nonexceptional h localize to O(Z). This gives exactly (2) in the power-scale case whenever λ>β, no longer requiring any actual prime-power order beyond the basic congruence. The flexible-scale bound (7) holds with its earlier sparse-composite root-count factor R^o(1), or without that factor for prime roots. Arbitrary composite roots without sparsity are covered by §7 for the linear target, where there is always just one actual progression. This completes the stronger general polynomial version.
+
+AI-generated note with independent internal checks, not an unrestricted square-owner exclusion.
