@@ -1,0 +1,64 @@
+# Pointwise wild Fermat quotient concentration and the e√n endpoint
+
+2 January 2027. An elementary prime-product count yields pointwise nonconcentration of wild Fermat quotient values for all primes p>n through height exp(c sqrt(n)), with sharp-to-this-argument constant e using tilted prime sampling. This is independent of actual-owner incidence or any density pruning. It ensures the local Kummer rational line of the literal factorial genus bank is nonzero for every exterior p≤exp((e−ε)sqrt(n)). No assertion of original squarefree infinitude.
+
+For p>n, Q_p(r)=(r^(p−1)−1)/p modp on positive units is multiplicatively additive. Each value modulo p is attained by exactly p−1 units modulo p²: the homomorphism is onto (on 1+p the value is −1), and the group has p(p−1) elements. Distinct positive products below p² with identical Q_p therefore number at most p−1.
+
+## 1. Simple single-bin pointwise estimate
+
+Set k=ceil(2 log p/log n), y=(p²−1)^(1/k)≤n. Since p>n, y≥n^(2/3−o(1)); if logp≫log²n, then y/n→1 (log n−log y=O(log²n/logp)). Take any fixed a∈F_p and let g be the number of primes y/2<q≤y with Q_p(q)=a. Products of k distinct such primes are distinct integers ≤p²−1, all with Q_p=k a. Thus binom(g,k)≤p−1 when g≥k, and the bound
+
+    g ≤ k−1 + (k!)^(1/k) p^(1/k) ≤ k(1+p^(1/k))
+
+holds in all cases, since binom(g,k)≥(g−k+1)^k/k!. With P≫y/log y primes in this bin, the proportion is O(k log y/sqrt(y)). This is o(1) uniformly if logp≤n^(1/2−ε) for fixed ε>0: when logp≤log³n, k=O(log²n) and y≥n^(2/3−o(1)); when logp>log³n, y∼n and k≪logp/logn. Thus many distinct Fermat quotient values exist pointwise in this range (at least a constant times sqrt(y)/(k log y), up to the trivial ceiling).
+
+For the low-p branch logp≤log³n, one can in fact cover all primes ≤n. Set j=floor(log(p²−1)/log n)≥2. Every product of j primes ≤n is below p². For the count g of any Fermat class among all primes ≤n, the same binomial argument gives g≤j−1+(j!)^(1/j)p^(1/j). Here j=O(log²n) and p^(1/j)≤(n^(j+1)+1)^(1/(2j))≪n^(1/2+1/(2j))≤n^(3/4). Thus g=o(π(n)) uniformly in this low-height branch.
+
+Using instead all primes ≤y gives P_y~y/log y and the same counting bound on g. When logp>log³n, Stirling gives (k!)^(1/k)~k/e, so the proportion of ANY value among primes ≤y is at most (2/e+o(1)) logp/sqrt(n). In particular λ cannot be zero for p≤exp((e/2−ε)sqrt(n)). We now improve the constant in the nonzero assertion and prove a stronger weighted concentration inequality.
+
+## 2. Weighted prime sampling
+
+Let
+
+    Z=Σ_(q≤n prime) q^(−1/2) ∼ 2 sqrt(n)/log n.
+
+Give each prime q≤n probability q^(−1/2)/Z, and write Def(q)=log(n/q)≥0. Under this probability the second moment of Def is O(1). One way to verify: on each fixed-ratio band (n e^(−j−1),n e^(−j)] with j≤0.5 log n, PNT upper bound for the prime count yields total mass before normalization O(sqrt(n) e^(−j/2)/log n). The deficit square is O((j+1)²), summable against e^(−j/2). For q≤sqrt(n), the unweighted crude sum Σ_{a≤sqrt(n)}a^(−1/2)≪n^(1/4) times deficit²≤log²n is negligible relative to Z. The asymptotic for Z is standard partial summation of PNT. (No uniform short-interval PNT is needed; bins have fixed endpoint ratio.)
+
+For a Fermat quotient class a write Z_a for its contribution and θ_a=Z_a/Z. Conditional on any class with θ_a≥θ_0>0, the log prime has mean μ_a=log n−O_(θ_0)(1) and variance O_(θ_0)(1), since the conditional deficit second moment is bounded by O(1/θ_0). We now take logp>log³n and restrict to logp≤C sqrt(n) for any fixed C. The following estimates are uniform for all such p and all classes with θ_a≥θ_0.
+
+Fix any small constant η>0 and choose
+    l=floor(log(p²−1)/(μ_a+η)).
+Then l∼2 logp/log n and l≫log n. Sample l primes independently from the class using probability proportional to q^(−1/2), repetitions allowed. By the conditional variance bound and Chebyshev, with probability 1−o(1) their log-product is between l(μ_a−η) and l(μ_a+η). The upper end is ≤log(p²−1). The lower end is ≥log(p²−1)−2η l−O(log n), by rounding the definition of l.
+
+For each tuple in this event, its sampling probability equals (product)^(−1/2)/Z_a^l, which is at most
+
+    p^(−1) exp(η l+O(log n))/Z_a^l.
+
+Thus the number of such ordered tuples is at least
+    (1−o(1)) p Z_a^l exp(−η l−O(log n)).
+
+Unique factorization gives at most l! ordered tuples for any individual positive product, even allowing repetitions. All products in the event are ≤p²−1 and have Q_p=l a. Thus their count is at most p−1, implying
+
+    Z_a^l/l! ≤ exp(η l+O(log n)+o(1)).
+    Z_a/l ≤ exp(−1+η+o(1))
+
+by Stirling and l≫log n. With l/Z ∼ logp/sqrt(n), we find
+
+    θ_a ≤ (e^(−1+η)+o(1)) logp/sqrt(n).
+
+Since η can be an arbitrarily small fixed constant and θ_0 any arbitrarily small fixed positive constant, it follows uniformly that
+
+    max_(a∈F_p) θ_a ≤ logp/(e sqrt(n)) + o(1)
+    for log³n<logp≤C sqrt(n).
+
+To check uniformity, fix any desired positive additive slack, disregard classes of smaller mass than half that slack, and use the conditional moment bound for all others with the resulting fixed θ_0. Then choose η to absorb the remaining slack uniformly for logp/sqrt(n)≤C.
+
+## 3. Consequences for pointwise genus rank and squareowners
+
+If logp≤(e−ε)sqrt(n) for fixed ε>0 and logp>log³n, the weighted maximum mass is bounded strictly below one, so at least two Fermat quotient values occur and some q≤n has nonzero Q_p(q). For logp≤log³n the single-bin proof gives the same nonzero conclusion. Thus for every prime in this all-owner-independent height range the local map λ of the literal factorial genus theorem is onto (s=1), and the exact source-split and marked genus ranks there apply in their nontrivial line branch.
+
+For logp=o(sqrt(n)) along the high-p range, the weighted maximum mass is o(1), hence the number of distinct values tends to infinity. Also each prime weight before normalization is at least n^(−1/2), so its unweighted class count is at most θ_a Z sqrt(n)=(2+o(1))θ_a π(n); the unweighted maximum class proportion is also o(1) there. Low-p concentration on all primes ≤n was already proved above. In particular for every p in a height range logp=o(sqrt(n)), uniformly, all but o(π(n)) literal factorial primes are non-Wieferich, i.e. have d_q=1. At every fixed radical level k, the source-split marked genus group in the all-level source-Frobenius refinement therefore has rank o(π(n)) and p-adic length o(kπ(n)), while the untwisted rational genus source-split rank is at least π(n)−2.
+
+More generally for fixed ε>0 and logp≤(e−ε)sqrt(n), the nonzero Fermat classes have total weighted mass at least ε/e+o(1) in the high-p branch. A fixed small cutoff αn accounts for weighted mass ∼sqrt(α); choosing α sufficiently small in terms of ε and counting the remaining primes by weight≤1/sqrt(αn) shows that a positive proportion (depending on ε) of all primes ≤n are non-Wieferich. The low-p branch gives even stronger almost-all behavior. This pointwise theorem is not full equidistribution and does not make the cumulative factorial Fermat quotient random.
+
+For a genuine p² owner, λ(U)=Σ_(q≤n) v_q(−n!/c) Q_p(q)=0, while every coefficient is nonzero modulo p. In the height range just proved s=1, so at least two q are non-Wieferich and the marked rational-genus field has exact source Frobenius span z−1 (as defined in the source-splitting refinement). These are arithmetic constraints, compatible with the required deterministic weighted sum being zero. The result does not exclude an actual owner, even in the range studied.
