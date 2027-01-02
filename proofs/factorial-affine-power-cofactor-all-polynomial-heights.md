@@ -1,12 +1,12 @@
 # Affine higher-power profiles of actual factorial erased-power cofactors at every polynomial height
 
-2 January 2027. AI-assisted proof note. Unconditional extension of the affine-square theorem in the companion 06:30 note. Uses the checked fixed-field ordinary Hecke large sieve; no specialized higher-order sieve, GRH, or variable-field ineffective constants.
+2 January 2027. AI-assisted proof note. Unconditional extension of the affine-square theorem in the companion affine-square note. Uses the checked fixed-field ordinary Hecke large sieve; no specialized higher-order sieve, GRH, or variable-field ineffective constants.
 
 ## Statement
 
 Fix r>=2, h>=1 integers, A,B>0, fixed c≠0 integer and 0≤β<1. Let each dyad carry a prescribed menu of integer pairs (a,b) with 1≤a≤X^B, |b|≤X^B, cardinality ≤X^β. Outside O_{r,h,A,B,c,ε}(X^{β+ε}) physical rows n∈[X,2X], simultaneously for every menu pair and every actual divisor Z^h|(n!+c), 1≤Z≤X^A, one has
   a(n!+c)/Z^h + b ≠ u^r   (u∈Z),
-subject to either:
+the final unrestricted form is proved in §4. The initial proof in §§1–3 takes either:
  (i) r|h, and Z is any integer;
  (ii) r∤h, and Z is any squarefree integer, all constituent primes exceeding n and coprime to a c.
 In particular for prime Z=P>n, the coprimality restriction may be dropped: when P|a there are only O_B(1) such P per a, and the same fixed-pair row-fibre argument applies. For all r,h, this gives the simultaneous literal affine r-power cofactor restriction at every fixed polynomial prime-owner height. It does not assert an arbitrary actual cofactor is an affine perfect power.
