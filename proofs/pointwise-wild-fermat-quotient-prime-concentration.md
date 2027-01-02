@@ -62,3 +62,51 @@ For logp=o(sqrt(n)) along the high-p range, the weighted maximum mass is o(1), h
 More generally for fixed ε>0 and logp≤(e−ε)sqrt(n), the nonzero Fermat classes have total weighted mass at least ε/e+o(1) in the high-p branch. A fixed small cutoff αn accounts for weighted mass ∼sqrt(α); choosing α sufficiently small in terms of ε and counting the remaining primes by weight≤1/sqrt(αn) shows that a positive proportion (depending on ε) of all primes ≤n are non-Wieferich. The low-p branch gives even stronger almost-all behavior. This pointwise theorem is not full equidistribution and does not make the cumulative factorial Fermat quotient random.
 
 For a genuine p² owner, λ(U)=Σ_(q≤n) v_q(−n!/c) Q_p(q)=0, while every coefficient is nonzero modulo p. In the height range just proved s=1, so at least two q are non-Wieferich and the marked rational-genus field has exact source Frobenius span z−1 (as defined in the source-splitting refinement). These are arithmetic constraints, compatible with the required deterministic weighted sum being zero. The result does not exclude an actual owner, even in the range studied.
+
+
+---
+
+## Addendum: All-level pointwise factorial prime Fermat-depth concentration
+
+2 January 2027. Extends the tilted prime-product method for wild Fermat quotients to the higher logarithmic congruence lambda_k(q)=log(q^(p−1))/p mod p^k. This pointwise bound controls the literal-prime source-split genus capacity much beyond the sqrt(n) range of level one, including levels k≈log n and heights exp(o(n/log n)). It applies to every p>n, not only actual exterior owners. No squarefree-infinitude conclusion.
+
+Let p>n be prime, k≥1, Qset all primes q≤n, and define lambda_k(q) as above; let d_q=v_p(q^(ord_p(q))−1). Then lambda_k(q)=0 exactly when d_q≥k+1. The map lambda_k on rational p-units depends on their residues mod p^(k+1) and is a surjective homomorphism of that unit group onto Z/p^k, with each fiber of size p−1. This follows by Teichmuller decomposition and p-adic logarithm; multiplication by p−1 is a unit on the principal-unit logarithm. In particular at most p−1 distinct integers in [1,p^(k+1)−1] have any prescribed lambda_k value (counting only p-units).
+
+Put alpha=1/(k+1)∈(0,1/2] and
+
+    Z_alpha=Σ_(q≤n) q^(−alpha)
+             ∼ n^(1−alpha)/((1−alpha) log n).
+
+The asymptotic is uniform in alpha∈[0,1/2] by PNT partial summation: after truncating q≥δ n, PNT is uniform, and the omitted mass is O(δ^(1−alpha)) fraction, uniformly ≤O(sqrt δ), then let δ→0. Sampling q with probability q^(−alpha)/Z_alpha gives uniformly bounded second moment of log(n/q); use fixed-ratio bands as in the level-one proof, where the terms are bounded by O((j+1)² e^(−j/2)) after normalization; q≤sqrt n contributes o(1) even allowing the factor log²n. For each class a∈Z/p^k, let Z_a be its weight contribution and θ_a=Z_a/Z_alpha.
+
+For logp>log³n, uniformly when k≥1 is allowed to vary and k logp / n^(k/(k+1)) is bounded, we have
+
+    max_a θ_a ≤ (k/e) logp / n^(k/(k+1)) + o(1).                    (1)
+
+Indeed disregard classes of mass below any fixed θ0>0. The conditional log-prime mean μ_a=log n−O_(θ0)(1) and variance O_(θ0)(1) hold uniformly in k. Fix η>0 small, and choose
+
+    l=floor(log(p^(k+1)−1)/(μ_a+η)) ∼ (k+1)logp/log n.
+
+Sample l primes independently from this class with the stated tilted probabilities, repetitions allowed. Chebyshev gives probability 1−o(1) that log-product lies between l(μ_a−η) and l(μ_a+η), hence its product P satisfies
+
+    log(p^(k+1)−1)−2η l−O(log n) ≤ log P ≤ log(p^(k+1)−1).
+
+Every tuple in the event has probability P^(−alpha)/Z_a^l ≤ p^(−1) exp((2ηl+O(log n))/(k+1))/Z_a^l.
+
+Consequently the number of such ordered tuples is at least (1−o(1))p Z_a^l exp(−(2ηl+O(log n))/(k+1)). Divide by l! to count distinct products using unique factorization. All these products are below p^(k+1), coprime to p, with identical lambda_k value l a, so their number is at most p−1. Stirling yields
+
+    Z_a/l ≤ exp(−1+2η/(k+1)+o(1)).
+
+Here the o(1) is uniform (l≫log n). Since l/Z_alpha ∼ k logp/n^(k/(k+1)), this proves (1) after choosing η sufficiently small for a desired additive slack, and then taking θ0 smaller than the slack. The assumed bounded ratio ensures the slack can be uniform; when the right side is already greater than one the inequality provides no new constraint. The proof uses only PNT, elementary p-adic group structure and counting.
+
+The low-height branch logp≤log³n is already handled by the all-prime level-one binomial count: every level-k class is contained in a level-one class, and the maximum level-one class has o(π(n)) primes. In particular almost all q≤n then have d_q=1. No restriction on k is needed in that branch.
+
+## Consequences
+
+For any fixed k and ε>0, at every prime n<p≤exp((e/k−ε)n^(k/(k+1))), at least a positive weighted mass of literal small primes has lambda_k nonzero, hence some d_q≤k. In particular for k=1 this recovers the e sqrt(n) endpoint. As before, a positive weighted mass when alpha≤1/2 implies a positive proportion of all small primes, by excluding q≤δ n of arbitrarily small mass and bounding the remaining individual weights.
+
+More strongly, if k logp=o(n^(k/(k+1))) (including fixed k and logp=o(n^(k/(k+1)))), then max θ_a=o(1) in the high-height branch. Since each prime weight is at least n^(−alpha), the class size g≤θ_a Z_alpha n^alpha≤(2+o(1))θ_a π(n), so all but o(π(n)) literal primes have nonzero lambda_k, or equivalently d_q≤k. This includes the low-height branch by the preceding paragraph.
+
+Take k=floor(log n), say. Then n^(k/(k+1))∼n/e and the bound (1) yields some d_q≤k throughout logp≤(1−ε)n/log n for any fixed ε>0; throughout logp=o(n/log n), almost every literal factorial prime has d_q≤k. More generally the uniform inequality above is valid for any growing k with bounded ratio, and this choice optimizes its natural pointwise height scale up to constant factors.
+
+For actual exterior p² owners, the [all-level literal rational genus source-Frobenius theorem](factorial-all-level-rational-genus-depth-ray-composition.md) identifies the maximal marked source-split quotient at level k with ∏_(q≤n) C_{p^(ρ_q)}, where ρ_q=min(k,max(0,d_q−k)). Thus whenever the almost-all d_q≤k conclusion holds, that marked quotient has p-rank o(π(n)) and p-adic length o(kπ(n)), uniformly in the actual primes. Meanwhile the untwisted literal rational genus unramified source-split quotient has rank at least π(n)−2 and p-adic length at least k(π(n)−2), from its exact invariant factors. The contrast becomes very large while remaining compatible with actual square depth. No original owner exclusion follows.
