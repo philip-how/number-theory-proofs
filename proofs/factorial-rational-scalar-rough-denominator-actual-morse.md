@@ -1,6 +1,6 @@
 # Actual squareowner profiles with moving rough rational scalar denominators
 
-2 January 2027. AI-assisted structured exclusion using actual-owner Newton transitivity, Faltings on resolvent curves, unconditional Lemke Oliver–Smith bad-field inventory, and the previously audited two-root bounded-height extraction. It treats a rational scalar of numerator AND denominator moving independently, not only integral images/homogeneous scaling. No arbitrary intermediate squareowner closure.
+2 January 2027, 08:00 pass. AI-assisted structured exclusion using actual-owner Newton transitivity, Faltings on resolvent curves, unconditional Lemke Oliver–Smith bad-field inventory, and the previously audited two-root bounded-height extraction. It treats a rational scalar of numerator AND denominator moving independently, not only integral images/homogeneous scaling. No arbitrary intermediate squareowner closure.
 
 ## 1. Statement
 
@@ -80,3 +80,18 @@ The rational rough-denominator feature uses the sign branch at infinity, and the
 The rough squarefree denominator hypothesis can be replaced by the following: omega(b) is bounded by a fixed constant K0, and for every prime q|b outside a fixed finite set S0, the exponent v_q(b) is ODD, not necessarily 1. In particular the primes need not be large, and fixed exceptional denominator primes can have arbitrary powers. Indeed at q|b outside the fixed leading-coefficient support Hhom(a,b) is still a unit (gcd(a,b)=1), and the parity of v_q(b Hhom) is the odd v_q(b). Thus every such prime divides the full sign kernel D. Choose their subset of fixed size at most K0 from primes of D, at most X^o choices as before; each exponent (also at any fixed exceptional prime) has O(log X) possibilities by b's polynomial height. This costs only polylog per support and still X^o total denominators. For each fixed b, the unit support S∪{q|b} has bounded cardinality precisely by K0, regardless of prime sizes; the uniform height-packing argument is unchanged. All other steps remain as before.
 
 Consequently the theorem includes arbitrary moving prime-power denominators q^odd with q polynomial height, arbitrary odd-exponent products of a bounded number of primes, and the previous rough squarefree case. This is a bounded-support shape condition, not a claim that arbitrary rational denominators must have the stated parity. 
+
+
+## 8. Quasi-polynomial rational heights with rough denominator
+
+The theorem with b's primes >X outside fixed S0, and odd exterior valuations as in §7, remains valid when a,b<=Y(X), log Y=o(log X loglog X), giving X^o exceptional physical rows. More quantitatively, at log Y<=delta log X loglog X the bound is X^(C delta+o(1)) for small fixed delta, with C depending on fixed data. Keep genuine numerator p>X with exponent not divisible by d. Faltings rational exceptional parameters are fixed and unchanged.
+
+Check the growth-sensitive steps explicitly. Write L=log X,L2=loglog X. The field discriminant cap has log Bcap=O(L+log Y); the LOS argument in the high-height homogeneous note §2 with epsilon=M L2/L yields X^o bad fields throughout this height. The sign discriminant has polynomial powers of Y height, so each D has omega(|D|)=O(log Y/loglog(3Y))=O(delta L+o(L)), or o(L) under little-o.
+
+At any eligible b, number of prime divisors >X is <=log Y/L=O(L2) (or o(L2)), since b<=Y; fixed primes add O(1). By sign detection these odd-exponent exterior primes belong to D. Their possible subsets and exponent choices number at most
+
+    (1+omega(|D|))^(O(1+L2)) (1+log Y)^(O(1+L2))=X^o(1)
+
+(using fixed finite prime choices for S0), since log factors are O(L2). Thus b inventory remains subpower even with growing support. The fixed-B localized squareclass classes and adjoining two roots yield exp(O(omega(D)+omega(b)+1))=X^(C1 delta+o) fields (subpower under little-o). For each K', the S-unit support over rational S∪{q|b} now has O(L2) primes, so weighted logarithmic vector dimension is O(L2) at bounded degree. Uniform non-torsion height floor still gives L1 separation bounded below by a fixed positive constant, hence Euclidean separation ≫1/sqrt(1+dimension). The vector norms are O(1+log Y) (scaled heights), so Euclidean packing gives at most (1+C(1+log Y)sqrt(1+dimension))^dimension bounded-height units, times bounded torsion order. Its logarithm is O(L2²)=o(L). Thus fixed-B extraction remains X^o per field even though support rank grows slowly. This proves X^(C1 delta+o) rational scalar pairs total.
+
+Finally monicity still gives V^d|a. The elementary uniform divisor bound log τ(a)=O(log a/loglog(3a)) yields τ(a)<=X^(C2 delta+o) at this height (or subpower under little-o). The fixed-(a,b,V) factorial polynomial fibre has log coefficient/multiplier O(1+log Y)=o(X), so sharp uniform Gram bound unchanged. Combining proves the claimed quasi-polynomial-height rational multiplier extension. We do not extend the fixed-bad-support variant with arbitrary small-prime denominator support to growing support without controlling primes via roughness and parity, nor claim the stronger log²/loglog height for this general odd-degree sign polynomial.
