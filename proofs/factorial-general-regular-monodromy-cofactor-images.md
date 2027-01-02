@@ -1,0 +1,56 @@
+# Beyond Morse: fixed regular polynomial monodromy via specialization inertia
+
+2 January 2027, 07:30 pass companion. AI-assisted partial result, extends the general fixed Morse notes using named Beckmann specialization inertia, Siegel, uniform S-unit bounds and unconditional Lemke Oliver–Smith. No generic isolated squareowner exclusion.
+
+## Theorem with explicit geometric hypotheses
+
+Let G be any fixed monic integer polynomial of degree d>=2. Let E/Q(t) be the splitting field of G(Y)-t, assume it is regular over Q (Q is algebraically closed in E), and let Gamma be its Galois group. Fix c!=0 integer, integer h>=2, A>0. Suppose:
+
+(i) the geometric cyclic base change t=c/z^h is linearly disjoint from the geometric Galois closure E_C/C(t) (intersection C(t) inside a common algebraic closure);
+
+(ii) the order e0 of geometric inertia at t=0 divides h (take e0=1 if unramified).
+
+Then outside X^o(1) physical n in [X,2X], NO actual Z^h|n!+c, 1<=Z<=X^A, has integer cofactor (n!+c)/Z^h in G(Zintegers). No restriction on multiplicities of Z. Groups need not be S_d, no critical simplicity or rationality assumed. For example (i) is automatic for perfect geometric Gamma (no nontrivial cyclic quotient), while (ii) is automatic when 0 is not a critical value.
+
+We do not assert removal of the geometric hypotheses. They are fixed conditions on a fixed polynomial/cover, not statistical assumptions on actual factorial rows. The previous Morse odd-depth extension handles certain cases beyond (ii).
+
+## 1. Integral specialization exceptions
+
+The original polynomial cover is connected and its geometric group Gamma is transitive on d roots because irreducibility over C(t) of G(Y)-t follows from [C(Y):C(G(Y))]=d. By (i), the pulled-back Galois extension L/Q(z) remains regular with this same geometric/arithmetic group Gamma. By (ii), z=infinity is geometrically unramified. Nonzero finite critical values κ give h distinct branch points z^h=c/κ, with geometric inertia subgroups conjugate to the original inertia at κ (the map is unramified there). All h points for a given κ have the same image inertia order in every quotient Gamma/N: this follows by restriction of geometric inertia from L to E under the disjoint base change. Also critical values conjugate over Q have inertia subgroups of the same order in any normal quotient: the regular original Galois cover's deck Gamma is defined over Q, so the conjugations of geometric points preserve inertia up to conjugacy, and changing cyclic generators does not change the order of their images. The only other possible branch point of L is z=0 (above t=infinity).
+
+For each proper maximal subgroup J of Gamma, its quotient cover has [Gamma:J] distinct geometric points at infinity. If this index is >=3, Siegel implies only finitely many integer Z with a rational point in the fiber, by the fixed affine-normalization/monic generator and S-integrality proof in §2 of exact17413b companion. If index=2, the regular quadratic quotient has fixed equation w²=H(z) with H a squarefree integer polynomial (multiply by a rational square and fixed constant to represent its class). Since infinity is unramified and the cover nontrivial regular, H has even degree >=2. If degree>=4, Siegel again finite. If degree2, the uniform quadratic norm factorization of the companion odd-depth note §1 gives O(log X) integer Z<=X^A with H(Z) square. There are finitely many maximal subgroups. Any proper specialized group fixes some point in a quotient fiber, so all non-full specializations occur among these fixed finite sets and O(logX) bases. Singular specializations also finite. The earlier fixed-polynomial factorial fibre bound handles these later even if the specialized polynomial is nonseparable.
+
+## 2. Bad Galois subfield and a replicated nonzero branch
+
+For full specialized group Gamma, literal q<=X away from the O(logX) leading/discriminant bad rational primes have fixed-root Frobenius by the exact factorial equation Z^h G(y)=n!+c. The field discriminant is X^O(1) by fixed-degree polynomial/compositum bound as in the companion. A finite transitive group of degree d>=2 has a derangement (Burnside lemma: mean number of fixed points is1, identity has d>1, hence some element has0). Lemke Oliver–Smith Theorem1.9 and Proposition1.10 with epsilon_X=M loglogX/logX, fixed degree bound |Gamma|, give a polylog inventory of bad Galois fields B0; the full specialized L_Z contains at least one nontrivial such B0, since otherwise its derangement class occurs at ≫pi(X) primes q<=X. We use exactly the unconditional primary parameter check of §3 of the Morse companion; all groups are fixed here. The field B0 is the specialization of the generic quotient L^N by the corresponding normal subgroup N (via identification of full decomposition group with Gamma), of which there are only finitely many possibilities.
+
+The nontrivial regular quotient L^N/Q(z) has some branch point other than z=0: otherwise its geometric cover of P^1 is ramified at at most one point, impossible by Riemann–Hurwitz (degree m>1, total contribution over a sole geometric branch <=m−1, so 2g−2<=−m−1<−2). Infinity is unramified. Hence it has a branch point α above some nonzero finite critical value κ; its cyclic geometric inertia has order r>=2 in this quotient. By the disjoint pullback, the same order r occurs at ALL h distinct roots α_j of z^h=c/κ, and also all roots associated to Q-conjugate critical values (orders preserved in normal quotient, §1). These data are fixed finite choices, independent of the physical rows or specialized fields.
+
+## 3. Specialization inertia forces r-power valuations outside a controlled support
+
+Take a fixed number field K containing all branch points of L, all |Gamma|-th roots of unity, and the roots of the fixed rational branch factors. Base change the regular quotient L^N to K, still geometrically connected. Remove a fixed finite set S of rational primes containing all bad places of these finitely many covers over K, primes ramified in K, denominators and pairwise difference support of finite branches. Use Beckmann, On extensions of number fields obtained by specializing branched coverings, J. Reine Angew. Math. 419 (1991), 27–53, Proposition4.2 (precise primary restatement and generalization Brian Conrad, Inertia Groups and Fibers, https://math.stanford.edu/~conrad/papers/inertiapaper.pdf, Theorems0.1,0.2). At a place q of K outside S where integer Z meets exactly the branch α_j, intersection multiplicity is v_q(Z−α_j)>0, since α_j is integral and other branches have distinct reductions. The specialization inertia is conjugate to the subgroup of the cyclic geometric inertia generated by its v_q(Z−α_j)-th power. This holds even if the base-changed specialization is not the full group: the quoted result describes inertia inside the generic Galois group for any residue-field specialization subgroup.
+
+If the rational prime below q is unramified in B0, then B0K/K is unramified at q (unramified local extensions stable under compositum/base change). The specialization of L^N after base change to K is precisely that compositum under an embedding of the specialized field. Thus the specialized inertia is trivial and r divides v_q(Z−α_j). If Z does not meet α_j, its valuation is zero; negative valuations are excluded outside fixed S by integrality. Consequently each Z−α_j has valuations divisible by r at every place outside S and the rational primes ramified in B0. The latter have cardinal O(log X/loglog X), since |disc B0|<=X^O(1).
+
+## 4. Uniform extraction for fixed B0
+
+The same localized class-group plus unit argument from the companion §4 works for arbitrary fixed r: the set of classes in K^*/K^{*r} with valuation multiples of r outside a finite prime-ideal set S' has size <=|Cl(O_(K,S'))[r]| |O_(K,S')^*/(O_(K,S')^*)^r|, at most exp(O_K,r(1+|S'|)) because the localized class group is a quotient of the fixed finite class group. For S' consisting of primes over S and ramified rational primes of B0, this is X^o. Hence each selected class of Z−α_j has only X^o choices, and adjoining rth roots of a fixed bounded number of them gives only X^o possible fields K' of uniformly bounded degree. Work in one such field and write x_j^r=Z−α_j. All x_j are nonzero (branch coincidences already removed) and integral outside primes over FIXED S. The factorization of x_i^r−x_j^r=α_j−α_i as product of x_i−ζ^k x_j (all roots of unity already in K) shows that every such difference is a FIXED-S unit. Every factor is integral outside S and their product is a fixed nonzero S-unit. Thus the Evertse–Schlickewei–Schmidt uniform finite-rank S-unit equation theorem, as in the companion, applies with rank bounded independently of B0,Z.
+
+If at least three distinct α_j are available (h>=3, or h=2 and κ has degree>=2, using its conjugate branch points), let C1=x1−x3, u=(x1−x2)/C1, v=(x2−x3)/C1. Then u+v=1 with both nonzero S-units, only O(1) choices per field. Write t=x3/C1. The identities
+
+    C1^r((t+1)^r−t^r)=α3−α1,
+    C1^r((t+v)^r−t^r)=α3−α2
+
+determine t up to bounded possibilities: eliminate C1^r to get a polynomial of degree<=r−1, not identically zero. Indeed the displayed difference polynomials cannot be proportional for v!=0,1: their top coefficients are r and r v, next coefficients binom(r,2) and binom(r,2) v², forcing v=1 if proportional. For each t the first identity determines C1^r uniquely (nonzero), then Z=x3^r+α3. Thus O(1) bases per K'.
+
+If only two selected branch points α1,α2 and r>=3, choose a primitive rth root ζ. Put A1=x1−x2, A2=x1−ζ x2, A3=x1−ζ² x2. All are fixed-S units and
+
+    (ζ+1) A2 = ζ A1 + A3.
+
+Since ζ+1!=0, this is a two-variable S-unit equation after division by (ζ+1) A2 (enlarge fixed S for the coefficients if needed), giving O(1) ratios A1/A2. The ratio determines x1/x2 uniquely because x2!=0 and ζ!=1. Then x1^r−x2^r=α2−α1!=0 determines x2^r and Z. Again O(1) bases per K'.
+
+The only remaining case is h=r=2 and rational κ. Here the two branch roots satisfy α²=c/κ. The fixed rational quadratic factor C0(z²−c/κ), with denominators cleared, has even valuations outside S and ramified rational primes of B0, by factoring over K and using the local divisibility just proved (K unramified there). Thus its signed squarefree integer class D has support in these primes, at most X^o possible classes. For each one the fixed-norm quadratic argument of the companion §4 gives O(log X) bases Z. This handles the last extraction case.
+
+Altogether each fixed bad Galois field B0 yields X^o possible integer Z, without any sign quotient assumption. Multiply by the polylogarithmic field inventory and finite branch choices. For each extracted base the exact factorial relation Z^h G(y)−c=n! has fixed degree and coefficient height X^O(1), so the earlier uniform factorial polynomial-fibre theorem sharp 2-adic version gives O(log² X) rows. This completes the stated general geometric-conditioned theorem, including all compound actual erased bases.
+
+The only new substantive named input beyond the all-fixed-Morse companions is specialization inertia for a fixed regular cover. The branch arguments and uniform S-unit reconstruction are explicit. The result remains a cofactor profile screen, not an unrestricted squareowner exclusion.
