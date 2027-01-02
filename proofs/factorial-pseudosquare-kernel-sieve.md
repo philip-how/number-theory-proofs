@@ -2,6 +2,8 @@
 
 2 January 2027. AI-assisted partial theorem. This strengthens the preceding pseudosquare inventory using the ordinary primitive-character large sieve with longer test length, rather than the quadratic large sieve. It treats literal fixed shifted factorials and arbitrary signed products of their normalized values. It also proves local growing squareclass independence. It is not a squarefree-infinitude theorem.
 
+**Stronger quantitative version.** The [multiscale smooth-test addendum](factorial-higher-power-kernel-hecke-sieve.md#improved-smooth-test-sets-and-radical-kernels-in-factorial-power-class-sieves) proves the same conclusion and all rank and model corollaries with any δ<1/6 and discarded rows O(X^(2/3+2δ+ε)+X^(33/34)). In the proof below the simpler single-bin estimate yields δ<1/12; replace that character test inventory with the multiscale one for the improved constant.
+
 ## Theorem
 
 Fix a finite menu C of distinct signed nonzero integers c. For each sufficiently large n define
