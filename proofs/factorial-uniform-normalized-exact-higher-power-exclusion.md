@@ -1,6 +1,6 @@
 # Uniform exclusion of normalized exact powers of degree at least three (including variable exponents)
 
-2 January 2027. AI-assisted proof note. Elementary literal factorial prime-mass argument. Fixed unnormalized factorial powers may already belong to the classical literature or earlier repository results; the stated scope is uniform over polynomially bounded positive divisors c of n!, both signed normalizations, and UNRESTRICTED exponent r≥3. It does not exclude exact squares or arbitrary squareowners. No priority claim.
+2 January 2027. Elementary literal factorial prime-mass argument. Fixed unnormalized factorial powers may already belong to the classical literature or earlier repository results; the stated scope is uniform over polynomially bounded positive divisors c of n!, both signed normalizations, and UNRESTRICTED exponent r≥3. It does not exclude exact squares or arbitrary squareowners. No priority claim.
 
 ## Statement
 
@@ -89,3 +89,15 @@ For the positive fourth-power boundary define M=2^max(v_2F−1,0) times the same
     log 2 − S > log2 + (4/π)(log3/3−log5/5) + (2 log3)/(3²−1) > 1.02.
 
 Here the derivative lower bound follows from the first alternating pair and the q=3 term alone from the convergent correction. Thus deletion of log c≤n still leaves strictly positive linear mass, proving M>sqrt F. For the negative even-power branch F−1=v^4 would give F=v^4+1; every odd q|F then has order 8 for v modq, so q≡1 mod8. But the literal mass at q≡3 mod4 is (1/2+o(1))nlog n, and c can remove only O(n), so such primes necessarily remain in F. This is a contradiction. Every higher even exponent not already covered by an odd factor reduces to a fourth power. Hence BOTH signs and all r≥3 are excluded for c≤e^n, without assuming F divisible by8 after normalization.
+
+## Rational normalizations, without requiring c|n! in advance
+
+The exponential-range conclusion in fact excludes all exact RATIONAL rth powers of n!/c+σ for EVERY positive integer c≤e^n, r≥3, not just integral normalized powers. Reduce r to an odd prime ℓ dividing it or to 4, call that degree k, and write the positive rational base as a/b in lowest terms. The equation b^k(n!+σ c)=c a^k shows b^k|c. Set c'=c/b^k; then c'|n!, and the exact difference/sum of powers equation is
+
+    F'=n!/c' = a^k−σ b^k,     gcd(a,b)=1,     b^k≤c≤e^n.
+
+Thus log c'≤n and F' has the same literal factorial mass bounds; a^k=F'+σ b^k is asymptotic to F' uniformly because b^k≤e^n≪F'. For odd k=ℓ, the retained large valuation at 2 or3, as in the exponential proof, has q∤ab (otherwise q would divide both). Odd ℓ implies a/b≡σ modq (groups at 2 and3 have order1 or2); LTE gives v_q(a−σ b)=v_q(F')−v_q(ℓ)≫n. Hence ℓ=O(log n) using |a−σ b|≤a+b and log(a+b)=(1/ℓ)log F'+O(1). The homogeneous cyclotomic factor F'/(a−σ b) has log magnitude ≥(1−1/ℓ)log F'−O(1); each prime q≠ℓ in it has (σ a/b) of exact order ℓ modq, because gcd(a,b)=1 and evaluation at the root 1 gives ℓ. The same uniform SW mass contradiction follows.
+
+For k=4, positive σ gives F'=(a²−b²)(a²+b²). Every odd q≡3 mod4 divides only the first factor by coprimality, and v_2(a²+b²) is 0 or1 because a,b are coprime. Thus the same M as in the exponential mass proof divides a²−b², while (a²−b²)²=a^4+b^4−2a²b²<a^4−b^4=F' (a>b follows from positive F'). Contradiction to M>sqrt F'. Negative σ gives F'=a^4+b^4, where any odd q dividing F' has order 8 for a/b modq, so again literal q≡3 mod4 mass is impossible. Therefore no rational exact rth power exists for any integer c≤e^n, uniformly. This removes the need for the earlier assumption c|n! and retains both signs.
+
+For the negative sign the same rational normalization argument excludes exact squares too: if n!/c−1=(a/b)^2 in lowest terms, then c'=c/b²|n!, and F'=n!/c'=a²+b² with gcd(a,b)=1. No q≡3 mod4 can divide F', while their literal factorial log-mass is (1/2+o(1))nlog n and log c'≤n. Thus the negative signed conclusion holds for all r≥2 (if r even reduce to a square; odd r≥3 as above).
