@@ -63,7 +63,7 @@ Fix theta in (0,1) and H=floor(n^{1−theta}). Let delta be any fixed number in 
 
 where an extra factor O(log n) is absorbed into n^{o(1)}. In particular this is o(H). At least H/4−o(H) of the weights have PAIRWISE DISTINCT squarefree kernels exceeding D.
 
-Proof. For any nonzero gap u−bv, K>n gives K|u−bv|>4b for large n; hence Delta_b positive nonsquare. At most one zero gap is discarded, along with the at most O(log n) weights whose squarefree kernel is <=n^kappa, where kappa is any fixed number strictly between 2 and 4sqrt(e). The last estimate is the previously independently checked multiweight gcd theorem and its normalized signed version, recorded in [the neutral-divisor discriminant note, §4](factorial-neutral-divisors-exact-square-weights.md) (which gives <=n^{4sqrt(e)−epsilon} for epsilon>0 fixed). Its ingredients are the prior Burgess gcd dichotomy and the q-adic root count of Delta_b, with fixed C harmless.
+Proof. For any nonzero gap u−bv, K>n gives K|u−bv|>4b for large n; hence Delta_b positive nonsquare. At most one zero gap is discarded, along with the at most O(log n) weights whose squarefree kernel is <=n^kappa, where kappa is any fixed number strictly between 2 and 4sqrt(e). The last estimate is the previously independently checked multiweight gcd theorem and its normalized signed version, recorded in [neutral-divisor discriminant note, §4](factorial-neutral-divisors-exact-square-weights.md) (which gives <=n^{4sqrt(e)−epsilon} for epsilon>0 fixed). Its ingredients are the prior Burgess gcd dichotomy and the q-adic root count of Delta_b, with fixed C harmless.
 
 Partition the remaining b into O(log H) classes on which the gaps have the same sign and comparable nonzero absolute size by factor at most 4. Explicitly write r=u/v. If r is more than H away from the interval [1,H], then all |r−b| are comparable by factor2 and one sign suffices. Otherwise, ignore at most two indices with |r−b|<1, and dyadically group |r−b| in [1,2H+1], with each sign separate. Multiplying by K v preserves comparability.
 
@@ -83,3 +83,88 @@ If the Dec30 lossless quadratic large sieve is not used, replace (4) by the ordi
 Alternatively, dispense with Ma entirely and use the exact-once prime bin (n/2,n], all of whose primes have v_q(F)=1 for large n. Choose k=ceil(log D/log(n/2))+1 for lossless LS or k=ceil(2log D/log(n/2))+1 for ordinary LS. All distinct k-fold products of these primes give T=n^k, and PNT gives support size binom(P,k), P asymptotic n/(2log n); log(T/|U|)<= 2 k log log n+O(k) giving candidate exponent 2delta+o(1) or 4delta+o(1), respectively. The same uniform zero-removal is O(k²/P). Thus with only ordinary LS + PNT and the existing pointwise Burgess multiweight step, the theorem holds for delta<(1−theta)/4. This classical version is independent of both new preprints.
 
 The norm obstruction removes the need to bound gcd(Delta_b,F) in the superpolynomial inventory step, unlike the earlier small-kernel pointwise theorem. The old gcd/Burgess step is used only to dispose of the polynomial-kernel weights and enable exact distinctness. The inventory itself concerns arbitrary positive squarefree d compatible with the prime valuation parity of one factorial. No generic owner exclusion is achieved: there is no argument forcing even one weight in this range to have small kernel. The previous exact-square neutral divisor bijection shows why exact neutral blocks do not supply such a weight off resonance. No priority claim.
+
+## 5. Binary primitive weight sector: twice the kernel threshold, with quadratic diversity
+
+There is a stronger two-dimensional version, using the same inventory, whose threshold approaches every fixed delta<2 rather than delta<1. Define
+
+  Delta(a,b) = (Ab−Ba)²+4sigma ab=(Ab+Ba)²−4abF,
+
+for positive integer weights a,b. If this is d y²>0 with d squarefree, the exact norm identity becomes
+
+  (A²b−ABa+2sigma a)²−d(Ay)²=−4sigma a² F.            (7)
+
+Multiplication by a² does not change any odd valuation, so the local inert obstruction and the entire rowwise candidate inventory of §2 apply to EVERY such pair, without removing primes dividing a.
+
+Fix theta in (0,1), H=floor(n^{1−theta}), and consider a rectangular sector of primitive pairs (gcd(a,b)=1), with one of
+
+  3H/4<=a<=H, H/4<=b<=H/2     if u>=v;
+  H/4<=a<=H/2, 3H/4<=b<=H     if u<v.
+
+The sector contains (6/pi²)(H²/16)+O(H log(2H)) primitive pairs, by elementary Mobius inversion (integer endpoint errors absorbed). Their gap |au−bv| is between H max(u,v)/4 and 2H max(u,v), with the same sign throughout. Therefore g=K(au−bv) has |g|>>K H, and K>n, H=o(n) ensure |g|>4H²+1 for sufficiently large n. Every Delta(a,b)=g²+4sigma ab is positive nonsquare, since it lies strictly between adjacent squares on the appropriate side of g².
+
+The old Burgess discriminant/gcd dichotomy is applied with any fixed kappa in (4,4sqrt(e)). Its normalized signed form says that a positive nonsquare Delta with V²−Delta divisible by F has sf(Delta)>n^kappa unless log gcd(Delta,F)>eta n, eta>0 depending only on C,kappa. The identity here has V=Ab+Ba. For each fixed a, the aggregate gcd bound admits a direct proof, independent of arbitrary coefficient and factorization heights. For each q<=n, write f_q=v_q(F). For j<=f_q, Delta(a,b)≡(Ab+Ba)² mod q^j. Since q∤A, the number of integers 1<=b<=H with q^j|Delta(a,b) is at most H/q^ceil(j/2)+1. Summing gives
+
+  sum_{b<=H} log gcd(Delta(a,b),F)
+    <= sum_{q<=n} (2H/(q−1)+f_q) log q
+    = O((H+n)log n).
+
+Thus there are O(log n) exceptional b for each a, and O(H log n)=o(H²) exceptional pairs in the sector. This argument includes q=2 and does not require a to be coprime to q.
+
+For any two remaining distinct primitive pairs (a,b),(a',b'), suppose their squarefree kernels agree at d>n^kappa, with positive roots y,y'. Both absolute gaps are comparable by factor8, so as before
+
+  |y |g'|−y' |g|| <= (4/sqrt d)(ab |g'|/|g| + a'b' |g|/|g'|)
+                        << H²/sqrt d <1,
+
+because kappa>4 and H<n. Integrality forces equality. Substitution gives ab g'²=a'b' g². Dividing by K² a² a'² and writing r=b/a, r'=b'/a' gives
+
+  r(u−v r')² = r'(u−v r)²,
+  (r−r')(u²−v² r r')=0.
+
+Both slopes are strictly on the same side of u/v by the sector construction, so the second factor is nonzero. Thus r=r', and primitiveness forces (a,b)=(a',b'), a contradiction. This proves distinctness for EVERY retained pair in this single sector, not just on a chain with fixed a.
+
+Now take any fixed delta<2(1−theta) and choose fixed a0,b0 with 0<a0<b0<1 sufficiently close to1 so delta/a0<2(1−theta). (The subscripts distinguish these prime-band parameters from weight variables.) The rowwise inventory (3) says at most n^{delta/a0+o(1)} of the distinct kernels can be <=D. Consequently at least
+
+  (6/pi²)(H²/16) − O(H log n) − n^{delta/a0+o(1)}
+
+primitive weight pairs in the explicit rectangular sector have PAIRWISE DISTINCT kernels greater than exp(delta L²/log L), on EVERY sufficiently large n and for EVERY actual factorization at arbitrary heights. In particular this is a positive constant times H², asymptotically the entire primitive sector. Taking smaller fixed theta permits any fixed delta<2. With Ma but ordinary LS only, replace delta/a0 by 2delta/a0 and allow delta<1−theta. The completely classical version using just the exact-once prime bin, ordinary LS, PNT and prior Burgess allows delta<(1−theta)/2, by replacing the inventory exponent by 4delta+o(1).
+
+This improves the one-weight theorem both in the achievable kernel threshold and the number of different actual squareclasses. It remains a repulsion result; in particular the square-weight conic parametrization supplies squares in a narrow resonant regime excluded by the chosen sector, not a contradiction. No generic isolated owner exclusion.
+
+## 6. Arbitrarily large fixed exponents by controlling multiplicity, not just uniqueness
+
+The restriction on weight height and kernel exponent in §5 can be removed completely in a useful stronger form. Take H=floor(n^gamma) for ANY fixed gamma>0, with the same two rectangular primitive sectors dependent on whether u>=v. Their cardinality and comparability are unchanged. In fact g=K(au−bv) has absolute size comparable to H max(A,B); since max(A,B)>=sqrt(AB)=sqrt(F+sigma), this is much larger than H² for all fixed gamma, even if H>n. Hence all Delta(a,b) in the sector are positive nonsquares as before. The aggregate gcd estimate per a is unchanged, O((H+n)log n), and the number of pairs with sf(Delta)<=n^kappa is now O(H(H+n)log n/n)=o(H²) for any fixed gamma>0. It suffices to fix ANY kappa strictly between 0 and 4sqrt(e), using prior Burgess/gcd.
+
+For larger kernels we use a spacing bound instead of requiring the determinant to vanish. For any fixed candidate d>n^kappa, each pair (a,b) in the sector with Delta(a,b)=d y² yields a positive rational number
+
+  y/s,  where s=|au−bv|, M=max(u,v).
+
+Here H M/4<=s<=2H M. The exact square equation and the bound for the difference of two square roots give
+
+  | y/s − K/sqrt d | <= 4ab/(K s² sqrt d)
+                        << 1/(K M² sqrt d).            (8)
+
+Any TWO distinct primitive pairs in the sector lead to different rational values y/s: equality would imply ab s'²=a'b' s², and the positive slope argument of §5 forces the pairs equal. The reduced denominator of each y/s is at most 2HM, so two distinct rational values differ by at least 1/(4H²M²). Packing those rationals in the interval in (8) gives the uniform multiplicity bound
+
+  #{primitive pairs in sector with sf(Delta)=d}
+      << 1+H²/(K sqrt d).                              (9)
+
+This is stronger than just the earlier determinant integrality: the determinant y g'−y' g is in fact divisible by the literal square owner K.
+
+We also need a very small total reciprocal-height loss in the candidate inventory. For any FIXED R>0, the number of compatible d<=n^R is n^{o(1)} even without Ma or JLT: use the ordinary large sieve with a fixed integer k>2R+2 and the exact-once prime bin (n/2,n]. The test products are the distinct k-fold prime products, support size >>_k n^k/(log n)^k, and T=n^k>=16n^{2R}. Uniformly each candidate d has at most O_R(1) prime divisors in this bin, so the fraction of zero Jacobi values is o(1). The primitive conductor bound 4n^R then gives a candidate count O_R((log n)^k).
+
+For D=exp(delta L²/log L), the primary inventory (3) has size <=n^{delta/a0+o(1)} for any fixed admissible band a0,b0. Choose fixed R>2delta/a0+kappa. Splitting the sum at n^R gives
+
+  sum_{candidate d, n^kappa<d<=D} d^(−1/2)
+    <= n^{−kappa/2+o(1)} + n^{delta/a0−R/2+o(1)}
+     = n^{−kappa/2+o(1)}.                            (10)
+
+In the classical variants choose R larger according to the corresponding inventory exponent. Combining (9) and (10), the total number of pairs with n^kappa<sf(Delta)<=D is bounded by
+
+  O(n^{delta/a0+o(1)} + (H²/K)n^{−kappa/2+o(1)}).
+
+As K>n, the second term is always o(H²). Therefore for ANY fixed delta>0 and ANY fixed gamma>delta/2, choose fixed a0,b0 with delta/a0<2gamma. The explicit rectangle contains (6/pi²)(H²/16)−o(H²) primitive pairs whose kernels exceed D. These large kernels are automatically PAIRWISE DISTINCT: for d>D the interval width in (8) is less than the denominator-based lower spacing for sufficiently large n, because H is polynomial while sqrt D is superpolynomial. Equivalently the integer determinant bound of §5 directly implies uniqueness for d>D in this arbitrary polynomial menu.
+
+Thus the full theorem is: for every fixed gamma>0, any fixed 0<delta<2gamma, every large n and every actual rough factorization F+sigma=K²uv with K>n, almost the entire specified primitive rectangle of side proportional to n^gamma has pairwise distinct discriminant squareclasses exceeding exp(delta (log n)²/loglog n). No upper restriction on gamma. This uses Ma/JLT as named research inputs. With Ma but ordinary LS only, allow delta<gamma; with only classical inputs (ordinary LS, the PNT, and the earlier Burgess/gcd dichotomy), allow delta<gamma/2. Taking gamma suitably large therefore gives an arbitrarily large FIXED multiplier delta in the superpolynomial kernel threshold, even on entirely classical inputs.
+
+The new multiplicity argument requires no small-weight bound at all beyond fixed polynomial H. Its denominator and interval lengths both contain M, which cancels without any height estimate on u,v. The resulting theorem is stronger than just choosing more weights inside the earlier small-height sector: it controls repeated compatible kernels even when integer determinant integrality alone is insufficient. It is still an every-row structural screen for actual weighted-discriminant images, not an argument forcing an image with a small kernel, and does not exclude an arbitrary isolated squareowner.
