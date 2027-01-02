@@ -109,3 +109,52 @@ If r is odd, this equals 1, so every local target lies in the rth-power subgroup
 If r is even, the same progression has p≡3 mod4 and index exactly2 locally. For either signed choice c'∈{c,−c}, the target b_p(c') n!≡−c'+p^h mod p^(B+1) is in the local rth-power subgroup iff its nonzero residue mod p is a square (the cyclic unit group modulo an odd prime power makes the index-two power subgroup precisely the squares). Changing c' to −c' multiplies that residue by −1, which is a nonsquare because p≡3 mod4. Exactly one of the two shifts therefore admits the power-target at each retained p, independent of the desired depth h. Partition the retained primes in this progression into the two sign classes. At least half belong to a single sign; choose ANY m within that class, with ANY assigned depths as before. The combined target b belongs to G^r at all coordinates, so again q_0 is omitted and the exact multiplier a is an rth power of a product of distinct literal primes. All residue classes modulo r are preserved with NO exception.
 
 Thus for every n and even fixed r, at least one of the two fixed shifts +c and −c has a near-literal perturbation retaining the ENTIRE exact valuation-residue vector modulo r while forcing the prescribed bank of sqrt(log n)-scale repeated owners (and preserving radical and roughness). At least one fixed sign has this property on infinitely many n by pigeonhole, though this does not identify the sign and does not say that a given sign works on all n. For r=2 in particular the perturbed factorial has exactly the same squarefree kernel as n!, not merely the same odd-valuation mass. This sharpens the insufficiency of arguments based only on parity kernels even if the kernels themselves, rather than just their asymptotic distribution, are known exactly. Again the perturbation is not the original n!, so no actual owner occurrence or exclusion is claimed.
+## 7. Full valuation MULTISET preserved; only a bounded multiplicative size change for fixed banks
+
+There is a further, complementary countermodel preserving the entire multiset of exact factorial valuations (not merely residue classes), and much more closely matching its total size. It rearranges a small number of literal prime valuations by transpositions rather than increasing them. As before this is NOT the actual unmodified factorial sequence.
+
+Fix the same r,B,epsilon,c. For a fixed integer j>=1 let Q_j be the primes in (n/(j+1),n/j], all of which have v_q(n!)=j for sufficiently large n, since these primes exceed sqrt n. Their counts are asymptotic n/(j(j+1) log n). Use four disjoint bins with indices
+
+   1, r+1, e, e+1,  where e=2r+2.
+
+Repeat the LS pruning of §2 for each of these four bins (and each m<=c_(r,B) sqrt L as in the intersection refinement). The only change is the positive fixed constant in each bin's prime count. The bad-character estimate remains n^(2gamma+o(1)), uniformly over this bounded collection, so the common retained exterior prime set again has relative size 1−o(1). The normalized Fourier bound (3) now holds for EVERY one of the four bins individually.
+
+For an arbitrary bank of retained p_i and desired exact depths, construct the same target b in G. If b lies in G^r, no adjustment is needed. Otherwise fix any t_0 in Q_(e+1), and choose q_0 in Q_e with q_0/t_0 in the desired coset b G^r. Such q_0 exists by the same quotient Fourier calculation as §3 in Q_e. Divide b by this ratio to obtain b_* in G^r. Multiplication of n! by q_0/t_0 exchanges the two exact valuations e and e+1: at q_0 (initial e) it adds 1, and at t_0 (initial e+1) it subtracts 1. This is the only adjustment that may change any residues modulo r, and it changes at most TWO positions. Both primes remain present.
+
+For the main part, sample a prime q uniformly in Q_1 and a prime t uniformly in Q_(r+1), independently, and take the ratio power (q/t)^r in H=G^r. For a nontrivial character psi of H, pull back along x→x^r to a nontrivial chi on G. The Fourier coefficient of this ratio distribution is the average chi(q) times the average conjugate chi(t), of modulus at most delta² by the independent bin estimates. Therefore the same choice ell=O_(r,B)(1+m²) gives, for ell independent pairs and any target b_* in H,
+
+   Pr[product_{j=1}^ell (q_j/t_j)^r=b_*] >= (1−n^−1)/|H|,
+
+and the upper target bound (1+n^−1)/|H| holds for ell−2 remaining pairs, uniformly over targets. To ensure all q_j distinct and all t_j distinct, consider each possible repeated q-pair, condition on its common q and on the t-values of the two participating pairs; the remaining ell−2 independent full pairs have the stated uniform target upper bound. The probability of the collision itself is 1/|Q_1|. A repeated t-pair is treated identically with denominator |Q_(r+1)|. Thus the union of target AND collision events has probability
+
+   <= O(ell² / min(|Q_1|,|Q_(r+1)|)) / |H| = o(1)/|H|,
+
+so a collision-free target tuple exists. The four bins are disjoint, so the optional adjustment primes cannot coincide with any of these main swap primes.
+
+Set
+
+   a = (q_0/t_0)^eta * product_{j=1}^ell (q_j/t_j)^r,
+
+with eta=0 if no adjustment, and F'=a n!. This is an integer: each main pair exchanges the literal exponents 1 and r+1, with enough factors at t_j to remove precisely r copies. Thus every affected pair preserves the multiset of valuations exactly, each prime remains present, and the main swaps preserve the residue at EVERY prime individually modulo r. The optional adjustment preserves the multiset too, changing at most two residue positions. Because a≡b mod d, F'+c has the same prescribed exact depths at all selected p_i.
+
+The archimedean size is stronger than in §1: each main q_j/t_j lies between 1 and r+2, and the optional q_0/t_0 lies between 1 and (e+2)/e. Therefore
+
+   0 <= log(F'/n!) = log a = O_(r,B)(1+m²).
+
+For fixed m the perturbed factorial differs in size by at most a fixed CONSTANT MULTIPLICATIVE FACTOR, rather than a polynomial factor; for m of order sqrt(log n) it differs by at most a polynomial factor. It retains the full exact valuation multiset, the full radical, and all individual valuation residues modulo r except at most two. The normalized shifted value remains rough exactly as before, since every original factorial prime remains present, and fixed prime factors needed for |c| are untouched for large n.
+
+Finally apply the progression/sign argument of §6 in this swap construction: for odd r and fixed c, or for even r and the common admissible sign from a positive-proportion prime bank, the target belongs to G^r without any adjustment. Then EVERY valuation residue is preserved exactly, in addition to the FULL valuation multiset and the constant-factor size bound for a fixed owner bank. This uses true swaps of literal factorial prime exponents, not arbitrary smooth rational-unit multipliers or arbitrary changes of the primes themselves. Thus even knowledge of the entire histogram of factorial valuations together with their exact mod-r vector does not distinguish these countermodels from actual factorials. The positions and exact integer values of the exponents, or similarly stronger factorial-specific arithmetic, remain essential.
+
+## 8. Match the size to arbitrary inverse-polylogarithmic RELATIVE accuracy
+
+Even the bounded factor size error in §7 can be replaced by an error tending to zero arbitrarily fast as a fixed inverse power of log n. Fix any J>1, put j0=ceil((log n)^J), and use the four exact-valuation bins indexed
+
+    j0, j0+r, j0+2r+2, j0+2r+3
+
+instead of the fixed bins. Every prime in all these intervals exceeds sqrt n for sufficiently large n, so the prescribed factorial valuations are exact. By the classical prime number theorem with its usual zero-free-region remainder O(x exp(−c sqrt(log x))) in the Chebyshev function, the prime counts in each of these moving intervals are asymptotic to
+
+    n/(j0² log n) = n/(log n)^(2J+1).
+
+Indeed each interval has endpoints comparable to n/j0, and length comparable to n/j0²; the quoted remainder is o(n/j0²), since j0 is a fixed power of log n. This is an ordinary polylogarithmic shrinking relative interval, not an appeal to a difficult power-scale short-interval theorem.
+
+The LS proof is unchanged with T=n^k: the source bin sizes now give log(n/P)=O_J(log log n), still yielding the bad count exp(O_J(k log k+k loglog n)+2 gamma L)=n^(2gamma+o(1)) because k=O(sqrt L). Intersect the retained sets for the four bins and the entire m-menu exactly as before. The optional adjacent swap between the last two bins and the main r-th-pow
