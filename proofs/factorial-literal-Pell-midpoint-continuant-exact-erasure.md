@@ -90,3 +90,25 @@ They follow by summing the symmetric geometric progression for odd m; the second
     z≥(1/4) epsilon^((m−1)/2)=(1/4) beta^((m−1)/(2m))
       ≥(1/4) beta^(1/3) ≫ F^(1/3).
 This contradicts z=o(F^(1/3)). The same proof supplies a fixed small absolute threshold c0 F^(1/3) below which m=1, since beta=2F+s+2sqrt(F(F+s))∼4F. Thus every small-erasure row (including polynomial-height full erasure, as opposed to just one polynomial owner) has the exact CF period assertions unconditionally without the named preprints. In very large erasure sectors one may use the already audited stronger full primitivity theorem or retain the unconditional canonical-length formulation. This is still not a rarity or fixed-shift squarefree-infinitude claim.
+
+## 5. A stronger actual repeated-owner gap in the period-four negative profile
+
+For the negative sign, z=1 (normalized squarefree value, not exact square) implies canonical length four: δ=s=−1, u=1, and the prefix is the single digit 1, with b=2A−2 and a0=D A−1. For actual z>1, canonical length four instead gives the exact congruences A≡D≡1 mod z from §3. These enable a genuine strengthened same-owner transfer across two physical factorial rows. It does not address isolated owners.
+
+Let n<m be two sufficiently large rows for the SAME fixed nonzero signed shift (same fixed normalization c), with F_i=i!/c, F_i=D_i A_i² as usual. Suppose a common exterior prime p>m has p^(2e)|F_i+s and p^e|z_i for both rows, e>=1, and the extra residue profile holds:
+    A_n≡A_m mod p^e,     D_n≡D_m mod p^e.            (9)
+All these residues are units, since p>m. This profile is automatic for two actual negative canonical-length-four squareowner rows (both pairs of residues equal 1). More generally no CF assumption is needed if (9) is provided.
+
+Write D_n=g d, D_m=g f with g=gcd(D_n,D_m), so d,f coprime squarefree. The integer ratio R=A_m/A_n exists because each factorial valuation after subtracting the fixed c-valuation is nondecreasing and the squarepart takes the floor of half of it. The exact factorial transfer product is
+    K=m!/n!=R² f/d.
+Since K is integral and gcd(d,f)=1, d|R²; squarefreeness of d gives d|R. Hence with S=R f/d a positive integer,
+    K=R S,   R≡S≡1 mod q, q=p^e,                    (10)
+by (9), and p^(2e)=q² divides K−1 because both normalized factorial values are −s modulo q². If m−n>=4 then K is divisible by4, so neither R nor S can be 1: R=1 forces d=1 and K=f squarefree; S=1 forces f=1 and R=d (write R=d u, S=f u), again K=d squarefree. Both contradict 4|K.
+
+Write R=1+q l, S=1+q t with l,t positive integers. Expanding K−1 yields q(l+t)+q² l t, so q|l+t. Thus l+t>=q and l t>=l+t−1>=q−1. In particular the exact stronger lower bound is
+    K=1+q(l+t)+q²lt >= 1+q³ = 1+p^(3e).             (11)
+The usual transfer without (9) only yields K>=1+p^(2e). For n,m∈[Xscale,2Xscale] and m−n>=4 this gives
+    m−n >= log(1+p^(3e))/log(2 Xscale),
+rather than the standard 2e log p/log(2Xscale). If p^(2e)>(2 Xscale)^3 the short gaps <=3 are already ruled out by the standard transfer; otherwise they are explicitly left outside this strengthened assertion. Equality in the product bound (11) requires {l,t}={1,q−1}; the inequality is sharp among unconstrained positive congruent factors R,S, not asserted sharp for actual factorial intervals.
+
+This is an actual algebraic restriction on repeated owners in the negative canonical-length-four sector, and on every pair sharing their exact squarepart/kernel residue profile (9). It does not apply to unpaired generic owners or to repeated owners without the extra profile. In the negative CF case the separate restriction z|D−1 also bounds p^e by the smaller factorial squarefree kernel, so no high-height frequency claim is implied.
