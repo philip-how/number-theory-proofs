@@ -104,3 +104,14 @@ At every stage of the preceding descent cancel common algebraic factors of G_1,G
                  ≥v_p(F)−v_p(A)≥v_p(A).
 
 Thus the outside-S mass log A−o(H) is distributed between the two actual coprime gcds N_gcd,S(F,G_{1,0}) and N_gcd,S(F,G_{2,0}). At least one carries ≥(η/3)H along an infinite subsequence. Sections 2 and 3 apply to that pair, giving dimension reduction; return to the original ratio, not the stripped auxiliary polynomials, after substitution. All cancellations and coefficient-support enlargements cost o(H), and (3) holds at each stage. This completes the same finite-dimensional contradiction. The initial sum theorem is the special case G_2=1. There is no assumption that numerator and denominator have coprime integer evaluations, and attempting to use that stronger assumption would miss the second case above.
+
+
+## 6. Pointwise radical growth for every small affine neighbor, and actual factorial primes
+
+Fix η>0 and consider actual owners A²|f(M), log A≥ηH through any sequence of M with log rad M=o(H). Let a_M,b_M be nonzero integers of logarithmic heights o(H), with a_M A+b_M≠0. Then
+
+    liminf ( log rad|a_M A+b_M| )/H > 0
+
+uniformly in the sequential sense: no such sequence can make this ratio tend to zero. Indeed if U=a_M A+b_M had log radical o(H), represent A=(U−b_M)/a_M as a bounded rational expression in the single rational unit U with moving coefficients of height o(H). Its input height is O(H) since A²|f(M) bounds log A≤(deg f)H/2+O(1). The union of prime supports of M and U costs o(H), contradicting Section 5. The same applies to any bounded number of small-coefficient affine neighbors, one at a time, and to any nonzero neighbor with b_M=0 where the conclusion is also immediate from the theorem. For each fixed sublinear bound on log|a_M| and log|b_M| (as functions of H), the liminf positive statement implies a uniform positive lower bound over all allowed neighbors and owners for sufficiently large H; otherwise a violating sequence could be chosen.
+
+Consequently for M=n!, c≠0 fixed, and any actual repeated divisor root A≥exp(η n log n), both A−1 and A+1 have radical logarithm ≫_{c,η} n log n for all sufficiently large n. In particular each has a prime divisor ≫_{c,η} n log n, since log rad of an integer all of whose prime divisors are ≤y is at most θ(y)≪y. More generally the same sequential obstruction holds for every nonzero shifted A+j with 0<log(1+|j|)=o(n log n); a blank or zero value is not counted. For M=b^n the corresponding size is ≫_{b,c,η} n, and for a native odd prime owner p with order N dividing p−1, if n is the exponent producing p²|b^n±1 and N≤2n, then log rad((p−1)/N)≫n, because log rad N=O(log n). These are genuine actual-owner restrictions independent of any upper bound on complementary cofactor height or explicit retained-neighbor margin. They do not rule out a generic high isolated owner with large neighbor radical.
