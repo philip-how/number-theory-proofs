@@ -41,3 +41,20 @@ Now p² divides G_r(U)=b^r U^k+c, a fixed separable polynomial with nonzero cons
 The evaluation A_n(U)=p U^M' has v_P=e_P. Modulo this ideal, U and α coincide and coefficients are integral, so A_n(α) is divisible by the ideal. If nonzero, its height is O(H_n+1) by bounded degree and fixed α, contradicted by the assumed large log p through the same height/valuation bound. Thus A_n(α)=0 identically. Divide by U−α in K_n[U]; synthetic division gives coefficients integral at this prime. Therefore v_P(A_n(U))≥v_P(U−α)≥2e_P, contradicting v_P=e_P. This proves (1).
 
 The proof uses actual square contact only in the final marker; a general algebraic graph with p merely dividing the row is not eliminated. This is a moving-height bound independent of arbitrary near-smooth support assumptions, but no graph is known to be forced on a generic high-index W p. It supplies an alternative named EffectiveSubspace route to moving algebraic cofactor rigidity, without invoking the independently named effective Siegel input or its interpretation qualification.
+
+
+## 5. Arbitrary integer repeated divisor rather than prime owner
+
+The same named-input theorem actually gives log A=O(H_n+1) for every actual integer A≥2 with A²|b^n+c and P_n(b^n,A)=0 (hence any removed power A^h, h≥2). All Laurent/field extraction steps are unchanged with the rational integer A in place of prime p. In the final marker, clear denominators of the bounded-degree polynomial Q_n(U) to write
+
+    D_n U^M' A = B_n(U),
+
+where D_n positive rational integer, B_n integral over O_(K_n)[U], and log D_n and all coefficient absolute log heights O(H_n+1). Such a denominator is obtained by multiplying the leading coefficients of the finitely many minimal integer polynomials of the coefficients to make each integral. Keep the fixed splitting field of all G_r(U)=b^r U^k+c inside K_n as before. Its fixed roots α_i and their differences have only finitely many bad rational prime valuations. At each prime ideal P above a prime dividing A but not b, let v=v_P(A)>0 and choose a root α maximizing v_P(U−α). By separability and fixed root differences, the valuation of G_r(U) differs from v_P(U−α) by a quantity bounded in absolute value by a fixed multiple of the ramification index e_P at the finitely many fixed bad rational primes, and zero at all others. Indeed if two root distances had valuation greater than that bound, their difference valuation would contradict the fixed discriminant support; lower valuations are bounded below by fixed root denominators. Thus
+
+    v_P(U−α) ≥ 2v − O_fixed(e_P·1_bad).
+
+As U is a unit at P, v_P(B_n(U))=v_P(D_n)+v. If B_n(α)≠0, polynomial difference divisibility over the local field gives v_P(B_n(U)−B_n(α))≥v_P(U−α)−O_fixed(e_P·1_bad), the only possible loss from denominators of the fixed α in a bounded-degree synthetic difference quotient. Therefore
+
+    v_P(B_n(α)) ≥ v − O_fixed(e_P·1_bad).
+
+If B_n(α)=0, divide by U−α using the same synthetic bound to get v_P(B_n(U))≥2v−O_fixed(e_P·1_bad), hence v≤v_P(D_n)+O_fixed(e_P·1_bad). Now sum over ALL such prime ideals P with weights log NP. For each of the finitely many roots α with nonzero B_n(α), the total positive valuation mass is at most [K_n:Q] h(B_n(α))=O(H_n+1) since bounded degree/coefficient heights and α fixed. The denominator D_n also costs O(H_n+1), and the fixed bad rational primes' ramification-index weighted sum is O(1) by sum e_P f_P=[K_n:Q]. For q|b the actual v_q(A) is uniformly bounded since A² divides b^n+c and v_q(b^n+c)=v_q(c) eventually. Summing all yields [K_n:Q]log A=O(H_n+1), as claimed. This strengthens the final marker from a single large prime to full arbitrary repeated integer roots, while continuing to require the named EffectiveSubspace theorem and a given bounded-degree small-height relation.
