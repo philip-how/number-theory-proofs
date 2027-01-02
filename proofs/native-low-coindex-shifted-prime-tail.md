@@ -174,3 +174,49 @@ Consequently, if a squarefree-seed color has only finitely many truly squarefree
 
 
 **Prime-rank corollary.** The distinct prime ranks with at least one low-coindex witness under the summable-band cutoff have summable reciprocals. Otherwise apply Theorem 1 of this addendum with S precisely that divergent-harmonic set of prime ranks: the weighted sum in (1) would contain at least one term θ_r/r for every r in S and hence diverge, contradicting (1). In particular every divergent-harmonic set of prime indices has infinitely many indices avoiding the low-coindex witnesses. This does not address high-coindex native prime ranks.
+
+
+---
+
+# Fixed-support prime links and minimal forbidden rank criterion for multiplicative cubes
+
+2 January 2027. AI-assisted extension of the sparse-product near-logarithmic coindex theorem. This is a constructive greedy version, giving unweighted harmonic summability of every fixed-anchor low-index prime link and reducing a conditional full multiplicative IP cube to local tests on minimal high-index rank supports. No unrestricted high-index bound is established.
+
+Fix any summable log-band coindex thresholds K_j≥1, j sufficiently large, with ∑ K_j/2^j<∞. Call p a LOW source if its total multiplier A_p=(p−1)/d_p≤K_j in the band 2^j≤log p<2^{j+1}, with d_p the odd part of ord_p2. For any fixed signed binary color one can instead use its actual coindex (p−1)/ord_p2, since the binary factor is bounded; multiplying all K_j by a fixed constant preserves summability. Examples include actual coindex ≤log p/[loglog p(logloglog p)^{1+ε}] for fixed ε>0, or any smaller cutoff. Finite early prime heights can be assigned to either sector.
+
+## 1. Every fixed-anchor link of LOW rank labels has summable prime reciprocals
+
+**Theorem.** For every fixed positive odd integer a, not necessarily squarefree, the set
+    L_a = {r odd prime : ∃ odd prime p LOW with d_p=a r}
+satisfies ∑_{r∈L_a}1/r<∞. No restriction that p is Wieferich or matches a particular color is used. Counting r with multiplicity over all p witnesses also gives a convergent series.
+
+Indeed put y=exp(2^{j−1}) and fix a coindex multiplier A≤K_j. In the band y²≤p<y⁴, p−1=A a r. Since a is fixed and K_j≪log y, necessarily y<r≤y⁴ for all sufficiently large j depending on a. The two linear forms r and A a r+1 must both be prime. At each selected sieve prime 3<ℓ≤z=y^η (fixed sufficiently small η), the condition r prime excludes residue 0; if ℓ∤Aa the condition Aa r+1 prime excludes the distinct nonzero residue −1/(Aa). The actual prime values exceed y, so both exclusions are valid. If ℓ|Aa only residue 0 is excluded.
+
+For T≥y, bounded-dimension two upper sieve at level U=T^{1/4} with standard fundamental-lemma weights gives
+    #{y<r≤T: r, Aa r+1 prime}
+       ≪ (Aa/φ(Aa))² T/(log y)². 
+For completeness the local product is ≪(log y)^−2 times ∏_{ℓ|Aa,ℓ≥5}(1−1/ℓ)/(1−2/ℓ), bounded by (Aa/φ(Aa))² (each ℓ≥5). The uniform remainder O(U(1+log U)²) from CRT root counts ≤2^{ω(d)} is negligible. See Tao–Teräväinen, *The Hardy–Littlewood–Chowla conjecture in the presence of a Siegel zero*, JLMS 106 (2022), Lemma 3.2, https://londmathsoc.onlinelibrary.wiley.com/doi/full/10.1112/jlms.12663, for standard bounded-dimension fundamental-lemma upper weights. The dimension condition is uniformly bounded by two by Mertens; log U/log z≥1/(4η) fixed large.
+
+Partial summation over r≤y⁴ gives weighted reciprocal sum ≪(Aa/φ(Aa))²/log y. Since (Aa/φ(Aa))²≤(a/φ(a))²(A/φ(A))² and Σ_{A≤K}(A/φ(A))²≪K by the positive divisor convolution proof, the sum over all A in a band is ≪(a/φ(a))² K_j/2^j. Summation proves the theorem, including counting repeated witnesses. Finitely many early p contribute finitely many links. For a=1 this directly proves summability of all distinct prime LOW rank labels, not merely vanishing density; for arbitrary fixed a it likewise treats each fixed-anchor composite rank.
+
+## 2. Minimal forbidden supports for squarefree multiplier cubes
+
+In a fixed homogeneous signed color s, assume the pure-dyadic seed 2^{2^s}±1 is squarefree. Odd multiplier m has square-owner divisibility labels p d_p for ordinary matching primes and d_p for native W matching primes, by LTE. No native W label d_p=1 is possible, by squarefree seed. Ordinary labels have globally summable reciprocal series (group by full order D: ∑_{ord_p2=D}1/p≪log(2D)/D, then D=2^u d gives convergent ∑log(2^{u+1}d)/(2^u d²)). Hence their fixed-anchor prime links {r: ar ordinary label} have convergent reciprocal sum for every fixed a.
+
+Let S be any subset of odd primes with divergent reciprocal sum. Restrict multiplier m to S-smooth squarefree products; any forbidden label that is nonsquarefree or contains a prime outside S can never divide such an m, and is discarded. Within the remaining family F of squarefree divisibility labels ≥3, let F_min be those inclusion-minimal under divisibility (no proper divisor in F). This deletion preserves the avoidance condition, because every forbidden label has a minimal forbidden divisor, by finite descent among its divisors. Call a minimal label HIGH-only if it is not an ordinary or LOW label and it has a native W source above the cutoff. Every member of F_min is either ordinary, LOW, or HIGH-only. If a label has both a LOW and a HIGH source, the LOW link theorem suffices for it.
+
+**Conditional local criterion.** Suppose that for every squarefree anchor a supported on S (including a=1) that is itself admissible, meaning no member of F_min divides a, the link set
+    H_a={r∈S prime : r∤a, ar∈F_min and ar is HIGH-only}
+has convergent reciprocal sum. Then there exist infinitely many distinct primes r_1,r_2,…∈S such that every finite squarefree product of these primes gives a squarefree true shifted value in this color. It actually suffices to replace convergence by upper relative harmonic density zero in S, i.e.
+    limsup_{X→∞} [Σ_{r∈H_a,r≤X}1/r]/[Σ_{r∈S,r≤X}1/r]=0.
+This is a local sufficient criterion on the minimal high-rank family, not a global weighted reciprocals requirement. Global unweighted high-label reciprocal convergence would imply the local criterion, but we make no comparison with other weighted high-label conditions.
+
+Proof: start with empty product M=1 (admissible by seed). Given a finite chosen prime set and admissible product M, consider any added new r∈S. A newly activated minimal forbidden divisor of Mr must contain r, since every divisor of M is already safe. Because all labels considered are squarefree, that divisor has form ar with a|M. Every a|M is admissible by downward closure. For each such finite anchor, its ordinary link is summable, its LOW link is summable by §1, and its HIGH-only link has relative harmonic density zero by hypothesis (convergent sum is a special case). The union over all finitely many a|M is of relative upper harmonic density zero in S. Remove also the finitely many already chosen primes and primes smaller than any desired bound. Since S has divergent harmonic mass, some r remains and can be chosen as large as desired. Then Mr is admissible. Induct to get an infinite increasing prime sequence; downward closure guarantees every finite product is admissible. All such products are actual finite multipliers. This proves the claim, with no probabilistic or global weighted summability assumption on the high links.
+
+Ignoring HIGH-only labels altogether yields the unconditional same infinite multiplicative IP cube avoiding all ordinary and LOW sources. In particular arbitrary prescribed divergent-harmonic prime subsets S are allowed. Finite signed menus with squarefree seeds may combine the label families before taking minimal supports, and the same proof works.
+
+## 3. Necessary local obstruction and exact scope
+
+If the fixed color's true squarefree rows are only finite, then the local criterion must fail for every S with divergent reciprocal sum: there exists a squarefree admissible anchor a supported on S for which H_a has positive upper relative harmonic density in S. Equivalently some fixed-anchor family of minimal HIGH-only native square-owner rank labels ar carries a positive proportion in the upper harmonic sense of prime reciprocal mass in S. It cannot be supplied by ordinary labels or any low-coindex witnesses under the summable-band cutoff. This follows by contraposition of §2; it is a necessary condition for finite squarefree behavior, not a rarity estimate for actual HIGH labels.
+
+For such an eventual-failure color, one may alternatively note a=1 already has a nearly-full high-link set: every sufficiently large prime r yields a nonsquarefree actual row, its only possible native W rank is r (seed W rank1 absent), and ordinary plus LOW links have convergent reciprocal total. Thus H_1 contains all sufficiently large primes except a summable subset. The local criterion is primarily useful for its stronger constructive cube conclusion, not a solution to this prime-rank obstruction. No assertion that any chosen color's actual high links are summable or density-zero has been proved; the unknown isolated high-index W prime ranks remain the obstacle.
