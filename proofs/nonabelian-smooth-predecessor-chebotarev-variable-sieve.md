@@ -110,3 +110,44 @@ First let J→∞ (each J used only finitely many fixed fields), then α'→α. 
 For every θ above the threshold, the palette entropy and the LCM bound from the earlier smooth split-prime palette proof apply verbatim: log lcm(q−1)≪X^θ over the selected dyad, while its cardinality is ≫X/log X. Thus the earlier quadratic/arithmetical kernel sieve for the stated fixed algebraic recurrences can use any exponent γ<1/θ (or the appropriate earlier higher-power expression). In large dihedral or related groups the abelian subgroup index bound can be much stronger than direct subtraction by the commutator size. This neither gives arbitrary small θ nor shows all actual primitive square owners absent.
 
 No claim of new Lean formalization or human peer review.
+
+## 6. General compatible Chebotarev classes and simultaneous shifted smoothness
+
+There is a useful strengthening when an abelian subgroup H⊂G meets a chosen conjugacy class C. Put a_C=[G:H] (minimize over such H if desired), α_C=1/max(2,a_C−2). Let s_1,…,s_h be fixed distinct nonzero integers, and choose a fixed even M containing all ramified primes of K, all prime divisors of the s_i, and the conductor of E. Choose a reduced residue u modulo M whose cyclotomic action on E agrees with C. In the prime universe of q with Frobenius C in K and q≡u mod M, assume 0<δ_i=1−θ_i<α_C, θ_i>1/2. Then
+
+    limsup relative proportion of q for which some P⁺(q−s_i)>X^θ_i
+       ≤ Σ_i 2 log[α_C/(α_C−δ_i)].                          (5)
+
+In particular, if θ_i=θ for all i, a positive lower proportion simultaneously has all q−s_i smooth whenever
+
+    θ>1−α_C(1−exp(−1/(2h))).
+
+As before α_C can be replaced by 1/2 under the relevant Dedekind GRH. This assertion uses no prime-predecessor PD input.
+
+Proof. Consider one s, write q−s=mℓ with prime ℓ>X^θ, unique for sufficiently large X, m≤B=3X^δ. By the choice of M and the largeness of ℓ, the M-supported part m0 of m equals the M-supported part of q−s exactly. It need not be a multiple of M in this generalization. For each p|M put h_p=v_p(M). If u≢s mod p^{h_p}, its valuation t_p=v_p(u−s)<h_p is fixed. If u≡s mod p^{h_p}, then in this prime universe the conditional mass for v_p(q−s)=j≥h_p is precisely
+
+    w_p(j)=(1−1/p) p^{h_p−j},
+
+by fixed Chebotarev in the cyclotomic compositum with modulus enlarged at p, subtracting consecutive valuations. The forced valuation case has weight 1 at t_p. The joint weights w(m0)=∏_{p|M} w_p(v_p(m0)) sum to 1. This follows directly from CRT and the consistent Frobenius lifts, which have equal class size |C| for each admissible cyclotomic action. To be explicit: Galois(K Q(ζ_N)/Q), for M|N, is the fiber product of G and Gal(Q(ζ_N)/Q) over Gal(E/Q). Each pair (σ, v) compatible over E exists, and conjugation acts only on σ; the pairs with σ∈C form one conjugacy class with cardinal |C|. Hence each compatible reduced v mod N has density |C|/(D' φ(N)). Discard the tail v_p(q−s)≥h_p+J in the unforced cases; its relative limsup is bounded by Σ_{p|M} p^(−J). This leaves finitely many m0.
+
+Fix one m0, write m=m0 k with (k,M)=1, and sieve d squarefree coprime M. Count q of class C with q≡u mod M, exact M-supported valuation m0 and q≡s mod kd. For the forced valuations no additional condition is necessary. For the others impose q≡s mod p^{j} and exclude q≡s mod p^{j+1} by inclusion-exclusion over their fixed finite set of primes. All resulting terms have a fixed congruence condition modulo N with M|N supported on M, and the Chebotarev class (C, v) in L=K Q(ζ_N) for the compatible residue v; incompatible terms are absent. The congruence q≡s mod kd is reduced because gcd(kd,M)=1 and all prime divisors of s divide M. The class (C,v) meets the preimage of H, which is abelian of index a_C, so the full Murty-Murty abelian-subgroup version of (2) applies with α_C. (The hypothesis that the abelian subgroup meets the class is exactly the group-theoretic hypothesis in the source (5.2).) This is the only change to the analytic input from §1.
+
+Write Y_C=Y |C|/(D' φ(M)). The main count for the exact m0 conditions and arbitrary d is
+
+    X_m g_k(d)=Y_C w(m0)/φ(kd),    X_m=Y_C w(m0)/φ(k).
+
+The same variable level R_m=X^α'/m and z_m=√R_m for δ<α'<α_C gives the identical weighted BV error o(Y). The local factor now has C(Mk), not C(m), because the sieve deliberately omits all primes of M whether or not they divide m0. Thus the relative main term per m=m0 k is
+
+    (2+o(1)) w(m0) · M/φ(M) · C(Mk)/(φ(k) log R_m).
+
+Here k is coprime M. The harmonic analogue of §4 is
+
+    Σ_(k≤t,(k,M)=1) C(Mk)/φ(k)=(φ(M)/M) log t+O_M(1).
+
+Indeed the same divisor coefficient b_d applies, and the inner harmonic sum now has (j,M)=1; by fixed inclusion-exclusion this inner sum is (φ(M)/M) log T+O_M(1). The product sum C(M)Σ b_d/d=1 as before. Abel summation over k≤B/m0 for fixed m0 yields the main factor 2w(m0) log[α'/(α'−δ)]+o(1). Sum the finite w(m0)≤1; then let J→∞ and α'→α_C. This proves the bound for one fixed s; sum the upper bounds for the h shifts to obtain (5).
+
+An important special case is a Frobenius conjugacy class consisting of involutions (order exactly two), using s_1=1,s_2=−1. Every q in the surviving palette has P⁺(q²−1)≤X^θ, and the field residue degrees are exactly two. The same elementary LCM argument gives
+
+    log lcm_(q in palette)(q²−1)≪X^θ,
+
+since q²−1≤4X² and all prime bases are ≤X^θ. Thus reduction of fixed algebraic roots to F_(q²) provides the same period-freezing entropy as split primes, even for a prescribed nonsplit involution. In particular, if an abelian subgroup of index at most 4 meets that class, then θ>(1+exp(−1/4))/2=0.8894003915... suffices unconditionally. No assertion is made for arbitrary higher residue degrees, whose cyclotomic polynomial factors are not covered by the linear-shift sieve.
