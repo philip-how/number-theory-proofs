@@ -1,6 +1,6 @@
 # Full actual CM pair saturation at 2 and 3 for +3, and rank-four actual norm-height floor
 
-2 January 2027, 08:30 pass. Completes the peer-GREEN distinct-character uniform prime-to-six saturation theorem /agent_notes/2027-01-02-distinct-twist-characters-uniform-CM-pair-saturation-0830.md for all six colors of the ACTUAL +3 fixed shift. More generally applies wherever the two indicated character distinctions hold modulo2 and moduloλ, with each individual char nontrivial mod2. The actual pair is a completely saturated sublattice, not merely up to a fixed index. At minimal CM rank4 all rational Mordell–Weil points satisfy a new height floor governed by the full original row including its erased squarepart, not just parity kernel. No unrestricted squarefree-infinitude proof.
+2 January 2027, 08:30 pass. Completes the [distinct-character uniform prime-to-six saturation theorem](distinct-twist-characters-uniform-cm-pair-saturation.md) for all six colors of the ACTUAL +3 fixed shift. More generally applies wherever the two indicated character distinctions hold modulo2 and moduloλ, with each individual char nontrivial mod2. The actual pair is a completely saturated sublattice, not merely up to a fixed index. At minimal CM rank4 all rational Mordell–Weil points satisfy a new height floor governed by the full original row including its erased squarepart, not just parity kernel. No unrestricted squarefree-infinitude proof.
 
 ## 1. Setting and character conditions
 
