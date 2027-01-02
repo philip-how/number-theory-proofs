@@ -1,97 +1,111 @@
-# Shifted-prime divisor tails for native low-coindex square owners
+# Weighted anatomical sieve removes native square-owner coindices up to the exponent 1−log 2
 
-2 January 2027. AI-assisted partial theorem for Erdős #1102, not a resolution of the fixed-shift problem. A uniform shifted-prime-divisor count and an elementary multiplicity moment remove an infinite family of native Wieferich obstructions on positive-density sets of odd multipliers, without any primality restriction. The main mechanism does not need GRH or a bound on the number of Wieferich primes.
+2 January 2027. AI-assisted partial theorem for homogeneous plus/minus-one families, not a resolution of Erdős #1102. This is a stronger direct version of the shifted-prime-divisor approach: instead of multiplying by the coindex and importing a complete shifted-prime count, sieve the actual coindex-linear polynomial with a weighted divisor anatomy constraint. It improves the earlier log-coindex exponent δ=0.086071… to any α<1−log 2=0.306852…, with a near-endpoint refinement.
 
-## 1. Main counting statements
+All logarithms are natural unless a base is displayed. For an odd prime p put D_p=ord_p2, d_p=odd part of D_p, A_p=(p−1)/d_p.
 
-Use the uniform bound of McNew–Pollack–Pomerance as recorded in Kevin Ford, *Integers divisible by a large shifted prime*, Acta Arith. 178 (2017), 163–180, Theorem A(i), https://arxiv.org/abs/1604.00281 . Let δ=1−(1+log log2)/log2=0.086071... . Write N(x,y)=#{n≤x: p−1|n for some prime p>y}; then for 3≤y≤x, N(x,y)≪x/(log y)^δ. We use this weaker form of the stated bound only.
-
-For odd p put D_p=ord_p2, d_p=odd part of D_p, A_p=(p−1)/d_p.
-
-**Theorem 1.** For any fixed 0<α<δ, each fixed ε∈(0,δ−α), all X≥1 and sufficiently large Y,
+**Theorem 1.** Set β=1−log 2. For every fixed 0<α<β there exists γ>0 such that uniformly X≥1 and large Y,
     #{m≤X: ∃ odd prime p>Y, d_p|m, A_p≤(log p)^α}
-       ≪_{α,ε} X/(log Y)^{δ−α−ε}.
-For any fixed signed binary color s the same estimate holds when the condition on A_p is replaced with k_p=(p−1)/D_p≤(log p)^α on its actual owner primes, with a color-dependent constant. More generally the simultaneous estimate over all s≤σ log_2 log p holds with exponent δ−α−σ−ε when α+σ<δ and 0<ε<δ−α−σ.
+         ≪_α X/(log Y)^γ.                                  (1)
+No assumption that p is Wieferich. For any fixed signed binary color s the same estimate holds with A_p replaced by the actual native coindex k_p=(p−1)/D_p on contacting primes, with a color-dependent constant. Simultaneously for colors s≤σ log_2 log p, α+σ<β, the analogous bound holds with some γ>0 depending on α+σ.
 
-**Theorem 2 (near-endpoint).** For any C>δ log 2, put
-    K_C(p)=(log p)^δ exp(−C log log p/log log log p)
-at large p. For some η>0 depending only on C, uniformly X≥1 and large Y,
+**Theorem 2 (near endpoint).** For every fixed C>sqrt(2) log 2 define, for sufficiently large p,
+    K_C(p)=(log p)^β exp(−C sqrt(log log p · log log log p)).
+Then uniformly all X≥1 and large Y, for some γ>0 depending only on C,
     #{m≤X: ∃ odd prime p>Y, d_p|m, A_p≤K_C(p)}
-       ≪_C X exp(−η log log Y/log log log Y).
-Same estimate for any fixed signed binary color on its actual coindex k_p≤K_C(p), with a color-dependent constant. Arbitrary varying binary colors are covered whenever the total multiplier A_p meets the stated cutoff.
+         ≪_C X/(log log Y)^γ.                              (2)
+The same holds in any fixed color for its actual coindex k_p≤K_C(p), constants depending on the color. More generally allow arbitrary colors subject to the full product A_p≤K_C(p).
 
-In the plus family 2^{2^s m}+1 for odd m, an odd p is an actual contacting prime precisely when D_p=2^{s+1}d_p and d_p|m; for the minus family 2^{2^s m}−1, its order must have binary part at most 2^s and d_p|m. Thus A_p is k_p times the binary part, explaining the color-specific statements. Neither theorem requires p to be Wieferich.
+For a plus or minus binary color with squarefree pure-dyadic seed, removing all ordinary squared prime sources and all native W sources below either of these coindex cutoffs leaves a set of positive natural density of odd multipliers m. For full squarefree density it suffices that the distinct high-coindex native W rank labels which are R-rough have summable reciprocals for some fixed R; see §6 below. No such high-index bound proved here.
 
-## 2. Auxiliary multiplication counts the maximum multiplier, not their sum
+## 1. Uniform random-thinning weighted upper sieve
 
-For reals y≥3 and K≥1, define M(X,y,K) to count m≤X such that p−1|A m for at least one prime p>y and integer A≤K. No order or further p restriction needed. Fix a positive integer q≥2 (moment order). We prove
-    M(X,y,K) ≪_q X K (log y)^{-δ(1−1/q)}
-                   (log(2K))^{(2^q−1)/q} .                  (2)
-Take U=ceil(2K), Z=U X. If a witness A≤K exists for m, every t≤U multiple of A gives n=t m≤Z with p−1|n. There are floor(U/A)≥U/(2K) such t. Thus the number of pairs (m,t) with m≤X,t≤U and n=t m in the shifted-prime-divisor set is at least M(X,y,K) U/(2K). On the other hand each counted n has at most τ_U(n)=∑_{d|n,d≤U}1 such representations. Hölder gives
-    M(X,y,K) U/(2K)
-       ≤ ∑_{n≤Z, n in shifted-prime set} τ_U(n)
-       ≤ N(Z,y)^{1−1/q} (∑_{n≤Z} τ_U(n)^q)^{1/q}.
-If y≤Z use the named upper bound; if y>Z but actual witnesses remain possible (only p−1≤Z, p>y), enlarge the set to threshold y/2, applying upper bound there as soon as y/2≤Z, and otherwise there are no pairs for y large. This handles every X,K,y uniformly, changing only absolute constants.
+Let 0<t<1 be fixed (eventually t=1/2); for y large define Ω_y(n)=∑_{ℓ≤y prime} v_ℓ(n). For all T≥y and positive integers A we claim
+    Σ_{y<d≤T, Ad+1 prime} t^{Ω_y(d)}
+       ≪_t (A/φ(A))² T/(log y)^{2−t},                     (3)
+and
+    Σ_{n≤T} t^{Ω_y(n)} ≪_t T/(log y)^{1−t}.                (4)
+For (3) take selected sieve primes 3<ℓ≤z=y^η with fixed sufficiently small η>0. At every selected prime ℓ not dividing A require that Ad+1 is not zero mod ℓ, excluding a single nonzero residue. In addition independently at each selected prime, with probability 1−t exclude residue d≡0 as well. If ℓ|A, impose only the random exclusion, since Ad+1 is never zero mod ℓ. For every admissible d>y with Ad+1 prime, the fixed conditions indeed hold (Ad+1>y>z), and the probability of surviving the random conditions is t^{ω_z'(d)}, where ω_z' counts the DISTINCT selected prime divisors. Since Ω_y(d)≥ω_z'(d), this probability is ≥t^{Ω_y(d)}. Thus the weighted sum is bounded by the expected number of surviving integers in the interval (y,T].
 
-The moment has an elementary exact upper estimate:
-    ∑_{n≤Z} τ_U(n)^q ≤ Z ∑_{a_1,...,a_q≤U} 1/lcm(a_1,...,a_q)
-      ≤ Z ∏_{ℓ≤U prime} [∑_{e≥0} ((e+1)^q−e^q)/ℓ^e]
-      ≪_q Z (log(2U))^{2^q−1}.
-The first inequality follows by expanding the q-th power and counting multiples of the lcm (≤Z/lcm, valid also if larger than Z). For the product relax each a_i to arbitrary positive U-smooth integer, so for each prime ℓ the number of q exponent vectors with maximum e is exactly (e+1)^q−e^q (including 1 at e=0). Nonnegative sums factor absolutely for the finite prime set. For fixed q, the local factor is 1+(2^q−1)/ℓ+O_q(1/ℓ²), since the remaining polynomial-in-e series is O_q(ℓ^-2) uniformly ℓ≥2; Euler multiplication and Mertens prove the last bound. Substitution in Hölder, Z=U X, cancellation of U gives (2).
+For each outcome the local forbidden count ρ(ℓ) is at most two, with ρ(ℓ)<ℓ. The product growth condition for the standard bounded-dimension upper-bound sieve holds uniformly by Mertens, since 0≤ρ(ℓ)≤2. Take upper level U=T^{1/4}; the ratio log U/log z is ≥1/(4η), arbitrarily large constant, since T≥y. The fundamental lemma upper weights supported on squarefree d≤U give the bound
+    ≪ T ∏_{3<ℓ≤z}(1−ρ(ℓ)/ℓ) + O(U (1+log U)²)
+with absolute constants independent of the outcome, A, y and T. For a standard bounded-dimension upper-weight reference see Tao–Teräväinen, *The Hardy–Littlewood–Chowla conjecture in the presence of a Siegel zero*, JLMS 106 (2022), Lemma 3.2, https://londmathsoc.onlinelibrary.wiley.com/doi/full/10.1112/jlms.12663 . The exact CRT residue count error per squarefree modulus d is O(∏_{ℓ|d}ρ(ℓ))≤2^{ω(d)}; summing over d≤U gives the displayed error (even O(U log U) would suffice). In applying this sieve one may set ρ=0 at all unselected primes. The error is o(T/(log y)^2) uniformly T≥y, so harmless.
 
-This auxiliary multiplication saves a full factor K compared with summing over A separately, up to any prescribed fixed loss δ/q in the logarithmic saving and a power of log K.
+By independence the expected product equals
+    ∏_{3<ℓ≤z, ℓ∤A}(1−(2−t)/ℓ)
+    ·∏_{3<ℓ≤z, ℓ|A}(1−(1−t)/ℓ).
+The first full product if all ℓ∤A is ≪_t(log y)^{−(2−t)} by Mertens (log z=η log y). At each prime dividing A the correction ratio is 1+1/(ℓ−(2−t))≤(1−1/ℓ)^{-2} for ℓ≥5 and 0<t<1. Hence total correction ≤(A/φ(A))². This proves (3).
 
-## 3. Double-exponential bands recover full α<δ
+For (4) impose no fixed conditions and use only the random independent zero-residue exclusion on 3<ℓ≤z. The identical sieve proof gives expected product ∏(1−(1−t)/ℓ)≪_t(log y)^{−(1−t)}, with the same negligible CRT error. Again survival probability of n is ≥t^{Ω_y(n)}. Both weighted bounds are uniform, and no analytic distribution of the values of Ad+1 beyond an upper sieve is used.
 
-Divide p>Y by 2^j≤log p<2^{j+1}. For each band use y=exp(2^j)/2, K=2^{α(j+1)} (constant factors harmless) and (2). Since d_p|m and A_p≤K implies p−1|A_p m, it bounds the band count by
-  ≪_q X 2^{j(α−δ(1−1/q))}(j+1)^{(2^q−1)/q}.
-For fixed ε>0 choose fixed q sufficiently large that δ/q<ε/2. The remaining polynomial in j is ≤2^{ε j/2} up to constant depending q,ε,α. Summing from floor(log_2 log Y) proves Theorem 1. No uniform-in-growing-q estimates are used. For fixed color A_p=2^u k_p with fixed u=s+1 for plus or u≤s for minus, so K only changes by constant. Growing s≤σ log_2 log p gives K≪2^{(α+σ)j}, exact same proof.
+For later use, also the elementary weighted harmonic bound, uniform V≤y^5, is
+    Σ_{n≤V} t^{Ω_y(n)}/n ≪_t (log y)^t.                  (5)
+Expand the nonnegative Euler product over all primes ≤V, allowing arbitrary exponents, which only enlarges this sum. For ℓ≤y the factor is (1−t/ℓ)^{-1}; for y<ℓ≤V it is (1−1/ℓ)^{-1}. The former product is O((log y)^t) by Mertens, the latter O(1) because V≤y^5. This proves (5), including V<y.
 
-## 4. Uniform moment constant
+## 2. An elementary large-Ω tail, uniformly even for a moving threshold
 
-For real K≥1 take U=ceil(2K), Z=UX. Write τ_U(n)=#{d|n:d≤U}. For integer q≥2 expansion in divisors, counting multiples of their lcm, and relaxation to arbitrary U-smooth divisors give
-    ∑_{n≤Z} τ_U(n)^q ≤ Z H(U,q),
-    H(U,q)=∏_{ℓ≤U prime}∑_{e≥0}((e+1)^q−e^q)/ℓ^e.
-This is exactly the moment in §2, but now q grows. For small primes ℓ≤2^{q+1}, bound each local factor by ∑(e+1)^q/2^e. The elementary maximum of x^q exp(−(log2)x/2) for real x≥1 is at most (C_0 q)^q for an absolute C_0; splitting the denominator 2^e into two square-root factors and summing the other geometric series yields local log-factor O(q log(q+1)). There are at most 2^{q+1} such primes. For larger primes ℓ>2^{q+1}, use (e+1)^q≤2^{qe} for e≥1, so the local factor is
-    1+(2^q−1)/ℓ + O(4^q/ℓ²)
-with absolute constant, since 2^q/ℓ≤1/2. Apply log(1+x)≤x and ∑_{n>2^{q+1}}1/n²≪2^{-q}, together with the uniform Mertens upper bound ∑_{ℓ≤U}1/ℓ≤log log(3U)+O(1). Consequently
-    log H(U,q) ≪ 2^q [q log(q+1)+log log(3U)]
-with absolute implied constant for every q≥2, U≥2.          (4)
+Let L=log log y. For 1≤w≤3/2 the multiplicative function w^{Ω_y(n)} is a divisor convolution of 1 with a nonnegative multiplicative function g, supported on y-smooth integers, with g(ℓ^a)=(w−1)w^{a−1} for ℓ≤y and a≥1. Therefore
+    Σ_{m≤X} w^{Ω_y(m)}
+       ≤ X ∏_{ℓ≤y}(1+(w−1)/(ℓ−w))
+       ≪ X exp((w−1)L),
+the last inequality by Mertens and uniform O(ℓ^-2) local logarithmic error (small ℓ handled by an absolute constant). Markov with w=1+ε, 0<ε≤1/2, gives
+    #{m≤X: Ω_y(m)>(1+ε)L}
+        ≪ X exp(−Q(1+ε)L),
+    Q(u)=1−u+u log u.                                   (6)
+All constants absolute for this ε range, so ε may vary with y. For fixed ε>0, Q(1+ε)>0; as ε→0, Q(1+ε)=ε²/2+O(ε³).
 
-As in the §2, if M(X,y,K) counts m≤X with a prime p>y and some A≤K satisfying p−1|A m, each such m gives ≥U/(2K) distinct choices of t≤U with t multiple of A and n=t m in the shifted-prime-divisor set. A given n has ≤τ_U(n) representations. Hölder, the named N bound and the moment estimate yield
-    M(X,y,K) ≪ X K (log y)^{-δ(1−1/q)} H(U,q)^{1/q}.       (5)
-All constants absolute: the N bound's constant is raised to exponent 1−1/q≤1, the Hölder factor 2K is exact. As before if y>Z use y/2 as threshold (p−1≤Z), with zero count when y/2>Z for y sufficiently large, and a uniform constant to replace log(y/2) by log y. This verifies growing-q use.
+This elementary argument avoids requiring uniform moving-threshold constants from a fixed-parameter Hardy–Ramanujan theorem. The general anatomy principle is that of McNew–Pollack–Pomerance, *Numbers divisible by a large shifted prime and large torsion subgroups of CM elliptic curves*, IMRN 2017, §2.1, https://www.nathanmcnew.com/erdoswagstaff20.pdf, but the weighted coindex argument here does not require their estimate.
 
-## 5. Growing q and dyadic summation
+## 3. One logarithmic height band
 
-Fix p-band 2^j≤log p<2^{j+1}, put L=j log2, y=exp(2^j)/2. For any actual witness meeting the theorem cutoff (including fixed multiplicative color factors), choose integer K as the ceiling of its upper bound throughout this band. The function exp(δ L−C L/log L) is increasing for large L, and evaluating at L+log2 gives
-    log K ≤ δ L−C L/log L+O_C(1).
-Also log log y = L+o(1) and log log(3U)=O(log L). Choose a fixed c∈(0,1) with C>δ log2/c, and take q=floor(c log L/log2), q≥2 for sufficiently large L. Then
-    δ L/q = (δ log2/c+o(1)) L/log L,
-    log H(U,q)/q ≪ L^c log(q+1)+L^c log L/q
-                   =o(L/log L).
-Taking logarithms in (5) after dividing by X, or just exponentiating the bound if M=0, gives
-    M(X,y,K)/X ≪ exp(−(C−δ log2/c+o(1)) L/log L).
-In particular for some fixed a>0, each band contributes ≪X exp(−a j/log j). Their sum for j≥J is ≪exp(−a' J/log J) for some a'>0: partition by 2^k J≤j<2^{k+1}J, k≥0; since (2^k J)/log(2^k J) ≥(2^{k/2}J)/(2log J) for large J uniformly k≥0, exponential decay absorbs the at-most 2^k J terms in each interval and the resulting sum is bounded by a constant exponential of −J/log J. Taking J=floor(log_2 log Y) proves Theorem 2. All constants independent of X and Y, and no dependence on actual prime order beyond the shifted-divisor implication.
+Fix a sufficiently large y and consider all candidate prime witnesses in the band y²≤p<y⁴ with positive integer A≤K, where K will be a fixed power of log y or smaller. The candidate rank d=(p−1)/A satisfies y<d≤y⁴ for all large y (because K is polylogarithmic). Suppose d|m≤X. If X≤y no witness. Otherwise restrict first to m with Ω_y(m)≤(1+ε)L. Write m=d n and note exact additivity Ω_y(m)=Ω_y(d)+Ω_y(n), without any gcd assumption. Then
+    # witness multipliers in the restricted set
+       ≤ t^{−(1+ε)L} Σ_{A≤K} Σ_{y<d≤y⁴, Ad+1 prime} 
+                t^{Ω_y(d)} Σ_{n≤X/d} t^{Ω_y(n)}.
+Terms for d>X vanish and p-band restriction can be discarded inside this upper bound. We use two cases to estimate the weighted double sum prior to the factor t^{−(1+ε)L}.
 
-One can also select q=floor((log L−3 log log L)/log2) to approach the exact coefficient δ log2 rather than first fixing c; the displayed c proof already proves every C>δ log2. Neither C=δ log2 nor C below it is asserted.
+Case I: X≥y⁵. For all d≤y⁴, X/d≥y, so by (4) each inner n-sum is at most O(X/[d(log y)^{1−t}]). Partial summation of (3), uniformly y≤T≤y⁴, yields
+    Σ_{y<d≤y⁴, Ad+1 prime} t^{Ω_y(d)}/d
+       ≪ (A/φ(A))² (log y)^{t−1}.
+Indeed each endpoint term gives O((log y)^{t−2}), and integrating dt/t over this range supplies O(log y). Thus weighted double sum for each fixed A is
+    ≪ (A/φ(A))² X (log y)^{2t−2}.
 
-## 6. Actual square-owner densities, including high-coindex criterion
+Case II: y<X<y⁵. Swap the d,n summations. If n≤X/y, set T=X/n≥y and apply (3) to its d-sum, dropping the d≤y⁴ bound. If n>X/y the original d-sum is empty. Then by (5) the weighted double sum for each fixed A is
+    ≪ (A/φ(A))² X/(log y)^{2−t} Σ_{n≤X/y}t^{Ω_y(n)}/n
+    ≪ (A/φ(A))² X (log y)^{2t−2}.
+Hence this bound is uniform all X and avoids assuming a large cofactor. 
 
-Fix a signed binary color s and restrict to odd m. Its seed factor is 2^{2^s}+1 (plus) or 2^{2^s}−1 (minus). Assume the seed is squarefree (the value 1 is allowed). For p contacting this color, the square-owner moduli are exactly p d_p for ordinary primes (v_p(2^{p−1}−1)=1) and d_p for native Wieferich primes (v_p(2^{p−1}−1)≥2). This follows from LTE on the order, since p∤D_p and the exponent's factor 2 is a unit at odd p. For plus, the even order has midpoint 2^{D_p/2}≡−1 mod p, and v_p(2^{D_p/2}+1)=v_p(2^{D_p}−1); odd multiples preserve the valuation by LTE. For minus apply LTE to 2^{D_p} directly. All ordinary moduli have odd value ≥3, and a W modulus d_p=1 would put p² in the seed and is absent under the assumption.
+Use the elementary estimate Σ_{A≤K}(A/φ(A))²≪K. To see it, expand (A/φ(A))²=∑_{b|A}g'(b) with g' multiplicative supported on squarefree b and g'(ℓ)=(1−1/ℓ)^{-2}−1=O(1/ℓ). Summing multiples yields ≤K∏_ℓ(1+g'(ℓ)/ℓ)≪K by absolute convergence. This also handles K bounded. Combine with (6) and choose t=1/2. The complete band count is at most a constant times
+    X [exp(−Q(1+ε)L) + K exp((−β+ε log 2)L)],            (7)
+where β=1−log 2. This exact inequality is the main point: high Ω is counted just once across all coindices, not K times, and the weighted prime constraints gain the second sieve dimension on the low-Ω bulk.
 
-The ordinary moduli have summable reciprocals even if all binary colors are combined: for any fixed full order D≥2, all primes p of that order have p≡1 mod D and divide 2^D−1. For p≤D² their total reciprocal sum is ≤D^{-1}∑_{1≤k≤D}1/k≪log(2D)/D. For p>D² there are at most D distinct primes dividing 2^D−1, by its size, and their sum of reciprocals is ≤1/D. Consequently
-    ∑_{p odd} 1/(p d_p) ≪ ∑_{u≥0, d≥1 odd, 2^u d≥2} log(2^{u+1}d)/(2^u d²)<∞.
-The last sum converges by geometric summation in u and the convergence of ∑log(2d)/d². In particular ordinary forbidden multiple tails past p>Y tend uniformly to zero as a fraction of m≤X.
+## 4. Sum over logarithmic bands
 
-Partition native W owners into low and high actual coindices with either the strict fixed-power cutoff of Theorem 1 or the near-endpoint cutoff of Theorem 2. Both the ordinary forbidden multiple tail and the LOW-coindex W forbidden multiple tail past p>Y converge uniformly to zero in the density count, even if the reciprocal sum of LOW W distinct labels is not known convergent. The same is true relative to odd m, up to at most a constant factor.
+Partition p by 2^j≤log p<2^{j+1} and take y=exp(2^{j−1}), L=(j−1)log 2. Then y²≤p<y⁴ as required, and log log p=L+O(1).
 
-For completeness, for every finite set of forbidden odd divisibility moduli all ≥3, its avoidance has positive relative density among odd m, since m≡1 modulo twice their lcm is admissible. For any finite collection of moduli the events of avoiding them are decreasing functions of independent truncated prime valuations on a uniform residue class modulo their lcm (and conditioning on odd m does not change the odd valuations). Harris's inequality for independent coordinates applies. It follows by the usual induction from the one-variable covariance identity: two monotone functions in the same direction have nonnegative covariance, and conditioning on all but one coordinate preserves monotonicity in the remaining coordinates. The same holds for intersections of avoidance events.
+For Theorem 1 take K≪(log y)^α (constant factors for fixed color allowed), and choose fixed ε∈(0,1/2] small enough that ε log2<β−α. Formula (7) is ≪X exp(−γ_0 L) for some γ_0>0. Sum geometric tails from j≥floor(log_2 log Y) to infinity, giving (1), with constants if needed to cover initial finite j. For growing colors s≤σ log_2 log p, total multiplier at most O((log y)^{α+σ}); use α+σ in place of α. This proves the first theorem.
 
-Choose Y_0 large enough that the ordinary plus LOW W tail beyond Y_0 excludes <1/2 of all odd m, uniformly in the limiting finite truncations. The finite prefix has some positive CRT density β_0. Any finite tail truncation's avoidance event has density ≥1/2; Harris gives combined density ≥β_0/2. Uniform tail convergence implies the full infinite avoidance event has natural density, as finite truncation densities converge and omitted sets have uniformly vanishing upper density. Its density is ≥β_0/2. Thus a positive-density set simultaneously avoids all ordinary squares and ALL native LOW-coindex W squares.
+For Theorem 2, K≪exp(β L−C sqrt(L log L)) (evaluate the increasing endpoint function at log log p=L+O(1), changing log K by O(1)). Take fixed a satisfying sqrt(2)<a<C/log 2 and set ε=a sqrt(log L/L), which is ≤1/2 for large L. Then
+    Q(1+ε)L = (a²/2) log L + o(1)
+because ε³L=O((log L)^{3/2}/sqrt L)=o(1). The first term in (7) is O(L^{−a²/2}), and the second is O(exp(−(C−a log2) sqrt(L log L))). Since a²/2>1, both are summable over j≥J and jointly O(J^{-γ}) for some γ>0, e.g. any 0<γ<a²/2−1. With J=floor(log_2 log Y) this proves (2). No assertion at the threshold C=sqrt(2) log2.
 
-**Conditional full-density criterion.** For SOME fixed R≥2 suppose the reciprocals of the distinct HIGH-coindex W odd-rank labels having every prime divisor >R form a convergent series. Then there is a positive relative natural density of m odd for which the full value in this color is squarefree. Indeed add finitely many moduli (all odd primes ≤R) to the finite prefix; on this R-rough set every other high label with a prime divisor ≤R cannot activate. The remaining high-label tails have uniform decay by summable reciprocals (bounding their multiples by X/d). Incorporate every finite collection of these labels in the finite prefix and the convergent infinite remainder in the tail/Harris proof. This proves even a positive-density squarefree set restricted to R-rough m. In particular failure of squarefree infinitude in a squarefree-seed color forces divergence of the distinct HIGH-coindex label reciprocal series after discarding all ranks divisible by any prime ≤R, for EVERY fixed R. No such divergence or convergence established here.
+## 5. Exact coindices on actual owner rows
 
-For a finite menu of signed colors whose seeds are squarefree, the exact same argument applies jointly, taking the union of their finitely many families of labels and using the uniform count plus finite union bound. Without that assumption the argument still yields positive-density avoidance of all ordinary and low-coindex **nonseed** W labels, but a W label d=1 cannot be eliminated by choice of m. In particular no blanket squarefree-seed assertion for every unknown Fermat seed.
+For odd m in plus color s, p|2^{2^s m}+1 iff D_p=2^{s+1}d_p and d_p|m; for minus iff D_p=2^u d_p with u≤s and d_p|m. The multiplier A_p=(p−1)/d_p is 2^{s+1} k_p for the plus family and 2^u k_p for the minus. Fixed binary factors only change the band K by a fixed constant, which does not affect (1) or (2). Variable colors with s≤σ log_2 log p give the product factor O((log p)^σ), proving the asserted first-theorem growing-color version.
 
-The low-sector tail bound is a density result, not a reciprocal summability claim: for instance Artin's conjecture in the progression p≡3 mod8 would give positive-density prime orders D_p=p−1, resulting in divergent rank reciprocal sum even though these low-coindex labels have uniformly vanishing multiple tails. This example concerns all order labels, not specifically the unknown W subset. Allowing arbitrarily large A in the shifted-prime-divisor argument without using actual order information cannot exclude all labels: by Dirichlet p≡1 mod 2d is possible for each odd d. The remaining high-coindex native problem is not solved by this method.
+Because these counting statements allowed any pair (A,d) with Ad+1 prime satisfying the given height and multiplier range, no actual native W property was needed in deriving them. The full order identity only specializes the theorem to genuine actual owners.
+
+## 6. Density consequence with explicit ordinary tail and remaining high labels
+
+Let the pure-dyadic seed for one fixed signed color be squarefree. By LTE a contacting ordinary p with v_p(2^{p−1}−1)=1 gives a square precisely on multiples of p d_p among odd m; a native Wieferich p with greater depth gives a square precisely on multiples of d_p. For plus, midpoint factor 2^{D_p/2}+1 is exactly the p-divisible factor of 2^{D_p}−1 (p odd), and odd multiplier LTE applies. For minus use LTE directly. No native W rank d_p=1 is possible, because it would put p² in the seed. If the seed is not known squarefree we may only assert avoidance of nonseed W labels.
+
+Ordinary moduli have summable reciprocals even across all binary colors: for any full order D≥2 all its primes satisfy p≡1 mod D, p|2^D−1. Their reciprocal sum for p≤D² is ≪log(2D)/D by summing over p=kD+1; above D² there are at most D primes, contributing O(1/D). Writing D=2^u d, d odd, thus
+    Σ_{p odd} 1/(p d_p)
+      ≪ Σ_{u≥0,d≥1 odd,2^u d≥2} log(2^{u+1}d)/(2^u d²)<∞.
+Consequently ordinary multiple tails past height p>Y vanish uniformly in density. Theorems 1 and 2 show the same uniform vanishing for all native LOW-coindex W multiple tails. 
+
+For clarity, the resulting positive-density argument is as follows. On odd m all relevant forbidden moduli are odd and ≥3. Finite prefix avoidance has positive CRT density (e.g. m≡1 modulo twice the lcm). Avoidance is decreasing in independent truncated valuations at odd primes in a uniform residue class modulo their lcm, and Harris's inequality gives nonnegative correlation between any two such avoidance events. Choose prefix sufficiently large that the union of all omitted ordinary and low W forbidden multiples has relative upper density <1/2; every finite truncation of that tail has avoidance density ≥1/2. The combined finite avoidance events retain at least half the prefix's positive density. Uniform tail convergence shows the full infinite avoidance set has natural density equal to the limit of finite truncations, and that limit is positive.
+
+Now suppose for SOME fixed R≥2 the reciprocals of DISTINCT HIGH-coindex native W odd rank labels having all prime factors >R are summable. Add all odd prime moduli ≤R to the finite prefix, so other high labels cannot activate. The remaining high-label tails past rank cutoff d>H vanish uniformly by the convergent reciprocal sum, and any finitely many smaller ranks can be included in the finite prefix. Apply the identical Harris/tail argument including them. This proves the full fixed-color value is squarefree on a positive-natural-density set of R-rough odd m. A failure of squarefree infinitude in a squarefree-seed color therefore forces divergence of the distinct high-coindex rank reciprocal series even after discarding all ranks sharing any prime ≤R, for every fixed R. The high-sector cutoff is now as strong as Theorem 2, not merely the earlier δ exponent.
+
+A finite menu of signed binary colors with squarefree seeds admits the same joint proof by the finite union bound and common CRT/Harris. Without such seed assumptions only nonseed native sources can be avoided jointly. The partial theorem does not establish any arbitrary higher native-index rarity or close any fixed-shift squarefree-infinitude problem.
