@@ -129,3 +129,47 @@ Otherwise u>a−j log_b K_+−C_c>(j+1)log_b λ+C_c. Use λ^{j+1}(T^{j+1}+c b^{a
 Both binomials are nonzero, squarefree when nonconstant, and evaluate to multiples of M^h; the exact digit descent of §2 again contradicts nonzero blocks. This proves (3). For λ=1, K_+=H+1 and (3) is a universal monic bound, independent of degree and h.
 
 In conclusion the special true high coindex structure p=P(b^a) with constant unit or monic P admits a sharpened exact block threshold. No property of arbitrary HIGH roots forces either radix structure, and the principal isolated-owner obstruction remains open.
+
+
+---
+
+## Addendum: Actual repeated-owner obstruction for rational and approximate radix formulas
+
+2 January 2027. AI-assisted extension of the degree-uniform polynomial-adic block theorem. It permits rational expressions and sparse digit exponents that deviate from a common radix grid. It is elementary and effective at subexponential heights whenever the stated approximate-grid condition holds; it does not treat arbitrary unrelated sparse exponents.
+
+**Theorem.** Fix integers b≥2, c≠0. Let n,a≥1, h≥2, x=b^a and coprime polynomials P,Q∈Z[T] (coprime over Q) with P nonconstant, coefficient height H≥1, degree d≥1, and x>4H. Assume Q(x)≠0 and M=P(x)/Q(x) is a positive integer with
+    M^h | b^n+c≠0.
+Multiplying both P and Q by −1 if necessary take P(x)>0. Write e=deg Q≥0 (Q nonzero), V=||Q||₁≥1. Then necessarily
+    a/2 ≤ (floor(n/a)+1+he)log_b(2H)+h log_b V
+                              + log_b(8(1+|c|)).         (1)
+Thus for fixed h and bounded e, the same square-root radix-block threshold holds with an extra logarithmic coefficient-height cost from Q. No primality of M, rank, fixed coefficient pattern, or native-order condition is used.
+
+## Proof
+
+Let λ>0 be the leading coefficient of P; domination at x>4H gives P(x)≥x^d/2. For every k≥0, the integral polynomial-adic block lemma of the preceding uniform marker gives
+    λ^k T^k ≡ Σ_{i=0}^{h−1}P(T)^i B_{k,i}(T) mod P^h,
+where deg B<d and all coefficients bounded by (2H)^k. For clarity, multiply an old block by λT and subtract its top coefficient times P; the spill enters the next P-adic block, and the new coefficient maximum is at most 2H times the old maximum because the spill only enters the constant coefficient. This proves the bound independent of d,h.
+
+Write n=ja+u, 0≤u<a. Choose F(T)=b^u T^j+c if u≤a/2, or F(T)=T^{j+1}+c b^{a-u} otherwise. Then F(x) is the actual row or its multiple by b^{a-u}, and nonzero. It is a squarefree binomial if nonconstant and a nonzero constant otherwise. Since M=P(x)/Q(x) is an integer and M^h|F(x), one has
+    P(x)^h | F(x) Q(x)^h.
+Set G(T)=F(T)Q(T)^h, m=deg G≤j+1+he. Its coefficient l1 norm is at most (1+|c|) b^{a/2} V^h. It cannot be divisible by P^h in Q[T]: gcd(P,Q)=1, and P^h cannot divide nonzero squarefree F or a nonzero constant because h≥2 and P nonconstant.
+
+Reduce λ^m G(T) modulo P^h, monomial by monomial, using λ^k T^k block lemma with an additional scalar λ^{m-k} for each term of degree k. Since λ≤H≤2H, the coefficient max of all resulting blocks is at most
+    A=(1+|c|) b^{a/2} V^h (2H)^(j+1+he).
+All blocks have degree <d and at least one is nonzero because P^h∤G. Their actual evaluation Σ_i P(x)^i C_i(x) is divisible by P(x)^h. If A<x/8, each |C_i(x)|≤2A x^(d−1)<x^d/4≤P(x)/2. Sequential reduction modulo P(x) and division forces every C_i(x)=0. The coefficient bound <x then forces every C_i polynomial zero by sequential reduction modulo x, a contradiction. Hence A≥x/8. Taking logs proves (1). All uses are exact integer divisibility; no estimates for Fermat quotient distributions.
+
+## Approximate-grid sparse digits
+
+Suppose an actual positive integer square-root divisor M of b^n+c admits a signed sparse representation
+    M=Σ_{i=1}^s A_i b^{e_i}
+with integers e_i≥0, coefficients |A_i|≤J, and there exists an integer a≥1 such that each e_i is within R≥0 of some integer multiple k_i a. Assume a>2R so that all k_i≥0. With integer errors u_i=e_i−k_i a∈[−R,R], choose t=max(0,−min_i u_i)≤R. Then
+    M=b^(−t) P(b^a),
+    P(T)=Σ_i A_i b^(u_i+t) T^(k_i),     Q(T)=b^t.
+The denominator is nonzero constant, so P,Q are coprime over Q. Collect repeated exponents; H≤s J b^(2R). Assume P nonconstant after cancellations (otherwise this condition does not test the profile). If x=b^a>4H, the theorem gives
+    a/2 ≤ (floor(n/a)+1)(2R+log_b(2sJ))+ h R
+                             + log_b(8(1+|c|)),          (2)
+for any true depth h≥2. In particular with fixed h,s, an actual high owner cannot have all its signed digit exponents within R of a common radix grid if
+    a≫sqrt(n),   R+log_b(2sJ)=o(a²/n),   a≤n,
+and the resulting P is nonconstant. Under these limits 2R+log_b(4sJ)=o(a), so x>4H automatically; the right side of (2) is o(a), impossible. The a≤n restriction can equivalently be checked directly from actual height when P is nonconstant and R=o(a): M≥b^(a-t)/2 and M^h≤|b^n+c| force a≤n for large n.
+
+This includes arbitrary large exponent spacings provided their distances from a common large radix grid are sufficiently small; negative residues are allowed, unlike the exact polynomial representation. More generally the rational theorem includes bounded numerator/denominator block degrees, nontrivial rational radix expressions and composite M. It does not imply every sparse expression admits such a well approximating common grid: standard simultaneous Dirichlet approximation of M unrelated normalized exponents gives residual scale roughly a Q^{−1/M}, with radix a≈n/q, q≤Q, while this marker needs residual ≪a/q. For several independent exponents these scales need not match. Thus the arbitrary unrelated sparse owner question at subexponential height remains unresolved; no fixed-shift squarefree-infinitude claim.
