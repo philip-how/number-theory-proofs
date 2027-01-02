@@ -112,5 +112,56 @@ For any k, if U_i^k is an arbitrary literal kth-power divisor of n_i!+c_i (in th
 
 The earlier published theorem established local full relative rank under an avoiding-top-prime condition and fixed k. The new proof is the common-denominator refinement without that condition plus the uniform growing-k and all-k saturation extensions. It remains a genuine short-window relative-class structure theorem rather than an actual-owner counting or squarefree-infinitude theorem. No generic isolated repeated-owner exclusion.
 
+## 6. Primitive exterior valuation combinations, simultaneous at every modulus
 
-AI-generated proof note, checked independently by another mathematical agent; not a refereed result or a solution of either fixed-shift case of Erdős #1102.
+There is a stronger actual shifted-value consequence of the saturated relative lattice in §4, which is a joint integer-lattice statement rather than just a matching for one prime power class at a time.
+
+Fix a finite menu C of nonzero integer shifts, take m distinct labels (n_i,c_i) in [X,X+H] with c_i∈C and normalized shifts distinct as above. Suppose the short bank is within the saturated budget of §4. Take Z1≥X+H, and let
+
+   T1 = #{X<j<=X+H : P^+(j)>H},
+   r0 = 1+T1+pi(H)+pi(Z1)−pi(X)+omega(prod_{c in C} |c|),
+
+where pi(t) counts primes <=t, omega counts distinct prime factors (omega(1)=0), and P^+ is the largest prime factor. This matches the small-prime/exterior-rank budget in the earlier published prime-by-prime matching theorem; the new point is integrality and simultaneity.
+
+Let V be the integer valuation matrix with columns W_i and rows the finitely many supporting primes. At any q<=X with q not dividing any c∈C, all n_i!+c_i are q-units, hence its row is exactly (−v_q(n_i!))_i. For q<=H, bound their rank simply by the number pi(H). For H<q<=X, the interval of increments (X,X+H] has at most one multiple of q, say j. Its entire row is a constant vector plus v_q(j) times the step vector 1_(n_i>=j), up to the common minus sign. If no multiple occurs the row is constant. Only the at most T1 increments having a prime factor >H can contribute these extra step vectors. This spanning statement uses INTEGER coefficients and so is valid simultaneously over Q and over every prime field F_ell. The rows q|some c can contribute at most omega(prod |c|) more to rank without any analysis. The remaining primes X<q<=Z1 contribute at most pi(Z1)−pi(X). Thus the rank of all discarded rows q<=Z1 is at most r0 uniformly over all prime fields.
+
+At primes q>Z1>=n_i, the valuation matrix of W_i is EXACTLY the valuation matrix of the actual shifted integers N_i=n_i!+c_i, since their factorial denominators are q-units. Write V_ext for this integer matrix projected to q>Z1. By saturation of V, its rank modulo EVERY prime ell is at least m−r0 after discarding the small-prime rows, since the rank of the full matrix is m and the removed rows span dimension <=r0. The rank over Q is at least that number as well.
+
+Put a=max(0,m−r0). Smith normal form now shows the FIRST a nonzero invariant factors of V_ext are all exactly 1. Indeed its invariant factors are positive integers ordered by divisibility; if a prime ell divided the jth with j<=a, it would divide all subsequent factors, and the rank modulo ell would be at most j−1<a, contradiction. Thus there is one fixed unimodular integer change of column basis, together with an integer change of row basis, for which the first a resulting exterior columns are standard basis columns. In particular one may choose a integer multiplicative combinations
+
+   U_j=prod_(i=1)^m N_i^(C_ij),  j=1,...,a,
+
+where C is a unimodular m-by-m integer matrix, whose valuations at exterior primes q>Z1 form a primitive rank-a sublattice of the free abelian exterior valuation module. This ONE set of multiplicative combinations is independent modulo rational kth powers simultaneously for EVERY integer k>=2, not merely with a choice depending on a prime modulus. It may involve negative exponents. The result does NOT assert that some subset of a ORIGINAL labels is independent for every k; unimodular combinations are essential to the exact deduction from Smith form.
+
+There is also an exact cyclotomic transfer: for any integer k>=2 all of whose rational prime factors are <=Z1, the field Q(zeta_k) is unramified at every q>Z1. Thus the exterior valuations used in the unit minor are unchanged at every prime above them (ramification index1). Consequently U_1,...,U_a remain independent modulo kth powers over Q(zeta_k), and the Kummer compositum Q(zeta_k,U_1^(1/k),...,U_a^(1/k)) has exact degree k^a over Q(zeta_k). This works also for composite k, with no prime-to-k norm descent hypothesis. The restriction on prime factors of k is essential to this simple valuation proof. If arbitrary literal kth-power erasures are made from the individual N_i at any chosen k, the resulting cofactor combinations have the same power classes at that k, so the exact degree also applies to them.
+
+For example, under m(H+m+1)=o(X) with a fixed finite menu, the entire local relative valuation lattice is saturated, and one gets the stated primitive exterior sublattice wherever the earlier smooth-increment count makes a positive. This provides a joint simultaneous class structure for actual original shifted factorials, distinct from the older prime-by-prime original-row matching. It is not a lower bound on exact-once factors, a generic isolated squareowner exclusion, or an assertion that one original-row matching works without regard to modulus.
+
+## 7. Sharper fixed-k support constant via the established earliest-row coefficient estimate
+
+For fixed k≥2 and a fixed finite menu C of nonzero signed integer shifts, the older earliest-row coefficient argument in proofs/factorial-short-window-power-class-matching.md §1 can be imported verbatim, but applied to a relative relation instead of the older hypothesis that BOTH the shifted and base products were powers. This gives a sharper square-root-window constant than the arbitrary-growing-k proof above.
+
+Specifically take labels from [X,X+H], H=O(sqrt X), with shifts in C. For any fixed epsilon>0 there is no nonzero relative kth-power relation of support size s satisfying
+
+    s H <= 2(1−epsilon) X.                              (10)
+
+Consequently with at most r distinct shifts per row, full relative rank holds for H≤(1−epsilon)sqrt(2X/r), for sufficiently large X. Unlike the previous simultaneous-power proof, no top prime or separate base-product relation is assumed. This section fixes k and the shift menu; the growing-k and all-k saturation theorems remain as above.
+
+Indeed replace the relation by its inverse if necessary to arrange S=sum e_i<=k s/2 on its active support. Put t=S/k, and choose d≥ceil t, d≥d0 for a fixed menu-dependent d0, raising d by at most one for the parity of d+1 if needed in the two-sign equal-exponent case below. Thus d≤s/2+O_(C,k)(1). The q-adic denominator estimate from §2 gives that the actual rational root y has denominator dividing (F B)^d, now with F=X!, B=(X+H)!/X! for fixed integer shifts. The truncation through degree d has denominator dividing (FB)^d k^d d!. Hence both denominators are cleared by that single integer; unlike the earlier simultaneous-power argument there is no need for the denominator before taking the root itself to be a kth power.
+
+For coefficients of the relative product G(Y), the sum of absolute arguments |c_i F/n_i!| is bounded by a constant depending only on the fixed menu, since distinct row ratios decrease geometrically with each step and each row has at most |C| labels. Hence after clearing this denominator, the tail beyond degree d at Y=1/F has logarithmic magnitude
+
+    <= −log F + d log B + O_(C,k)((d+1) log(d+2))
+    <= −log(X!) + (s/2+O_(C,k)(1)) H log(X+H)
+                       + O_(C,k)((d+1) log(d+2)).
+
+Under (10) this is negative with margin proportional to X log X, since d=O(sqrt X) (the fixed menu and H=O(sqrt X) give this). The cleared tail is an integer, hence must be zero.
+
+The established earliest-row coefficient argument proves it is NOT zero. For clarity, take the earliest active row n0 and largest absolute active shift L0 there, and normalize the series variable by x0=L0/n0! in the equivalent product prod(1+c_i u/n_i!)^(e_i/k) evaluated at u=1. The normalized earliest-row factors have arguments c_i/L0. Factors of absolute argument strictly below1 have geometrically decaying coefficients and positive values at ±1. At most two factors remain, with arguments ±1 and exponents in the fixed finite set {1/k,...,(k−1)/k}. If one factor has the smallest singularity exponent β, its coefficient convolution has leading magnitude comparable to j^(−1−β); the factor at the opposite singularity, if present with larger exponent, contributes only a lower-order error. This follows by splitting the convolution at j/2, using absolute summability and the binomial coefficient asymptotic. If the two extreme exponents are equal, their product is (1−u²)^β and on even coefficient orders the two asymptotic contributions add with factor (G(1)+G(−1))/2>0 (G here denotes the remaining analytic first-row factors). Choose d+1 even in this case. All earliest-row patterns lie in a fixed finite set, so a fixed d0 and uniform lower constants suffice.
+
+The absolute sum of normalized arguments of EVERY later row is O_C(1/X), since the factorial ratio decreases geometrically with distance and the number of labels per row is bounded. The normalized first-row coefficient perturbation from those factors is O_(C,k)(1/X), smaller than the j^(−1−β) lower bound at j=d+1=O(sqrt X), because β<=1−1/k. Thus the first omitted term has absolute magnitude >>_(C,k) x0^(d+1)(d+1)^(−1−β), and all subsequent terms together are O_(C,k)((C' x0)^(d+2)) for a fixed constant C' by a geometric coefficient majorant. Their ratio tends to zero because x0 is factorial-small. This contradicts a zero tail. The proof establishes (10) and explains exactly how the old simultaneous-power coefficient argument is reused with the new relative rational denominator estimate.
+
+For prime k, the same elementary Plotkin bound as in the old matching note, applied now to the RELATIVE relation kernel using (10), gives bounded relative rank deficiency even at H≤(1−epsilon)sqrt(2 k X/(r(k−1))). Indeed any two kernel vectors differ on support >2(1−delta)X/H for fixed sufficiently small delta, which is a fixed relative margin above (1−1/k)m when m≤r(H+1); the ordered-pair Hamming-distance count bounds the kernel cardinality by O_(C,k,epsilon)(1). This is only a fixed-prime extension; no saturation at these wider constants is claimed. The sharper support result, like the rest of this note, provides actual relative/cofactor class structure rather than arbitrary isolated squareowner exclusion.
+
+
+AI-generated note with independent internal checks, not a refereed result or fixed-shift solution.
