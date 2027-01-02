@@ -150,7 +150,7 @@ This is a joint local-power class result for genuine fixed shifted factorial val
 
 Fix r>=2 and a large X. In the rational quadratic case take all odd primes; in the cyclotomic Hecke case take primes ell≡1 mod r and choose one fixed prime ideal above each of them. Test elements in the first case are positive integers, in the second integral ideals. Their permitted prime constituents have norm ell<=X and lie in the prescribed character-value-one family. Repetition of these prime constituents is allowed, since the ordinary primitive-character large sieve does not impose squarefree test support.
 
-Let T>1, u=log T/log X. Assume u→∞ and u=O(log X/loglog X), the superpolynomial height regime in both preceding kernel sieves. Choose an even positive integer k equal to u(1+1/log u)+O(1). Put L=floor(log X),
+Let T>1, u=log T/log X. Assume u→∞, u=O(log X/loglog X), and loglog X=o(u log u), as in the superpolynomial height regime used below. Choose an even positive integer k equal to u(1+1/log u)+O(1). Put L=floor(log X),
 
     S=ceil(k L-log T),   m=floor(S/k),   R=S-km.
 
