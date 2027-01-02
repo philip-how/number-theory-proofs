@@ -1,6 +1,6 @@
 # Primitive Pell unit of the actual factorial cofactor field on density-one rows
 
-2 January 2027. AI-assisted partial result. A new arithmetic refinement of the actual n!+1 cofactor biquadratic theorem. The distinguished norm-one Pell unit associated with the literal factorial is not an arbitrary power: for every sufficiently large row with nontrivial squarefree cofactor, its exponent is either 1 or 3, and outside O(X^(33/34)) rows in [X,2X] it is exactly the primitive positive norm-one generator. At every exterior even-depth owner its fundamental-unit logarithm has exact half-depth, with no large-owner cutoff. No singleton owner exclusion.
+2 January 2027. AI-assisted elementary alternative. The stronger [27 December pointwise primitive-unit theorem](factorial-valuation-residue-mass-primitive-pell.md) also excludes the cube on every sufficiently large nonsquare row by the full odd-valuation logarithmic mass. The following provides an independent prime-support argument, an arithmetic refinement of the actual n!+1 cofactor biquadratic theorem. The distinguished norm-one Pell unit associated with the literal factorial is not an arbitrary power: for every sufficiently large row with nontrivial squarefree cofactor, its exponent is either 1 or 3, and outside O(X^(33/34)) rows in [X,2X] it is exactly the primitive positive norm-one generator. At every exterior even-depth owner its fundamental-unit logarithm has exact half-depth, with no large-owner cutoff. No singleton owner exclusion.
 
 ## 1. The actual Pell unit and its odd exponent
 
