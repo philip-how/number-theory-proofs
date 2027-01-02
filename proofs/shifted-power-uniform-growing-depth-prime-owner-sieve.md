@@ -175,10 +175,10 @@ The H count exponent is ≤γ(A+1)/(2A). Given any fixed γ<4/3, choose λ<1 suf
 
 ## 7. Sparse-support composite integer roots
 
-The strengthened theorem in §6 also holds for arbitrary positive integer roots (Age2), not necessarily prime, provided
-[
- omega(A)le(log X)^{1+delta}
-]
-for a sufficiently small fixed (delta>0) depending on (gamma<4/3). Here (omega) counts distinct prime divisors, and the actual equation is (b^n+c=A^eH), (Hle (2X)^gamma). There is no coprimality or squarefreeness hypothesis on (A).
+The strengthened theorem in §6 also holds for arbitrary integer roots A≥2, not necessarily prime, provided
 
-Indeed, the weighted logarithm estimate quoted in §4 and §5 applies to arbitrary integer (A), so the depth cap (ell log Xloglog X) remains valid. Fix the parameters (lambda,A_0,arepsilon) of §6 (using (A_0) for its small-palette exponent to distinguish it from the integer root). Choose (0<delta<min(A_0-lambda-1,arepsilon)). Then both palettes have cardinality (gg L^{1+eta}/log L) with (eta=min(A_0-lambda-1,arepsilon)>delta). In any nonempty frozen residue class, every palette prime of zero value of (b^n+c) divides the actual root or its complementary factor (H). The total number of such zero coordinates is thus at most (omega(A)+log B/log Q=o(t)). The set of zero coordinates is determined by the frozen class, so use all remaining primes for every admissible (H) in that class. Each surviving coordinate sees an actual unit (m)-th power (A^emod q); all character prescriptions and the estimate for (G) in §6 remain unchanged. The integer-root row multiplicity argument in §4 never uses primality of the root. Summing as before proves the same power-saving exceptional estimate. Arbitrary composite roots with unboundedly larger prime-divisor count are not covered.
+    ω(A)≤(log X)^(1+δ)
+
+for a sufficiently small fixed δ>0 depending on γ<4/3. Here ω counts distinct prime divisors, and the actual equation is b^n+c=A^e H, H≤(2X)^γ. There is no coprimality or squarefreeness hypothesis on A.
+
+Indeed, the weighted logarithm estimate quoted in §§4–5 applies to arbitrary integer A, so the depth cap e≪log X loglog X remains valid. Fix the parameters λ,A₀,ε of §6 (using A₀ for its small-palette exponent to distinguish it from the integer root). Choose 0<δ<min(A₀−λ−1,ε). Both palettes have cardinality ≫L^(1+η)/log L with η=min(A₀−λ−1,ε)>δ. In any nonempty frozen residue class, every palette prime of zero value of b^n+c divides the actual root or its complementary factor H. The total number of such zero coordinates is at most ω(A)+log B/log Q=o(t). The set of zero coordinates is determined by the frozen class, so use all remaining primes for every admissible H in that class. Each surviving coordinate sees an actual unit m-th power A^e mod q; all character prescriptions and the estimate for G in §6 remain unchanged. The integer-root row multiplicity argument in §4 never uses primality of the root. Summing as before proves the same power-saving exceptional estimate. Arbitrary composite roots with unboundedly larger prime-divisor count are not covered.
