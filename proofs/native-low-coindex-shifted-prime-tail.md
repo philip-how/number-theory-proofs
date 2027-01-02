@@ -220,3 +220,41 @@ Ignoring HIGH-only labels altogether yields the unconditional same infinite mult
 If the fixed color's true squarefree rows are only finite, then the local criterion must fail for every S with divergent reciprocal sum: there exists a squarefree admissible anchor a supported on S for which H_a has positive upper relative harmonic density in S. Equivalently some fixed-anchor family of minimal HIGH-only native square-owner rank labels ar carries a positive proportion in the upper harmonic sense of prime reciprocal mass in S. It cannot be supplied by ordinary labels or any low-coindex witnesses under the summable-band cutoff. This follows by contraposition of §2; it is a necessary condition for finite squarefree behavior, not a rarity estimate for actual HIGH labels.
 
 For such an eventual-failure color, one may alternatively note a=1 already has a nearly-full high-link set: every sufficiently large prime r yields a nonsquarefree actual row, its only possible native W rank is r (seed W rank1 absent), and ordinary plus LOW links have convergent reciprocal total. Thus H_1 contains all sufficiently large primes except a summable subset. The local criterion is primarily useful for its stronger constructive cube conclusion, not a solution to this prime-rank obstruction. No assertion that any chosen color's actual high links are summable or density-zero has been proved; the unknown isolated high-index W prime ranks remain the obstacle.
+
+
+---
+
+# Near-linear logarithmic coindex necessary quantile at genuine prime-rank native failure
+
+2 January 2027. AI-assisted quantitative consequence of the two-linear-form link sieve. This does not prove arbitrary high-coindex rarity: it says how large the coindices of genuine W witnesses must be if the fixed-color squarefree problem fails. It avoids extra loglog losses of summing pointwise singular factors.
+
+For every X large, every fixed or varying positive odd integer a, and real K≥1, the number of primes r∈[X,2X] for which there is a prime p with d_p=a r and total multiplier A_p=(p−1)/d_p≤K is
+    ≪ (a/φ(a))² K X/(log X)²,                           (1)
+with absolute constant, uniform a,K. The same estimate with a color-specific constant holds for any fixed color s replacing total multiplier with its actual native coindex k_p=(p−1)/ord_p2 on its matching primes.
+
+Indeed any witness gives p=A a r+1, with integer A≤K. Sieve r and Aa r+1 simultaneously at primes 3<ℓ≤X^η for fixed small η>0. Both values exceed X^η. If ℓ∤Aa, two distinct residues excluded; otherwise one. Standard dimension-two fundamental lemma with level X^{1/4}, uniform CRT error and Mertens bounds (as in the preceding fixed-link theorem) gives for fixed A:
+    ≪ (Aa/φ(Aa))² X/(log X)².
+Uniform even if A or a enormous: selected residue count is ≤2 and ℓ|Aa corrections bounded by full ratio squared, independent of size, and the remainder X^{1/4}(1+log X)² is absorbed in X/(log X)^2 uniformly. Then sum A≤K and use (Aa/φAa)²≤(A/φA)²(a/φa)² and Σ_{A≤K}(A/φA)²≪K. The last mean bound follows by squarefree divisor convolution local coefficient (1−1/ℓ)^{-2}−1=O(1/ℓ) and absolutely convergent reciprocal Euler majorant. No distribution of actual order among candidate primes is used.
+
+## Fixed-color native witness quantile
+
+Fix plus or minus s with squarefree pure seed. For prime multiplier r sufficiently large, any square divisor must come from a native Wieferich p with d_p=r: a W d_p=1 would contradict squarefree seed; an ordinary label p d_p dividing r forces p=r,d_p=1, which can happen only for the finitely many seed primes. Define k_min(r) as the minimum actual coindex among such native witnesses, with k_min(r)=∞ if none exists. Let P(X) be the number of primes in [X,2X]; by PNT P(X)∼X/log X. On all such primes r,
+    # {r∈[X,2X] prime : k_min(r)≤u log X}
+        ≤ C_s u P(X)                                      (2)
+for all u≥1/log X (and zero for smaller u), with constant depending only on s.
+
+In particular on a relative-density-one set in every dyadic prime-rank interval, any actual native W witnesses must have k_p>K(X) for any K(X)=o(log X). For example K(X)=log X/f(X) for any f→∞, no required loglog power loss. At least half the prime ranks have either no native W witness or minimum coindex ≥c_s log X for a fixed c_s>0. If this color is truly squarefree only finitely often, every sufficiently large r has a witness, so those ranks actually have HIGH native W owners and their primes satisfy p≫_s r log r. Moreover the following quantitative aggregate lower bound holds for every large X in that failure case:
+    Σ_{r∈[X,2X] prime} log k_min(r)
+       ≥ P(X) log log X − O_s(P(X)).                       (3)
+To prove it, put Z(r)=max(0,log((log X)/k_min(r))). For z≥0, (2) implies the normalized count fraction with Z(r)>z is ≤min(1,C_s e^{-z}); beyond z>loglog X it is zero (k_min≥1). Integrating the tail yields mean Z≤O_s(1). Since log k_min(r)≥loglog X−Z(r), (3) follows. Thus failure forces geometric mean coindex ≫_s log X, not just occasional moderate high witnesses.
+
+For each r choose one minimal-coindex native W owner p_r. Different prime ranks give distinct p_r. In the same failure case p_r−1≥k_min(r)r (with a fixed binary factor at plus), hence
+    Σ_{r∈[X,2X] prime} log p_r
+       ≥ Σ_{r∈[X,2X] prime} log r + P(X)loglog X − O_s(P(X)).
+Each p_r² divides its actual row, so this is also a lower bound on the sum of logarithmic radical defects in those rows (at least log p_r per row). It is a necessary supply constraint, not an upper radical bound or contradiction.
+
+## Quantitative finite-anchor extension
+
+For any squarefree odd anchor M avoiding selected forbidden labels, possible new native labels dividing Mr after adjoining prime r must be b r for some b|M (excluding r|M). By (1), the number of r∈[X,2X] with any such label of total multiplier ≤K is
+    ≪ [K X/(log X)²] ∑_{b|M}(b/φ(b))².
+This extends the fixed-link sieve uniformly to growing banks of anchors. If the bracketed singular sum times K is o(log X), a relative-density-one set of prime extensions avoids all those new LOW native labels. This is a count on truly eligible order labels, but it may leave HIGH sources unconstrained. Neither the quantile bound nor the anchor extension closes the native high-index obstruction.
