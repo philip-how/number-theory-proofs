@@ -2,6 +2,8 @@
 
 2 January 2027. AI-assisted partial theorem. Extends the actual quadratic-kernel large sieve theorem to every fixed power r≥2, including composite r. No higher-order optimized character sieve or GRH is needed. It uses a self-contained primitive-character large sieve in a fixed number field, standard Kummer characters and PNT in fixed progressions. It is an upper-tail repeated-power-divisor restriction, not a squarefree-infinitude result.
 
+The final addendum below strengthens the bound to δ<1/(6φ(r)), and replaces representative height by the radical of the nontrivial class.
+
 ## Theorem
 
 Fix a finite menu C of distinct nonzero signed integer shifts and an integer r≥2. For sufficiently large n put
@@ -136,3 +138,100 @@ In a contiguous block of H+1 rows with all m fixed shifts per row, the spatial s
 ## Scope
 
 This is a joint local-power class result for genuine fixed shifted factorial values and arbitrary r-free kernels. It uses the ordinary number-field large sieve, not an optimal order-r large sieve, so no delicate cube-free-index or higher-character-sieve hypotheses are required. The conductor bound is a fixed-field local Kummer argument. No unproved hypothesis about distribution of primes or zeros is used beyond established PNT in fixed progressions and standard class field theory. It controls the very high end of repeated r-th-power divisors and growing local power-class rank, but does not exclude arbitrary intermediate or small exterior p² owners for r=2. No fixed-shift squarefree-infinitude conclusion follows.
+
+
+---
+
+# Improved smooth test sets and radical kernels in factorial power-class sieves
+
+2 January 2027. AI-assisted quantitative strengthening of the ordinary rational and fixed-field Hecke pseudosquare kernel theorems. It halves the candidate-bank exponent by allowing multiscale products and repeated split primes, proved here by elementary PNT and bin counts (no uniform restricted-prime smooth-number theorem is required). For higher powers it also upgrades from representative height to radical height. This is not squarefree-infinitude.
+
+## 1. Elementary multiscale split-prime test inventory
+
+Fix r>=2 and a large X. In the rational quadratic case take all odd primes; in the cyclotomic Hecke case take primes ell≡1 mod r and choose one fixed prime ideal above each of them. Test elements in the first case are positive integers, in the second integral ideals. Their permitted prime constituents have norm ell<=X and lie in the prescribed character-value-one family. Repetition of these prime constituents is allowed, since the ordinary primitive-character large sieve does not impose squarefree test support.
+
+Let T>1, u=log T/log X. Assume u→∞ and u=O(log X/loglog X), the superpolynomial height regime in both preceding kernel sieves. Choose an even positive integer k equal to u(1+1/log u)+O(1). Put L=floor(log X),
+
+    S=ceil(k L-log T),   m=floor(S/k),   R=S-km.
+
+Then for large X, S>0, R is an integer 0<=R<k, and m∼log X/log u→∞. Indeed k/u=1+1/log u+O(1/u), so S/k=L−(u/k)log X+O(1/k)∼log X/log u; rounding L changes this only by O(1). All the bins
+
+    I_j=(exp(L-j-1), exp(L-j)],     0<=j<=2m+1
+
+consist of numbers ≤X and ≥X^(1-o(1)). By the prime number theorem in the fixed progression (or ordinary PNT for odd primes) each bin contains at least
+
+    c_r exp(L-j)/log X
+
+permitted primes for large X, with c_r>0 fixed. This is uniform over all listed bins: their lower endpoints tend to infinity uniformly, and the two endpoints have a fixed ratio e. The PNT's relative error therefore tends to zero at both, giving the fixed positive relative interval count. In the number-field case the chosen prime ideals have these same norms.
+
+We need ordered bin assignments j_1,...,j_k with sum S. First use coordinates in [0,2m] with sum km. Since k is even, the coefficient of x^(km) in (1+x+...+x^(2m))^k is the sum of squares of the coefficients of its half power: those coefficients are symmetric and have support [0,km]. By Cauchy–Schwarz this coefficient is at least
+
+    (2m+1)^k/(km+1).
+
+Add 1 to the first R coordinates of each such assignment. This is injective, puts all coordinates in [0,2m+1], and gives sum S.
+
+For each assignment choose an ordered tuple of permitted primes from the corresponding bins, with repetitions allowed. Their product has norm at most exp(kL−S)<=T. Distinct assignments give disjoint ordered tuple families because the bins are disjoint. The count in each assignment is at least
+
+    (c_r/log X)^k exp(kL−S) >= e^(−1) T (c_r/log X)^k,
+
+by the choice S=ceil(kL−logT). Unique integer factorization or ideal factorization shows that at most k! ordered prime tuples yield the same product element, even if some constituents repeat. Consequently the test set S_test of distinct permitted-prime products has size at least
+
+    e^(−1) T (c_r (2m+1)/log X)^k / ((km+1) k!).
+
+Taking logarithms and using m∼log X/logu, k∼u, gives
+
+    log(T/|S_test|) <= log k! + O_r(k loglog u + log(km+1))
+                     <= (1+o(1))u log u.                    (1)
+
+This matches the leading Dickman smoothness loss here and holds for the fixed split-prime progression, without invoking a smooth-number asymptotic. All tested constituents are ≤X, so every candidate's local prescribed character condition applies to them and repeated powers still have character value 1.
+
+For fixed polynomial height D=X^A the earlier bounded-k distinct-prime interval test construction already gives a polylogarithmic candidate count; we retain that simpler method in this range.
+
+## 2. Radical r-class inventory and improved exponents
+
+Keep the notation of the rational joint ordinary-LS kernel theorem and its fixed-field higher-power extension. For fixed r>=2, let t=phi(r) (t=1 in the rational quadratic case). For a positive rational a, let d_r(a) be its positive r-free representative, and define k_r(a)=rad(d_r(a)), the product of the distinct primes whose net valuations are nonzero modulo r. We now inventory nontrivial r-free integers d with
+
+    rad(d)<=D,   all prime constituents >X,
+
+rather than d<=D. This is still a finite family, since each exponent is in {1,...,r−1}; d itself can be as large as D^(r−1). The Kummer character construction, local sign and unramified valuation argument give distinct primitive characters for distinct d (with fixed sign) exactly as before. Their conductors satisfy
+
+    N(f_d) <= C_r N(rad(d) O_K) <= C_r D^t,
+
+where K=Q(zeta_r) and t=[K:Q]. At p|d, p>X, ramification is tame so the conductor exponent is at most one. The fixed primes over r cost only a constant. The character-value-one condition at all ideal primes above rational q<=X, q not dividing r, is unchanged for actual joint normalized products. For r=2 the representative is squarefree and radical equals d; the ordinary Dirichlet character argument applies.
+
+Take T≈(C_r D^t)^2 (T=D² in the rational case), the ordinary large sieve test length used in the prior notes. In the number field, use the test ideals of Section 1, choose an ideal-class subset of fixed proportional size, multiply by a fixed inverse-class representative coprime to candidate conductors, and choose balanced principal generators, exactly as in the audited Hecke sieve. Repeated ideal factors do not affect any of these steps. Their norms are ≤O_K(T) and the corresponding coefficients lie in the required box. The ordinary primitive-character large sieve therefore gives candidate count O_r(T/|S_test|) (sum separately over the two signs), as before. In the rational case it gives the same bound directly with integer coefficients on S_test.
+
+Now set D=floor(exp(delta (log X)^2/loglog X)). Then
+
+    u=log T/log X=(2t delta+o(1)) log X/loglog X,
+    log u=(1+o(1))loglog X.
+
+Inserting (1) shows the candidate inventory has size
+
+    <= X^(2t delta+o(1)),                                  (2)
+
+rather than X^(4t delta+o(1)) from the former single-bin prime product test. The improvement applies simultaneously to radical-bounded nontrivial classes in the higher-power case, and uses only PNT in fixed progressions.
+
+For each candidate choose one prime constituent p and discard every original physical row n in [X,2X] with actual exterior contact p|n!+c for any fixed menu shift and n<p. The fixed-residue factorial gap argument gives O_C(X^(2/3)) rows per p, hence the total is O_(C,r,delta,epsilon)(X^(2/3+2t delta+epsilon)). For individual classes also discard exact r-th powers via the fixed polynomial-factorial theorem, O_(C,r)(X^(33/34)), as in the original kernel proof.
+
+Consequently for delta<1/(6t) and epsilon with 2/3+2t delta+epsilon<1, outside these o(X) original rows:
+- every individual normalized value B_c(n) has radical k_r(B_c(n))>D;
+- every arbitrary signed rational monomial in retained normalized values has either trivial r-class or k_r(a)>D.
+
+When delta<31/(204t) one may choose epsilon so that the exceptional count is O_(C,r,delta)(X^(33/34)). For fixed D=X^A, radical-bounded candidates similarly give O(X^(2/3+epsilon)) nontrivial joint exceptions by the original bounded-length test inventory, plus the individual exact-power exceptions. These strengthen the earlier bounds without altering their scope: a genuine r-th-power divisor z^r has normalized cofactor divisible by d_r(B_c(n)), hence also by the now-large k_r(B_c(n)); the full value need not be r-free.
+
+## 3. Weighted rank and error consequences of the radical version
+
+For prime ell=r, the row-span of the actual valuation incidence matrix modulo ell now has nonzero support weight sum_(p in support) log p > log D, not merely exponent-weighted representative height. Thus deleting any coordinate bank whose prime product is at most D preserves all row-subspace ranks. The same column-basis incidence argument gives rank >=c m X^(-2/3) for m actual retained row-shift labels. For local private factors, use radical(d_ell(B_i))>D and delete primes present in any other full normalized value: logarithmic loss is bounded by the shared-gap transfer sums with no ell−1 multiplier. The already established local growing rank remains valid, including composite r by testing a private ell-unit prime for each ell|r.
+
+For genuine ell-th-power-divisor cofactors modeled by a k-dimensional F_ell power-class subspace with per-label error radical ≤E, choose R independent actual cofactor classes from the covered labels, R>=c m X^(-2/3). A linear relation supported on at most T=floor(log D/log E) of the model vectors (E>1) has corresponding actual product class with radical at most E^T<=D: coefficients in {0,...,ell−1} may multiply exponents but do NOT enlarge prime support. The joint sieve forces a trivial class, contradicting independence unless the relation is empty. Hence the model-column nullspace has minimum Hamming distance >T (or is trivial), and q-ary sphere packing gives
+
+    sum_(j=0)^floor(T/2) binom(R,j)(ell−1)^j <= ell^k
+
+when T<R, while T>=R forces k>=R. For polynomial-height error radicals E<=X^A and dense actual coverage, R>=c X^(1/3), so
+
+    k >= (delta/(6 A log ell)+o(1)) (log X)^2/loglog X.
+
+There is no extra ell−1 penalty because the improved kernel theorem uses radical height. For an exact approximate-rank bound when E^(k+1)<=D, use fundamental model relations of length at most k+1; each such actual relation has radical ≤D and is forced trivial, so actual row rank≤k and coverage O(k X^(2/3)). Error-free models give the same bound directly. Composite r-th-power removals preserve all prime-ell classes for ell dividing r, so any corresponding model can be projected to an ell-class model.
+
+These are stronger quantitative and radical-support constraints on actual power classes and structured owner/cofactor coverage. They do not rule out an unrelated extra prime of even valuation on one row, and no fixed-shift squarefree-infinitude conclusion follows.
