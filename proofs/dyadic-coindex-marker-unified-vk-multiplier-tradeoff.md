@@ -122,3 +122,61 @@ uniformly l≤3k, since the fixed d factor contributes O(l) to the logarithm. Th
 Erdős–Turán therefore counts O(A exp(−ω)) actual integers satisfying the real marker constraint, per pair. Multiplying by O(AK) pairs and Q descriptors yields O(X LK exp(log Q−ω))=O(X exp(−ω/2)). The summed small sectors are negligible because log Q=o(L). The endpoint variant likewise uses polynomial frequencies H=L^J, small enough B so that k≤(2B+o(1))sqrt(L/log L), and VK power of L exceeding J. All steps are uniform; fixed polynomial degrees may be as large as desired but the uniform d_0 is fixed within each application.
 
 Finally log₂F_i≤O_c(1)+Cr log₂R_i(r)/a−2a. The exact pointwise marker bound gives a≤a0+O(1) for a0=sqrt(Cr log₂R_i(r)/2). If a≥a0−γ LK, the displayed upper bound is ≤(4γ+o(1))LK. Hence log z≤(4γ log2+o(1))LK, and the proven marker bound with B>4γ log2 gives the asserted gap, or choose smaller γ at the endpoint. No assertion about a generic unsupported m or fixed-shift squarefree infinitude follows.
+
+
+---
+
+## Addendum: Refined pointwise marker root and a genuine remainder gap for arbitrary odd multipliers
+
+2 January 2027. AI-assisted short sharpening of the actual p=1+r m 2^a depth-two marker family. It improves the translation of the analytic marker counts to the correct refined pointwise ceiling, especially when the odd multiplier is large. It also gives a new unconditional floor-remainder restriction without a catalogue-count assumption.
+
+Let C≥1 integral, c≠0 signed fixed, r odd, m odd positive, S=r m, n=Cr, p=1+S 2^a an actual prime with p²|2^n+c≠0. Write j=floor(n/a), u=n−ja, ε=(−1)^j, and genuine integer
+    t=[c S^j+ε 2^u(1−jp)]/p².
+We consider growing r and a→∞ (in particular the preceding near-maximal marker ranges), hence 2≤j<r for large r by size bound and a growing. Assume S odd for the new remainder law (the intended native coindex case).
+
+## 1. Correct refined root
+
+Put ℓ=log₂ S and define a_*(r,m)>0 by
+    2 a_*² + 2 ℓ a_* = n ℓ,
+    a_*=[sqrt(ℓ²+2 n ℓ)−ℓ]/2.
+This is the refined leading pointwise ceiling, as opposed to the looser square-root A_0=sqrt(nℓ/2). The exact t is nonzero by reduction mod r, and
+    |t−c S^j/p²| ≤ j 2^u/p ≤ j/(2S)≪1/a.
+Thus for large r,a, |c| S^j/p²≥1/2, giving
+    2a ≤ (j−2) ℓ+O_c(1) ≤ nℓ/a−2ℓ+O_c(1).
+It follows a≤a_*+O_c(1) via the increasing quadratic or the function a↦2a+2ℓ−nℓ/a whose derivative is >2. When ℓ=o(n), we have a_*~sqrt(nℓ/2) and ℓ/a_*→0.
+
+Now suppose a≥a_*−Δ, where Δ=o(a_*), ℓ=o(n), and the owner belongs to any previous marker theorem with negligible phase replacement (e.g. small multiplier or sparse subexponential multiplier catalogue). Then F=|c|S^(j−2)2^(−2a) satisfies
+    log₂ F ≤ O_c(1)+nℓ/a−2ℓ−2a
+              ≤ (4+o(1)) Δ+O_c(1).
+The last step is the mean-value theorem, because at a_* the expression is zero and the magnitude of its derivative near a_* is nℓ/a²+2=4+o(1). Thus all polynomial, superpolynomial classical, and uniform Vinogradov–Korobov marker-quotient exclusions can be translated into the same stated additive height gaps RELATIVE TO a_*, rather than merely A_0. The hypotheses and counting exceptional sets of those marker theorems are unchanged: a_*~A_0 under their multiplier-height ranges, so any near-a_* candidate still meets the respective a≥κ scale. For large odd multipliers ℓ≫log r this is a stronger conclusion, since A_0−a_*≈ℓ/2 can dominate the previous log-rank gap.
+
+In the small multiplier uniform VK endpoint, replace A_0 by this a_* in the stated L^{3/2}/sqrt(log L) gap. No new analytic estimate is required for this sharper translation.
+
+## 2. Exact mod-S law and a lower bound on the floor remainder
+
+Reduce the exact marker numerator modulo S (stronger than reduction modulo r):
+    t ≡ ε(1−j) 2^u mod S.
+Suppose equality as integers t=ε(1−j)2^u. Substitute it into the exact marker equation
+    c S^j + ε 2^u (1−j−j S2^a)
+            = t(1+2S2^a+S²2^(2a)).
+Cancel the constant terms and divide by S, giving
+    c S^(j−1) = ε j 2^(u+a) + 2t 2^a + t S 2^(2a).
+Reduction modulo odd S now yields
+    S | ε(2−j) 2^(u+a),   hence S|j−2.
+If 3≤j<S+2 this is impossible. That range holds automatically in the near-maximal native marker ranges with log₂S=o(r), since there j≈sqrt(r/log₂S)→∞ and j<r≤S. More generally we impose it for this remainder conclusion. Consequently
+    t−ε(1−j)2^u is a NONZERO multiple of S,
+    |t| + (j−1)2^u ≥ S.                                    (1)
+In particular if |t|≤S/2 then necessarily
+    u ≥ log₂(S/[2(j−1)]).                                  (2)
+This is an actual arithmetic constraint on the exponent's remainder modulo a, not a statistical marker-distribution bound.
+
+Combine (2) with the earlier exact size marker. The approximation t=c S^j/p²+O(1/a), and |t|≥1, gives S^j/p²≥|t|/(2|c|) for large a. Since p>S2^a,
+    (j−2)ℓ−2a ≥ log₂|t|−O_c(1).
+Using ja=n−u now gives
+    2a²+2ℓ a + a log₂|t| ≤ (n−u)ℓ + O_c(a),
+so when |t|≤S/2,
+    2a² + (2ℓ+log₂|t|)a
+       ≤ nℓ − ℓ log₂(S/[2(j−1)]) + O_c(a).                (3)
+This strengthens the pointwise marker ceiling in the small-quotient sector by an additional remainder-sensitive term. It uses neither size bounds on a catalogue nor a distribution theorem for m.
+
+None of the inequalities excludes arbitrary unknown native W primes with unstructured coindex; the result sharpens only actual p=1+rm2^a contacts. No fixed-shift squarefree-infinitude claim.
