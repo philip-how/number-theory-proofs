@@ -1,6 +1,6 @@
 # Fundamental opposite factorial Pell unit, uniformly under large divisor normalization
 
-2 January 2027. An unconditional pointwise theorem for the *opposite* quadratic field Q(sqrt(F²−1)), distinct from the earlier fields Q(sqrt(F(F±1))). This is a source of exact cofactor separation, not an isolated square-factor rarity theorem. It uses only prime mass in fixed progressions, Brun–Titchmarsh, and quadratic units.
+2 January 2027. This extends the earlier even-normalization [centered Pell theorem](factorial-centered-pell-primitivity.md) unconditionally to odd normalized factorial quotients, gives an unrestricted-parity bounded-index result in Section 6, and derives explicit cofactor separation. The odd-prime-root argument recovers the earlier even case; no claim of novelty is made for that case. The results use prime mass in fixed progressions, Brun–Titchmarsh, and quadratic units, and do not exclude an isolated square factor.
 
 ## 1. Statement
 
@@ -90,7 +90,7 @@ because (A+B)/d≤(F+1)/4+(F−1)/4=F/2<F, and t+sqrt(t²−1) strictly increase
 
     |A−B| does not divide 2(A+B).                     (4)
 
-In particular A−B cannot equal +2 or −2. The exact nonzero-residue obstruction and gcd gap follow as in the companion opposite dyadic theorem: gcd(x²−1,y²−1) divides A−B−2, which is nonzero, so
+In particular A−B cannot equal +2 or −2. The exact nonzero-residue obstruction and gcd gap follow as in the [companion opposite dyadic theorem](dyadic-opposite-square-root-cofactor-gap.md): gcd(x²−1,y²−1) divides A−B−2, which is nonzero, so
 
     |A−B−2| >= gcd(x²−1,y²−1).
 
