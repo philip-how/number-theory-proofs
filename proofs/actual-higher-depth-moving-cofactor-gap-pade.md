@@ -76,3 +76,12 @@ If P≥F^γ, γ>rho/e, the final term is o(F^η). With X,Y comparable within fac
 In particular for P≥F^(1/(e+1)+ε) and γ>rho/e the actual scaled root gap is exponentially large F^(η+(e+1)ε). This is a literal joint exclusion on actual high prime-power roots and cofactors, not a generic individual owner count.
 
 **Scope.** The theorem allows arbitrary polynomial-size actual cofactors and arbitrary moving differences with exponent strictly smaller than their lower height exponent. For e=2 the same Padé separation argument cannot force two rational approximants uniformly because the margin interval may have length less than two; the separate square-root Vieta theorem and its exact resonance classification remain necessary. Neither result implies arbitrary singleton exclusion or fixed-shift squarefree infinitude.
+
+
+## 5. Uniform over arbitrary growing depths
+
+The exponent and threshold in (1) can in fact be taken uniformly over ALL integers e≥3, not just each fixed e. Suppose Q≤F^η in a counterexample, where e is now permitted to vary with F. The exact argument for Q=0 still applies, so Q>0. For distinct integer roots x,y>1, one has |y^e−x^e|≥x^(e−1) for every e≥1: when y>x use the binomial expansion, and when y<x use (1−1/x)^e≤1−1/x. In the exact row-difference bound
+    B x^(e−1)≤Q x^e+|h|
+the last term is o(B), uniformly because rho<δ. Consequently x≥B/(2Q)≥F^(δ−η)/2 for sufficiently large F. But x^e=N_1/A≤F^(1−δ+o(1)). It follows that
+    e≤(1−δ+o(1))/(δ−η−o(1)).
+This bounds e in a fixed finite menu depending only on δ and eta. Apply §§2–3 uniformly across that menu, proving the stronger statement. In particular, any pair of actual roots at different depths e_1,e_2 with gcd(e_1,e_2)≥3 can be compared by replacing the roots with the corresponding integer powers and using their common depth, as long as the resulting roots are distinct. All other hypotheses, including the common-root exception, remain essential. No new analytic or finiteness input is needed.
