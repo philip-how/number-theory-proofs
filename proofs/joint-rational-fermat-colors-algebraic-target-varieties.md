@@ -39,3 +39,31 @@ In the forest version, these arguments apply to the independent finite-logarithm
 
 ## 3. Scope
 For k=2, any nonzero bounded-degree relation among the input residue and two independent output colors has at most O(p^(3/4)) solutions per fixed input color, strengthening a count based on arbitrary finite menus of comparable cardinality. The result remains about within-prime arithmetic variation of the input; it does not control the across-prime distinguished physical first-lift phase of 2^n+3. A relation in that problem evaluated only at the single fixed input a=2 is not a collection of p^eta inputs to which this can be applied.
+
+## 4. Anisotropic product-target linear program
+Keep fixed k,d and divisor rank k as in the earlier theorem. It is also permissible to replace the k output color functions by any invertible affine linear transformation of their vector over F_p. This preserves the differential residue rank (right multiplication of the residue matrix by an invertible matrix) and denominator degrees up to constants depending on k,d: for a linear combination use the common denominator of the original color functions, of degree at most 2kdp, and its numerator degree is no larger. The clearing polynomials q(X),q_t(t) remain unchanged. It suffices to apply the same argument to these new independent coordinates.
+
+Partition the k (possibly transformed) colors into blocks of k_j coordinates, j=1,...,l. Suppose block j is constrained to the zero set of a target ideal I_j in its own coordinate ring, whose degree-D quotient span dimension is at most K_j(D+1)^(k_j-s_j) uniformly for all D>=0, where 0<=s_j<=k_j and K_j is fixed. The target is the Cartesian product of these sets, with independent blocks of conditions (no probabilistic independence asserted). For any real numbers θ_j>=0 define
+    r=Σ_j k_j θ_j,   σ=Σ_j s_j θ_j,   b=max_j θ_j.
+If
+    r<=1/2,      r+σ+b<=1,                                      (1)
+then the number of matching units on a fixed input color coset is
+    O_(fixed data, θ)(p^(1−σ)).
+Thus maximize σ under (1), a finite linear program after introducing one variable b>=θ_j for every j. All constants are uniform in the target coefficients under their stated quotient-span bounds.
+
+Proof. In the reference nonvanishing proof allow individual Y-degree cutoff C_j for all coordinates in block j, replacing the common C by a rectangular box with total monomial count
+    R=∏_j C_j^(k_j).
+Every derivative term lowers the leading Y monomial as before and remains in the box. All exponents<C_j<p. The cleared pivot-minor argument uses only R, and proves nonvanishing under
+    A R+(m+1)R²/2<p.
+Choose C_j=max(1,floor(c p^θ_j)) with a sufficiently small fixed c>0. A block with θ_j=0 therefore uses C_j=1 (the ansatz ignores those coordinates); its quotient-span cost and monomial count are both 1. If all θ_j=0 the claimed bound is trivial, so assume some positive exponent: R is asymptotic to a positive fixed constant times p^r, and the small choice of c ensures the quadratic pivot term is <=p/8. Set A=floor(p/(8R)), B=floor(p^b) and E=floor(ε B ∏_j C_j^(s_j)) with ε>0 sufficiently small depending on fixed data. Then A R<=p/8. By (1), A>=const·p^(b+σ) and hence E<=A if ε is small. Also B=O(A), since b<=r<=1/2. If σ=0 the claim is trivial; otherwise E tends to infinity and E<p (b+σ<=1−r<1).
+
+Take ansatz degrees X<A,t<B,Y_i<C_j within the block. The iterates of the denominator-cleared differential operator, evaluated at t=X, still have Y box degrees bounded coordinatewise and X-degree O_(k,d)(A+B+E). For each coefficient impose zero in the tensor product of the coordinate-ring quotients F_p[Y in block j]/I_j. The span of allowed Y monomials in this product has dimension at most a fixed constant times
+    ∏_j C_j^(k_j-s_j) = R/(∏_j C_j^s_j).
+This follows by writing each monomial as a pure tensor of block monomials and using their individual Hilbert bounds at total degrees <=k_j(C_j−1); no tensor injectivity or radical ideal assumption is required. Thus at most a fixed constant times
+    E(A+B+E) R/(∏_j C_j^s_j)
+linear constraints are imposed. There are A B R unknowns; their ratio is O(ε) because B=O(A), E<=A, and E<=ε B∏ C_j^s_j. For small ε a nonzero solution exists. As before the matching points have multiplicity >=E in the nonzero cleared numerator of degree O_(k,d)(A+p B+p max C_j)=O_(k,d)(A+p B). Consequently their count is O(A/E+pB/E)=O(p^(1−σ)), since A<=p and B>=1. This proves the theorem.
+
+Example. A fixed output color is one block with (k_1,s_1)=(1,1). Suppose five further independent output colors lie in a target of Hilbert dimension <=2, so (k_2,s_2)=(5,3). The feasible schedule θ_1=1/7, θ_2=1/14 gives r=1/2, σ=5/14, b=1/7, and r+σ+b=1. The exponent 9/14 improves both the generic six-coordinate codimension-four target bound 2/3 and the bound 2/3 from the fixed color alone. In a block of fixed color coordinates, the Hilbert dimension is zero; the previous fixed-joint exponent follows by taking that block alone when preferred. Affine linear target equations can be converted into fixed coordinate colors via an invertible affine linear change, as long as their rows are independent; this preserves the needed rank by the argument above.
+
+
+For growing individual target degrees, see the [rectangular-degree extension](joint-rational-fermat-colors-rectangular-degree-relation.md).
