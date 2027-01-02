@@ -49,3 +49,44 @@ among this small-erasure canonical branch, because t=1 if and only if the prefix
 ## Scope
 
 The identity is exact and useful as an alternate encoding of unknown literal square erasures by ordinary continued-fraction periods. It gives a direct deterministic period-two criterion for positive normalized shifts, fixed midpoint parity in the small/large erasure sectors, and a quantitative period bound and full Euclidean description when the square erasure is small compared with A. It is not an algorithm for revealing the erasure without factoring M (which itself contains the unknown cofactor squareclass), and no distribution estimate for the periods of these actual fields is presently available. The arbitrary isolated squareowner remains unresolved.
+
+## 3. Exact all-height Euclidean symmetry, sharper parity and period exclusions
+
+Let A,z be as above. In the alternative branch δ=−s, equation (4) gives u=A and w=T z−a0 A. Since A>1, the prefix inequalities give 0<v,w<A, and determinant δ gives v w≡−δ=s mod A. The original equation T z²=D A²+s gives T z²≡s mod A. As gcd(Tz,A)=1, cancellation yields v≡z mod A, so v is exactly the least positive residue z mod A. Then 2z=b A+2v shows b=2 floor(z/A), in particular it is even. We obtain the symmetric explicit formulas
+    δ=−s: u=A, v=z mod A, w=T z mod A,
+           b=2 floor(z/A), a0=floor(T z/A), t=(−s+v w)/A.             (7)
+For δ=s, the formulas (5) already imply A>=z, since b is a positive even digit, as long as z>1. If z=1 we have k=1 in positive sign; in negative sign the same formulas give u=1 and possible k=2 prefix (a1=1), a special case outside the actual-owner branch. For actual z>1, equations (5) and (7), and gcd(A,z)=1, show EXACTLY
+    z<A  iff δ=s,
+    z>A  iff δ=−s.                                                   (8)
+There is no intermediate factor-two ambiguity. In either case the half-prefix numerator is min(A,z), its upper-right entry is max(A,z) mod min(A,z), and the central digit is twice the first Euclidean quotient of the larger by the smaller. In particular the entire sequence a1,...,a_(k−1), up to reversal, is the continued fraction of min(A,z)/(max(A,z) mod min(A,z)), with the terminal convention determined by (8). The whole half-period length is governed by the Euclidean algorithm on the two actual square parts A and z. This gives period length O(log min(A,z)) for actual z>1, uniformly at all heights. It also gives the exact parity of k from the comparison A vs z. Since T z²=D A²+s and A,z>1, z>A is equivalent to T<D (D,T are coprime and >1, so unequal); z<A equivalent to T>D. Indeed if T>D, then T A²>D A²+s, and similarly if T<D then T A²<D A²+s.
+
+For all large n, log D=O(n), using D supported on primes≤n, whereas log A=(1/2+o(1))n log n. Thus A exceeds every fixed power of D, not just D itself. This makes the short periods in the LARGE-erasure branch very restrictive.
+
+**Positive period four is impossible at all heights.** If s=+1 and k=2, then δ=−1=−s, hence z>A and u=A. The one-digit prefix has v=w=1. Equation (7) gives z≡1 and T z≡1 mod A, so T≡1 mod A. But z>A implies 1<T<D<A for large n, contradiction. Combined with the existing period-two equivalence, every actual repeated exterior factor on the canonical positive sign branch forces period at least SIX, with no bound on the size of the full square erasure. If z>A then k is even, so it forces at least EIGHT; on that branch the regulator estimate below is stronger.
+
+**Negative period six is impossible.** If s=−1 and k=3, then δ=+1=−s, hence z>A and 1<T<D. The two-digit prefix has u=A=v w+1, v,w≥1, w≡T v mod A. Write T v=w+m A with m>=0 (the least-positive-remainder convention). If m>=1 then
+    v(T−m w)=w+m.
+Thus m w<T, and in particular m,w<T. It follows that v=(A−1)/w>(A−1)/T>2T for large n, whereas v<=w+m<2T by the positive integer T−mw; contradiction. Hence m=0, w=T v, and A=T v²+1.
+
+Moreover T|D−1 because T|A−1 and T|(D A²−1). Write D=1+T d with integer d>=1, and z=j A+v (j=floor(z/A)>=1 from (7)). Substituting the exact Pell-type equation T z²=D A²−1 and A−1=T v² gives
+    z²=d A²+v²(A+1),
+    (j²−d) A=v(v−2j).
+Since gcd(A,v)=1, A divides v−2j. But v^2=(A−1)/T < A, and j<z/A<sqrt(D/T)≤sqrt D; both v and 2j are <A for large n, so |v−2j|<A. Thus v=2j and d=j². Consequently A=1+4Tj²=4D−3, contradicting A≫D. This excludes negative period six at all heights: the required parity already forced the large erasure branch. In negative sign period four, the one-digit branch has δ=s, u=z, v=w=1, so A≡D A≡1 mod z. Thus z divides gcd(A−1,D−1), in particular z≤D−1. This is an explicit necessary height restriction on the actual full square erasure in that period-four branch.
+
+Finally in either sign, whenever z>A (equivalently T<D), M=DT<D². The canonical Pell coordinates satisfy Y=2Az>=2A². Every continued fraction digit of sqrt M is ≤2 a0≤2D. The convergent denominator Y of length 2k digits (excluding a0 but including 2k−1 subsequent digits) is at most (2D+1)^(2k−1) by the continuant recurrence. Hence
+    2k−1 >= log(2A²)/log(2D+1) ≫ log n.
+This elementary regulator/continuant estimate explains why no *fixed* period is possible on the large-erasure branch for sufficiently large n; the explicit short-period identities above additionally give exact finite arithmetic obstructions and the all-height lower bound six in positive sign. No distribution estimate for the small-erasure CF lengths, or mechanism forcing period two at any n, has been established.
+
+## 4. Removing the primitivity hypothesis from the canonical length, and elementary full primitivity in the small-erasure sector
+
+The midpoint identity need not discard any rows merely because the canonical unit is not fundamental. Let eta be the positive fundamental integer-order Pell unit and write beta=X+Y sqrt M=eta^j. The exponent j is necessarily odd, because beta is not a square in E; this was shown solely from independent squareclasses D,T. If the minimal simple CF period of sqrt M is ell (even), the solution eta^j is the convergent after j full periods minus the last digit, by the standard Pell theorem. Define the **canonical length** ell*=j ell. The first ell*−1 digits are palindromic: the original period word has reversal symmetry after removing its final 2a0, and repetition preserves this symmetry with the separating 2a0 digits. Thus §§1–3 apply verbatim with 2k=ell*, without any primitivity input or exceptional set. In particular the positive canonical length is two if and only if z=1, and any actual repeated factor forces canonical length ≥6. This is a statement about the minimal period itself only when j=1. The exact reconstruction of ell* from the Euclidean algorithm on A,z holds on every row with T>1, D>1, z>1.
+
+In fact on every sufficiently large row in the substantial sector z=o(F^(1/3)), beta is the fundamental norm-one unit even in the full ring of integers. Here is an elementary proof not invoking any prime-valuation asymptotic or factorial-polynomial-point theorem. Write beta=epsilon^m with epsilon>1 the fundamental positive norm-one generator of the full ring. There is no norm−1 unit by the preceding square-root argument, and beta nonsquare makes m odd. If m>1 then m>=3. Put x=epsilon+epsilon^(-1), an integer >=3. The odd trace identity, with P_m the monic trace polynomial and R_m its standard odd half-power factor, is
+    4(F+s)=P_m(x)+2s=(x+2s) R_m(−s x)^2.
+For clarity, the absolute values of the two trace factors at epsilon>1 are
+    |R_m(x)|=(epsilon^(m/2)−epsilon^(−m/2))/(epsilon^(1/2)−epsilon^(−1/2)),
+    |R_m(−x)|=(epsilon^(m/2)+epsilon^(−m/2))/(epsilon^(1/2)+epsilon^(−1/2)).
+They follow by summing the symmetric geometric progression for odd m; the second sign alternates in the polynomial but its absolute value is as displayed. Both are at least (1/2)epsilon^((m−1)/2), uniformly for x>=3 and odd m>=3 (the first ratio is even ≥epsilon^((m−1)/2)). Since x+2s is a positive integer whose squarefree kernel is T, this equality implies 2z≥|R_m(−s x)|. Therefore
+    z≥(1/4) epsilon^((m−1)/2)=(1/4) beta^((m−1)/(2m))
+      ≥(1/4) beta^(1/3) ≫ F^(1/3).
+This contradicts z=o(F^(1/3)). The same proof supplies a fixed small absolute threshold c0 F^(1/3) below which m=1, since beta=2F+s+2sqrt(F(F+s))∼4F. Thus every small-erasure row (including polynomial-height full erasure, as opposed to just one polynomial owner) has the exact CF period assertions unconditionally without the named preprints. In very large erasure sectors one may use the already audited stronger full primitivity theorem or retain the unconditional canonical-length formulation. This is still not a rarity or fixed-shift squarefree-infinitude claim.
