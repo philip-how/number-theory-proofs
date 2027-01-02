@@ -14,7 +14,7 @@ For an arbitrary starting exponent n0≥0, X,T≥2, put Q=min(√X,√T). The nu
 ```
 In particular T=X^a (0<a≤1 fixed) gives exponent 1−0.26675a+ε. The same bounds hold for signed shifts in an interval of comparable length.
 
-There is also a positive lower logarithmic proportion of scales (a positive lower proportion of dyadic X intervals, in fact) on which #S(X)≪_ε X^(0.70325+ε). This latter conclusion is not a uniform improvement at all X.
+**Final strengthened bound (Section 5):** using Ogarko's local determinant profile directly, rather than only its averaged density consequences, the all-scale exponent improves to 0.70325+ε, and the finite-block exponent to 1−0.29675a+ε. Sections 1–4 give a separate proof from the two reported density theorems alone.
 
 ## 1. A partition obstruction with positive density
 
@@ -95,3 +95,28 @@ Fractions a/p for p≤Q have mod-one spacing at least Q^−2. The ordinary addit
 For the good dyadic boxes of Section 3 take Q=2^j and X∈[Q²,4Q²], for which X+Q²≪X. The weight sum now is ≫Q^0.5935/log Q, proving |S(X)|≪X^(1−0.5935/2)log X = X^0.70325 log X on a positive lower proportion of dyadic X intervals. (The good j intervals are disjoint except endpoints.) There is no assertion of this exponent at every scale.
 
 This tightens the earlier [large sieve count](dyadic-eventual-squarefree-shift-large-sieve-count.md) that only exploited the elementary near-square-root typical order. The named preprints are essential dependencies; no priority claim or fixed-shift closure is made.
+
+## 5. Uniform all-scale strengthening using Ogarko's local determinant profile
+
+The preceding weighted-scale bound actually holds at every sufficiently large scale. Use the stronger local input, [Ogarko v2, Proposition 7.1, equations (7.1)–(7.3)](https://arxiv.org/html/2612.36233v2#S7.SS1), not just the two density consequences:
+```
+F(t)=max(0,min(11t/12−1, t/3, 1−t/12))
+I=∫ F(t) dt=50/11−2/35=1728/385
+R=1957/576−(169/144)log 2−0.182568−109/2520
+Σ_{p Wieferich} F(p/m) log p ≤ (R+o(1))m.
+```
+Here F is nonnegative, bounded by 4/5, supported in [12/11,12]. The exact constants give R/I<0.5254231: for example use lower bound log 2≥2Σ_{j=0}^{19}3^{−(2j+1)}/(2j+1), and compare rationally. In particular the A=1187 (=2000×0.5935) certificate of Section 2 gives a partition-obstruction natural prime density d≥0.525894958792>R/I.
+
+Since D_0.5935 has a natural prime density, ordinary partial summation and the PNT imply
+```
+Σ_{p∈D_0.5935} F(p/m) log p = (d I+o(1))m.
+```
+Indeed this follows for step functions on fixed proportional intervals, hence for the continuous piecewise linear F by uniform approximation. Subtract Proposition 7.1, using F≥0, to get ≥(d I−R−o(1))m ≫m for the same sum over **ordinary** primes in D_0.5935. With m=floor(Q/12), this gives ≫Q/log Q ordinary p≤Q and p≫Q for every sufficiently large real Q. As before remove the small-order primes by the elementary product bound: there are O(Q^(2−2α)/log Q)=o(Q/log Q) for α=0.5935. The remaining primes all have ω_p≫Q^0.5935.
+
+Thus the large-sieve proof of Section 4 at any Q yields the stronger final result
+```
+#S(X) ≪ X^0.70325 log(2X),
+finite block witness-free parameter count ≪ (X+Q²)log(2Q)/Q^0.5935,
+Q=min(√X,√T).
+```
+In particular T=X^a gives exponent 1−0.29675a+ε. This genuinely upgrades the former .70325 positive-lower-log-scale statement to every scale, and uses the determinant inequality before averaging. It still concerns the opposite-direction eventual-ALL-squarefree property, not the fixed-shift infinitude question. Neither named preprint theorem is independently reproved here.
