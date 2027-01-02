@@ -154,3 +154,36 @@ The same uniform lemma gives a stronger count than the displayed convenient esti
   polynomial z≤(2R)^A: O_A((log R)^4) actual rows;
   subexponential z≤exp(R^a), 0<a≤1/5: O_a(R^(4a)) actual rows.
 The same bounds multiply by W or 2W+1 in the mismatch-band variants when W<R/2, by taking the constant c small enough for h≥R/2−1. The previous variable choice d≈logH/logR remains useful if one enlarges the height range slightly, e.g. log z≤R^(1/5)(log R)^(3/5−δ): then h≫d³(logH)^2 still holds for fixed δ>0 and yields O_η(R^(4/5+η)) rows. These are uniform optimizations of the proved lemma, not new equidistribution assumptions.
+
+## 5. Stronger elementary determinant bound: logarithmic square count and exp(R^(1/3)) square-part range
+
+Two optimizations avoid the earlier cubic-in-degree loss, entirely elementarily. They yield the stronger version of (8),(9):
+  h ≥ C [d(1+log H)+d²](1+log H)
+    ⇒ #S(H,h) ≤ C H^(C0/d) [d(1+log H)+d²],                 (12)
+with absolute constants C,C0 depending only on the fixed cubic. All other details of §§3.1,3.4 are unchanged. Here are proofs of precisely the two improvements.
+
+**Smaller minors and short kernel polynomial.** Keep all M=(d+1)(d+2)/2 degree-d monomials, but take m=max(2,ceil(M/2)). Choose the clustering depth as
+  s = ceil[2(d m log_2 H+log_2(m!)+2)/(m(m−1))].
+Apply exactly the determinant argument of §3.2 to ANY m points and ANY m monomial columns, not just to the full M columns. The hypothesis in (12) is stronger than h−2>d m log2 H+log2(m!), since m=O(d²) appears there whereas (12) has only d² logH+d log²H; notice a correction is needed here: the raw m-minor threshold is O(d³ logH), and must still be imposed. We therefore cannot simply drop that condition from (12) without another observation. The determinant error from near-orbit points can be improved by retaining the divisibility of the other columns in each error term: a term with j error columns has valuation at least j(h−2)+s(m−j)(m−j−1)/2 from expansion of the remaining analytic columns with distinct exponents. This is justified by expanding those m−j columns in v_i powers while the j arbitrary error columns are fixed; repeated powers in analytic columns make a determinant zero, so the same distinct-exponent bound applies. For j=0 the chosen s gives valuation exceeding the arch threshold. For j≥1, write
+  s m(m−1)/2 − s(m−j)(m−j−1)/2
+     = s j(2m−j−1)/2 ≤ s j(m−1).
+Thus if h−2≥s(m−1), every error term has valuation at least s m(m−1)/2 as well. Now s(m−1)≪d logH+log m+m≪d(1+logH)+d². This is covered by (12) without the old raw threshold h≫d³ logH! This nuance is necessary for the improvement. Corrections from analytic x,y to actual rational coordinates are all of valuation h−2, and multiplying rows by odd a0^d preserves all valuations as before.
+
+It follows that every m-by-m minor is zero and the global matrix of degree-d monomials of the actual points in any cluster has rank ρ≤m−1≤M/2. Pick a ρ-row independent subsystem. Each matrix entry is an integer of absolute value≤H^d, so there is an integer null vector with maximum coefficient ≤ K=ceil(4 M H^d): send all vectors from {0,...,K}^M through this ρ-row matrix. Its potential outputs occupy at most (2 M H^d K+1)^ρ possibilities, whereas (K+1)^M>(2 M H^d K+1)^ρ because M−ρ≥ρ and K>3 M H^d. Two equal outputs give a nonzero bounded difference in the kernel, and independent rows span all other equations. (If ρ=0 choose any column.) Thus the polynomial P vanishing on the cluster now has coefficient logarithmic height ≪d(1+logH), not d³ logH. After the fixed algebraic change of variables to exponential coefficients b_m in §3.3, the same argument there gives denominator bound v2 b_m≥−Cd and at least one nonzero b_m with v2 b_m≤Cd(1+logH). The factor M and the dth power of a fixed coefficient sum add O(d) to the logarithm.
+
+**Aggregate frequency separation.** Retain all M distinct frequencies in §3.3. For a fixed node Λ_i corresponding to triple m, its differences from other nodes have form
+  a Λ_1+b Λ_2, with integers |a|,|b|≤2d,
+because Λ_1+Λ_2+Λ_3=log(∏εν^8)=0. The ordered pairs (a,b) are distinct as the other node varies: they are (Δ_1−Δ_3,Δ_2−Δ_3) for a triple difference with sum zero. Also v2 Λ_1=v2 Λ_2 is a fixed finite value (same local valuation for all conjugates, and logs in injective exp range). The elementary norm estimate from §3.3 gives v2(Λ_i−Λ_j)≤Cd for every distinct pair. Put ρ0=Λ_2/Λ_1, a dyadic unit in the fixed local normal closure. For each fixed b, the integers a∈[-2d,2d] with v2(a+bρ0)≥l (integer l≥1) are all congruent to each other modulo 2^l, since their differences are rational integers. Their number is O(d/2^l+1). Summing over O(d) b and over l≤Cd+O(1) proves
+  ∑_(j≠i) v2(Λ_i−Λ_j)
+    ≪ d² + ∑_(l≤Cd+O(1))(d²/2^l + d)
+    ≪ d².                                                (13)
+Fractional valuations only change the sum by O(M); all are nonnegative. This is the valuation of the Lagrange denominator in row i of the inverse derivative matrix, so the loss there is O(d²) rather than O(d³). No p-adic linear-form estimate needed.
+
+Combine the new height bound and (13): some Taylor coefficient of the nonzero f has v2 ≤ C[d(1+logH)+d²]. The same tail lower bound (4/3)j−Cd gives maximum minimum index Q≤C[d(1+logH)+d²]. Thus Weierstrass preparation and rational separation in §3.4 work precisely at the precision threshold (12) (including the determinant error threshold above). Each cluster contains at most Q projective points. The cluster count is ≪H^(2d/(m−1))≤C H^(C0/d), since m≈d²/4 and extra factorial/rounding term in s bounded absolutely. This proves (12).
+
+**Actual strengthened conclusion.** In §4 suppose log z≤R^a, 0<a≤1/3, so log H≤C_F R^a. Choose d=max(1,floor(c(1+logH))) with a sufficiently small fixed c, ensuring [d(1+logH)+d²](1+logH)≪(c+c²)(logH)^3≤(R−1)/C for large R. Then the height factor H^(C0/d) is bounded by a constant depending on c, and Q≪(1+logH)^2. Consequently there are
+  O_A((log R)^2) actual rows with z≤(2R)^A,
+  O_a(R^(2a)) actual rows with z≤exp(R^a), 0<a≤1/3,
+under the exact cofactor condition (5), including arbitrary composite z. At the critical a=1/3 this is the power-saving O(R^(2/3)) count. Distinct projective generators still uniquely determine k by (6). A slightly enlarged range log z≤R^(1/3)(log R)^(1/3−δ) with fixed δ>0 admits O_η(R^(2/3+η)) by d≈logH/log R, since the precision requirement is then O((logH)^3/log R)=o(R). The mismatch interval variants keep the same multiplicity factors as above.
+
+This strengthens the actual intermediate-owner exclusion without introducing any distribution hypothesis. The improved error determinant bound is essential when d grows; it is why the gain from short kernel polynomials and aggregate Vandermonde denominators survives the near-orbit setting.
