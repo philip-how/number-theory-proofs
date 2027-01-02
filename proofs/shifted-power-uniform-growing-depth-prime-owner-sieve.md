@@ -1,6 +1,6 @@
 # Uniform growing-depth exclusions for actual shifted-power prime owners
 
-A conditional quantitative strengthening of the actual variable-depth residual. The only nonclassical hypothesis is Dirichlet GRH for the prime arithmetic progressions used below; the remaining inputs are the classical multiplicative large sieve and the direct weighted Matveev depth estimate in the companion proof. In particular it is uniform in a growing power divisor, not an unquantified fixed-depth diagonal. The complementary §5 proves a stronger **all-depth** exclusion for a fixed absolute γ₀>1, using a shared moving cofactor in the prime palette; this includes arbitrarily large prime depths through the real-logarithm cap. No arbitrary intermediate squareowner or fixed-shift squarefree-infinitude assertion.
+A conditional quantitative strengthening of the actual variable-depth residual. The only nonclassical hypothesis is Dirichlet GRH for the prime arithmetic progressions used below; the remaining inputs are the classical multiplicative large sieve and the direct weighted Matveev depth estimate in the companion proof. In particular it is uniform in a growing power divisor, not an unquantified fixed-depth diagonal. The complementary §§5–6 prove a stronger **all-depth** exclusion for every fixed γ<4/3, using a shared moving cofactor in the prime palette; this includes arbitrarily large prime depths through the real-logarithm cap. No arbitrary intermediate squareowner or fixed-shift squarefree-infinitude assertion.
 
 ## Theorem
 
@@ -142,3 +142,32 @@ so log G≥(γ ε/[2(2+ε)]−o(1))L. The multiplicative large sieve gives the d
 Define γ₀=1/[1−ε/(2(2+ε))]=(4+2ε)/(4+ε)>1. For γ<γ₀ the exponent is strictly below 1. The freeze has X^o(1) classes, the row multiplicity from §4 is at most 2m, and there are O(L W) allowed m. All these costs are subpowers. Summing and choosing m=e proves the all-depth theorem.
 
 This argument deliberately uses a small absolute ε from the uniform two-prime sieve; no optimized numerical value of γ₀ is claimed. Its utility is that the complement bound is a fixed power strictly greater than n for **every** genuine prime-power depth, including all large prime depths, with a power-saving exceptional count. The first theorem can give larger γ for the smaller divisor sector. The remaining large complementary factors at depth two and other intermediate heights are not excluded.
+
+## 6. All nontrivial local powers: uniform cutoff γ<4/3
+
+**Strengthened theorem.** Under the same Dirichlet GRH hypothesis, for every fixed 0<γ<4/3, the count of rows in the main theorem with *any* depth e≥2 is O(X^(1−κ)). No assumption on the arithmetic factorization of e is needed.
+
+
+Strengthen the test character family: for each q retain all m−1 nontrivial powers of the chosen order-m character. Every such local character is primitive because q is prime, even if its order is a proper divisor of m. The known mth-power residue value prescribes all their evaluations on H. Products across k distinct q give distinct primitive characters (CRT), now of total number
+
+    G=(m−1)^k binom(t',k).
+
+The dual large sieve is unchanged, since it sums over primitive characters, including several at one modulus. Its coefficient squared norm is G and each actual H gives weighted sum G exactly. Consequently the new logarithmic lower bound on G improves with m. Write λ_m=log m/log L. For the quotient palette Q=M L^(1+ε), log Q=(1+ε+λ_m+o(1)) log L, t'≫L^(1+ε)/log L, and k=floor(log B/(2 log(2Q))). Uniformly m≥L^λ for any fixed λ>0,
+
+    log G ≥ k log((m−1)t'/k)
+          ≥ [γ(ε+λ)/(2(1+ε+λ))+o(1)]L.
+
+Here the function u/(1+u) is increasing. The admissible H count exponent is therefore at most γ[1−(ε+λ)/(2(1+ε+λ))], which approaches (3/4)γ from below as λ→1 (ε fixed positive).
+
+For the smaller depths m≤L^λ with fixed λ<1, choose fixed A with 1+λ<A<2, and θ∈(1/2,1/A). Put Q=L^A and M=lcm(2,m). The following uniform GRH medium-prime palette supplements §5. Write μ=log M/log Q≤λ/A+o(1). Choose an absolute fixed η>0, depending on A,λ,θ, with 4η<min(θ−1/2,1/2−λ/A). Consider primes ℓ in the interval
+
+    Q^(max(0,1−μ−θ)+η) < ℓ ≤ Q^(max(0,1−μ−θ)+2η).
+
+Omit ℓ|M; there are only O_η(1) such primes and their reciprocal mass tends to zero. The interval's reciprocal prime sum is bounded below uniformly: its exponent width is η, endpoints bounded above by 1, and Mertens' theorem applies uniformly since lower exponent ≥η. The total Dirichlet GRH error for progressions q≡1 mod Mℓ is at most sqrt(Q) polylog(Q) times the upper ℓ bound, hence o(Q/(φ(M) log Q)) uniformly because the upper exponent is strictly less than 1/2−μ by fixed slack. The summed main term is ≫Q/(φ(M)log Q). Each q~Q can contain only O_η(1) distinct ℓ in this interval, so there are t≫Q/(φ(M) log Q) distinct q, each with ℓ|((q−1)/M). This ℓ is ≤Q^θ, and Mℓ≥Q^(1−θ+η), so the residual (q−1)/(Mℓ) is ≤Q^θ. Therefore (q−1)/M is Q^θ-smooth. The period has log P≤log M+π(Q^θ)log(2Q/M)=o(L) since Aθ<1. This reproduces the same fixed residue, zero-discard, and character sieve proof.
+
+Now t'≳L^A/(φ(M)log L), k≈γ L/(2A log L), and (m−1)/φ(M)≫1 uniformly m≥2. Hence
+
+    log G ≥ k log((m−1)t'/k)
+          ≥ [γ(A−1)/(2A)+o(1)]L.
+
+The H count exponent is ≤γ(A+1)/(2A). Given any fixed γ<4/3, choose λ<1 sufficiently close to 1 that the large-depth exponent above is <1; then choose 1+λ<A<2 sufficiently close to 2 that γ(A+1)/(2A)<1 as well. The two uniform palettes cover every 2≤m≤C L log L, so the all-depth union and uniform row multiplicity of §4 prove the theorem with every fixed γ<4/3 in place of 1+δ. Character family expansion costs no extra factor in the large sieve: its duality estimate includes all primitive characters and each coefficient has absolute value one. This is still conditional on Dirichlet GRH and only excludes small complements H, not arbitrary owners.
