@@ -144,3 +144,39 @@ Indeed a failure of this inequality implies R_σ>F(h), so use (9) with A=inf_(h�
 The bounded moments analogue also holds: for any 0<u<1+σ, the average of the u-th power of the maximal R_σ over bank contacts is bounded uniformly in Z by integrating (9). Again this is a target-order sector, not a theorem for the unrestricted reduced h=1 ordinary branch.
 
 Overlap check: the earlier published `shifted-power-all-exponent-nonreduced-rank-screen.md` §6 gives the same weak moment construction for the unrestricted target bank, where σ=1 conceptually but its harmonic sum diverges and is handled by the divisor log. The new convergent harmonic bank allows the improved h exponent and exact 1+σ weak moment; its proof uses the previously established per-(p,k) weighted actual contact count, not a new claim about generic unconstrained square owners.
+
+## 8. Arbitrarily high actual ordinary owners, including reduced phases: stronger target-rank floor
+
+The thin target-order bank (8) also yields a direct intermediate-rank exclusion for the genuine private-in-block ordinary sector without requiring a private prime exponent or nonreduced h. In fact it applies to all p of arbitrary heights whose actual square period exceeds the sampling interval, including any native square owner with tame period d>X.
+
+Fix a bank B satisfying # {t≤Y:t∈B}≪Y^σ, 0<σ<1. On integer rows n∈[X,2X], consider actual ordinary p>X with target order t=ord_p(−c)∈B, t≤K. As before each t has at most O_c(t/log X) prime divisors p>X of the fixed W_t. Every ordinary p>X has full square period p d>X, so it owns at most one row in this interval. Consequently
+    # affected rows ≪ K^(1+σ)/log X.                       (12)
+This holds at all prime heights, not merely polynomial p, and for arbitrary reduced or nonreduced target phases. For any slowly growing F(X)→∞, it follows that on density-one integer rows every actual ordinary owner p>X with t∈B has
+    t > (X log X)^(1/(1+σ))/F(X).
+On relative-density-one prime rows the analogous floor is X^(1/(1+σ))/F(X), from the same absolute bound and prime count. These strengthen the usual unstructured target-order floor √X within the recursive thin-order sectors above. The raw tame rank d=ord_p b obeys the identical statement with an arbitrary thin bank for d, by using b^d−1 as the fixed marker instead of W_t.
+
+More generally (12) remains valid for every native or ordinary owner p>X with actual tame period d>X, since all contacts at least have period d and hence are private in [X,2X]. If d≥X^γ, 0<γ<1, instead, then each such p has at most O(X^(1−γ)) tame hits in the block. Thus the affected count is
+    ≪ X^(1−γ) K^(1+σ)/log X.
+This gives the modified target floor X^(γ/(1+σ))/F(X) on relative-density-one prime rows, and (X^γ log X)^(1/(1+σ))/F(X) on density-one integer rows, for arbitrary actual square depths with p>X and d≥X^γ. The result uses no ordinariness at this last step.
+
+Overlap: the earlier unrestricted low-target-order inventory gives the exponent 1/2 by exactly the same one-owner transfer; this section inserts the newly constructed recursive thin target bank. The actual high ordinary reduced phase is therefore screened when its own target rank has the stated thin arithmetic component and lies below the enlarged rank cutoff; no claim that this component is forced in a generic target order.
+
+## 9. Thin target bank and high logarithmic-height actual native tails
+
+A different benefit of thin target banks is an unconditional summable multiple/phase tail for actual high-log-height contacts, even those with unknown native depths. Let B satisfy (8) for 0<σ<1, fix δ with
+    (1+σ)/2 < δ ≤ 1,
+and fixed a>0. Consider actual tame contacts with target t=ord_p(−c)∈B, t>Y, and log p≥a t^δ. On integer rows n∈[X,2X], the number of rows with such a contact at any height or valuation is
+    ≪ X Σ_(t∈B,t>Y) t^−δ + O(X^κ),   κ=(1+σ−δ)/δ<1.      (13)
+Consequently this tail has vanishing upper relative density as Y→∞. On prime exponent rows the number is similarly
+    ≪_η X/(log X) Σ_(t∈B,t>Y) (loglog(3t))/t^δ
+          + O(X^(κ+η))                                   (14)
+for any fixed 0<η<1−κ. Thus it has a vanishing relative prime-density tail too. Both tail sums converge and tend to zero because δ>σ. These bounds also hold restricted to actual square owners, native or ordinary, or any deeper fixed/variable valuation.
+
+Proof. For any t, every candidate p divides W_t=(−c)^t−1 and has log p≥a t^δ. Hence its count is O_{a,c}(t^(1−δ)). Also in an actual row n≤2X, log p≤log|b^n+c|=O_(b,c)(X), so t≤O(X^(1/δ)). Its tame exponent period d=ord_p(b) is a multiple of t and every actual contact involves one residue class modulo d. Integer rows per p number at most X/d+1≤X/t+1. Summing gives the first term of (13) and a count error
+    Σ_(t∈B,t≤C X^(1/δ)) O(t^(1−δ))
+       ≪ (X^(1/δ))^(1+σ−δ)=X^κ,
+by dyadic summation of (8). This is o(X/log X) as κ<1.
+
+For prime rows split at d≤X^(1−η). Such d<X, so a prime n in [X,2X] in the phase class must be coprime to d. Brun–Titchmarsh bounds hits by O_η(X/(φ(d)log X))≤O_η(X loglog(3t)/(t log X)), using t|d and the standard lower φ(t)≳t/loglog(3t). Sum over candidate p for each t to get the first term of (14). For d>X^(1−η), raw integer hits at most X^η+1 per p, and the candidate prime count error from (13) gives O(X^(κ+η)). Divide by the prime-row count, as appropriate. Convergence of the tails follows by partial summation since δ>σ. No use of a lifted ordinary period or a native-rank identity is required.
+
+In particular the case log p≥a t (δ=1) has this vanishing tail for EVERY fixed thin target bank B of exponent σ<1, whether rank phases are reduced or nonreduced, and even at genuine common-Wieferich native owners. This high-log-height exclusion differs from the polynomial ordinary/private screens and from the prior smooth-index exponential-height obstruction: it bounds the actual row tail by the candidate target-order count and does not require smooth cofactor k or large lifted period. It is not a claim that all high native target orders belong to any such thin bank.
