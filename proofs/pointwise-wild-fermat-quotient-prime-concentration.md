@@ -110,3 +110,29 @@ More strongly, if k logp=o(n^(k/(k+1))) (including fixed k and logp=o(n^(k/(k+1)
 Take k=floor(log n), say. Then n^(k/(k+1))∼n/e and the bound (1) yields some d_q≤k throughout logp≤(1−ε)n/log n for any fixed ε>0; throughout logp=o(n/log n), almost every literal factorial prime has d_q≤k. More generally the uniform inequality above is valid for any growing k with bounded ratio, and this choice optimizes its natural pointwise height scale up to constant factors.
 
 For actual exterior p² owners, the [all-level literal rational genus source-Frobenius theorem](factorial-all-level-rational-genus-depth-ray-composition.md) identifies the maximal marked source-split quotient at level k with ∏_(q≤n) C_{p^(ρ_q)}, where ρ_q=min(k,max(0,d_q−k)). Thus whenever the almost-all d_q≤k conclusion holds, that marked quotient has p-rank o(π(n)) and p-adic length o(kπ(n)), uniformly in the actual primes. Meanwhile the untwisted literal rational genus unramified source-split quotient has rank at least π(n)−2 and p-adic length at least k(π(n)−2), from its exact invariant factors. The contrast becomes very large while remaining compatible with actual square depth. No original owner exclusion follows.
+
+
+---
+
+## Addendum: Exact multiset entropy improves pointwise higher-digit concentration at growing levels
+
+2 January 2027. Let p>n, k≥1, λ_k on rational p-units as in the higher-digit concentration theorem, and m=π(n). For any prescribed class a modulo p^k, let g be the count of literal q≤n primes with λ_k(q)=a. Put l=floor(log(p^(k+1)−1)/log n), which is ≥1. Products of ANY multiset of exactly l such primes (repetition allowed) are distinct positive integers, all ≤n^l≤p^(k+1)−1, all having λ_k=l a. Every class on the group of p-units modulo p^(k+1) has only p−1 elements. Therefore, if g≥1, exactly
+
+    binom(g+l−1,l) ≤ p−1.
+
+This is stronger near l comparable to m than the earlier bound by ordered tuples divided by l!, which is not sharp when repeated primes are frequent.
+
+Let k~α log n for fixed α>0 and log p~s n/log n for fixed s>0, so l/m→αs. If g/m→w>0, Stirling gives
+
+    (w+αs)log(w+αs) − w log w − αs log(αs) ≤ s.
+
+Thus if s<S_α, where S_α is the positive root of
+    (1+αs)log(1+αs) − αs log(αs) = s,
+every class omits a fixed positive fraction of the literal primes (uniformly for s bounded within a compact subinterval of (0,S_α)). The root is unique since the left-hand function is strictly concave, zero at s=0, its right derivative tends to infinity and its slope tends to zero. For α=1, numerical brentq gives S_1≈1.84429903834 (α=2 gives 2.81066526745); no decimal certification needed. For s→0 the previous tilted concentration gives max fraction o(1), so the uniform conclusion holds for all n<p≤exp((S_α−ε)n/log n): at least positive fraction of literal q have λ_k(q)≠0, equivalently d_q≤k. In particular the level k~log n endpoint of exp((1−ε)n/log n) improves to exp((1.844…−ε)n/log n), without additional analytic input.
+
+More generally the exact binomial bound useful even very large k. For α→∞, root S_α=log α+loglog α+1+o(1) by expansion (1+x)log(1+x)−x log x=log x+1+O(1/x). If k=(log n)^{1+δ}, δ fixed positive, then α=(log n)^δ, log p=s m with s≈(δ−ε)loglog n, and l/m≈α s. For g≥w m with fixed w>0, log binom(g+l−1,l) ~ w m log(l/g) ~ w δ m loglog n, via elementary product or Stirling; thus g/m≤s/(δ loglog n)+o(1). In particular any k=(log n)^{1+δ} gives a positive nonzero fraction through log p≤(δ−ε)(n/log n)loglog n; if log p=o((n/log n)loglog n), almost all q have d_q≤k (low-height handled by prior theorem). Similarly k=n^δ, log p≤(δ−ε)n gives positive nonzero fraction and log p=o(n) gives almost-all conclusion; when l/m enormous, use lower bound binom(g+l−1,l)≥l^{g−1}/(g−1)! to avoid uniform Stirling errors at huge l. All bounds are pointwise and feed directly into maximal source-split genus formula, but still not owner-rarity, and higher k have increasing depth allowances.
+
+
+Uniform small-height bookkeeping: for the growing-k corollaries split off log p=o(m), use prior k'≈log n concentration and containment of level-k classes inside level-k' classes (k≥k'). Otherwise pass to subsequences log p≥c m; then l/m≥c k/log n, so the indicated logarithmic lower bound using product of l powers is uniform even when s varies. This avoids assuming l/m large at the smallest p. For fixed α, when k~α log n the original tilted bound directly handles log p=o(m).
+
+For completeness at every actual exterior factorial height log p≤O(n log n), take k=⌈exp((log n)^3)⌉. If log p≥c m, then l/m≥c k/log n and log(l/m)∼log k; for g a positive fraction of m the product lower bound gives log binom(g+l−1,l)≫m (log n)^3 whereas log p=O(m(log n)^2). Thus g/m=o(1) uniformly; for log p=o(m) use level k'≈log n containment as above. In particular at that very large radical level almost every literal prime has d_q≤k, even at every actual exterior prime height. This is a large-level capacity statement only.
