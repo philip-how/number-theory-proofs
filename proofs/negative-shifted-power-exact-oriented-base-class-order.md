@@ -1,6 +1,6 @@
 # Exact oriented base-ideal order for fixed negative shifted powers
 
-2 January 2027. A structural consequence of the earlier imaginary parity-kernel logarithm argument, strengthened from a linear lower bound to an exact ideal-class order by the classical fixed-denominator Ridout theorem. It concerns the actual parity kernel, not an assumption that the shifted row is squarefree. Class-number divisibility for families Q(√(1−4U^n)) and Q(√(1−2^n)) is classical (e.g. the Gross–Rohrlich and Louboutin families below); no priority claim for those special cases. This is not a direct square-owner exclusion.
+2 January 2027. A structural consequence of the earlier imaginary parity-kernel logarithm argument, strengthened from a linear lower bound to an exact ideal-class order by the classical fixed-denominator Ridout theorem. It concerns the actual parity kernel, not an assumption that the shifted row is squarefree. Class-number divisibility for families Q(√(1−4U^n)) and Q(√(1−2^n)) is classical (e.g. the Gross–Rohrlich and Louboutin families below); no priority claim for those special cases. This is not a direct square-owner exclusion. For prime bases, the exact-order statement was already established in the repository’s [Lucas–Lehmer treatment](fixed-negative-shift-imaginary-source-exact-class-orders.md), uniformly across primes; the present proof is an alternative argument and extends to the oriented product of base primes for a fixed odd composite base.
 
 ## 1. Statement and normalization
 
