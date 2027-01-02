@@ -68,3 +68,57 @@ Proof: retain the previous marker reduction and O(AK) pairs per m. Use frequency
 Consequently for every fixed D≥0 there exists γ_D>0 such that, on relative-density-one prime ranks r, simultaneously for all m≤(log r)^D, every owner of the indicated shape satisfies
     a < sqrt(Cr log₂(rm)/2) − γ_D (log r)^(3/2)/sqrt(loglog r).
 Take P=3 and any γ_D with 4γ_D log2< B_0(D,3) after a strict margin (for r in a dyad, one may allow an exponent D+1 when bounding m). For a prescribed arbitrarily strong log-power error the gap constant may depend on P; it is not asserted that the same fixed positive endpoint constant gives every P. This is the precise small-constant endpoint improvement at the endpoint.
+
+
+---
+
+## Addendum: Polynomial-size odd coindex multipliers described by polynomial rank catalogues
+
+2 January 2027. AI-assisted actual owner exclusion extending the uniform Vinogradov–Korobov marker result to polynomially large m, provided m is polynomially described in the rank rather than arbitrary. This is distinct from the earlier cardinality restriction on the numerical m values: a single fixed polynomial m(r) may have arbitrarily large fixed degree. No bound for an arbitrary unscreened descriptor or all squareowners.
+
+Let L=log X, A=sqrt(X L), K≥1, S=L/K², and let a catalogue of Q(X) real polynomials M_i(T) be given, with fixed uniform parameters d_0,C_0,δ>0 such that:
+
+* each M_i has degree ≤d_0−1 and positive leading coefficient c_i with |log c_i|≤C_0 L;
+* all complex roots of R_i(T)=T M_i(T) have absolute value ≤X^(1−δ);
+* for each actual rank r being tested, m=M_i(r) must be a positive integer. Descriptors that have no eligible integer rank are simply discarded.
+
+Suppose K²=o(L/log L) and log Q=o(S). Fix integer C≥1, signed c≠0, κ>0 and B>0. For odd integers r∈[X,2X], consider actual primes p=1+r M_i(r)2^a, a≥κ A, p²|2^(Cr)+c≠0. Put j=floor(Cr/a), u=Cr−ja and the actual integer marker
+    t=[c R_i(r)^j+(−1)^j 2^u(1−jp)]/p².
+Then the number of ranks with a witness in the entire catalogue and |t|≤exp(BLK) satisfies
+    O(X exp(−ω/2)),      ω=sqrt(S(1+log Q+log L)).
+In particular it is O_P(X/L^P) for every fixed P. This includes all actual owners of shape p=1+r P(r)2^a for any fixed positive integer-valued polynomial P(r), with no restriction on its fixed degree.
+
+Consequently the previous pure and multiplier-bank height gaps hold with a0(r)=sqrt(Cr log₂(r M_i(r))/2), simultaneously throughout such a descriptor catalogue. In particular at K=L^(1/2)/(log L)^(1/2+ε), Q≤exp((log L)^(1+ε)), on all but every log-power exceptional fraction the actual owners obey
+    a < a0(r)−γ L^(3/2)/(log L)^(1/2+ε)
+for every fixed γ>0. At K=sqrt(L/log L), Q≤L^D one obtains the same small-positive-constant endpoint γ_D L^(3/2)/sqrt(log L) as before. In the endpoint the marker constant can depend on the chosen error exponent P. These conclusions cover polynomial multipliers r^d, r²+r+1, any positive fixed integer-valued polynomial, and growing finite menus within the root/degree/leading constraints.
+
+## 1. Exact marker and derivative structure
+
+For each retained descriptor choose one eligible integer r_* where M_i(r_*)≥1. Since all roots of R_i are smaller than X by a fixed power, on the entire real interval [X,2X] the function R_i is positive (leading coefficient positive, conjugate roots paired, no real root in the interval). Factoring
+    R_i(r)=c_i ∏_(ν=1)^d (r−ρ_ν),  1≤d≤d_0,
+shows that its ratio at any two interval points is bounded above and below by fixed positive constants depending only on fixed data. Therefore M_i(r) is bounded below away from 0 on the interval because it is ≥1 at r_*. Also R_i(r)≤X^(C_0+d_0+o(1)). Thus log R_i(r)≍L uniformly. At actual integer ranks R_i(r)=rm with m≥1, so exact marker integrality and nonzero residue modulo r, and |t−c R_i(r)^j/p²|≪1/(am), follow exactly as in the peer-checked varying multiplier note. Since log R_i≍L we obtain a≍A, j≍X/A, uniformly. Under |t|≤exp(BLK), log|t|=o(A), hence
+    |F_i(r)−z|≪1/A,   2a=(j−2)log₂R_i(r)+log₂|c|−log₂z+O(1/(Az)),
+    z=|t|, F_i(r)=|c| R_i(r)^(j−2) 2^(−2a).
+Absolute replacement error remains exponentially small by p=1+R_i(r)2^a. This is the true actual marker, not a relation imposed on an auxiliary model.
+
+The key uniform derivative comparison is
+    F_i^(l)(r)/F_i(r)
+       = (d(j−2)/r)^l [1+O_d(l²/j+l X^−δ)],                      (1)
+for 1≤l≤3k+1, k=O(K), uniformly over [X,2X]. To prove it, differentiate the product ∏(r−ρ_ν)^(j−2) by Leibniz. For integers l_ν≥0 summing to l, the ratio of its chosen derivative term to the undifferentiated product is
+    ∏_(ν) (j−2)_(l_ν)/(r−ρ_ν)^(l_ν)
+    = ((j−2)/r)^l [1+O(l²/j+l X^−δ)].
+The falling factorial error follows from the product (1−a/(j−2)); the root denominator error follows from expanding (1−ρ_ν/r)^(-l_ν), with l X^-δ=o(1). This estimate is uniform even for complex roots, in absolute complex relative error. Sum the multinomial coefficients (sum d^l); the same bound for the relative error follows by the triangle inequality. The total derivative is real and positive for large X. Here j≫sqrt(X/L), k=o(sqrt L), so all errors tend uniformly to zero. In particular F_i'/F_i≍1/A, and the derivative scale of every order used in the Taylor estimate has the same form as the pure-coindex monomial case with d(j−2) in place of j−2.
+
+## 2. Pair inventory and oscillation
+
+Define
+    g_(j,i)(r)=Cr−j(j−2)log₂R_i(r)/2.
+Since R_i'/R_i=d/r(1+O(X^-δ)), its derivative is C+O(1/L), uniformly. The marker floor identity yields g_(j,i)(r)=O(AK); fixed (j,i) hence confines r to length O(AK), across which (j−2)log₂R_i/2 varies O(K). The z range adds O(LK) choices for a. With O(X/A) j values the count of eligible (j,a) pairs is O(AK) per descriptor. Fixed small z≤X^(1/8) gives the unchanged O(X^(5/8)/sqrt L) sector per descriptor (width O(A), boundedly many a, then length O(1/z) by F_i'/F_i≍1/A).
+
+For fixed remaining j,a,i, restrict r to the same interval where X^(1/8)/2≤F_i(r)≤2exp(BLK) and floor(Cr/a)=j. It is an interval of length O(A) because F_i'>0. Over it F_i varies by bounded ratio. Formula (1) verifies every derivative and Taylor coefficient bound in the preceding unified VK result, with effective scale r0/[d(j−2)]≍A. More explicitly for frequency h≤exp ω and k=ceil(log(hF_i(r0))/log A), the coefficients α_l=hF_i^(l)(r)/l! satisfy
+    log_A|α_l|=log_A(hF_i(r0))−l+O((1+l log(2l))/log A)
+uniformly l≤3k, since the fixed d factor contributes O(l) to the logarithm. The remainder at degree 3k on shifts b c≤A^1/2 is again A^(-k/2-1/2+o(k)), by (1) and the comparable hF_i over the full interval. Thus the named Tao uniform bilinear theorem (Theorem 11 in 254A Notes 5, primary cited in the earlier proof) and bounded-order derivative branch give |Σ_I e(hF_i)|≪A exp(−c S) when interval length is not already O(A exp(−ω)). The proof is verbatim the unified multiplier estimate once (1) has been established, without needing infinitely many derivatives or allowing implicit constants depending on descriptor coefficients.
+
+Erdős–Turán therefore counts O(A exp(−ω)) actual integers satisfying the real marker constraint, per pair. Multiplying by O(AK) pairs and Q descriptors yields O(X LK exp(log Q−ω))=O(X exp(−ω/2)). The summed small sectors are negligible because log Q=o(L). The endpoint variant likewise uses polynomial frequencies H=L^J, small enough B so that k≤(2B+o(1))sqrt(L/log L), and VK power of L exceeding J. All steps are uniform; fixed polynomial degrees may be as large as desired but the uniform d_0 is fixed within each application.
+
+Finally log₂F_i≤O_c(1)+Cr log₂R_i(r)/a−2a. The exact pointwise marker bound gives a≤a0+O(1) for a0=sqrt(Cr log₂R_i(r)/2). If a≥a0−γ LK, the displayed upper bound is ≤(4γ+o(1))LK. Hence log z≤(4γ log2+o(1))LK, and the proven marker bound with B>4γ log2 gives the asserted gap, or choose smaller γ at the endpoint. No assertion about a generic unsupported m or fixed-shift squarefree infinitude follows.
