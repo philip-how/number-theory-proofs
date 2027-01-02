@@ -41,3 +41,18 @@ Now p² divides C_0(T)=b^n0 T²+c. This has fixed degree 2 and is separable. Fac
 There are O(1) parity classes, O(d) stable intervals and O(D²) short blocks. Hence total row count O(dW+dD³R^ρ)=O(d R^((3+ρ)/4)), proving (1). No field height, support, or root spacing hypothesis on f is required. The only algebraic identity used for the final marker is the actual square contact, not a lower-spectrum assumption.
 
 For very large d beyond the displayed range one can retain the exact formula O(dW+d(d+R/W)^3 R^ρ) when interpolation block width grows; the trivial row count may then dominate. The useful diagonal determinant application needs fixed or subpower d, hence the clean bound (1). No statement that an arbitrary high native owner has a rational inverse graph is asserted.
+
+
+## 3. Localized exponent intervals
+
+Suppose the candidate exponents are restricted to an arbitrary subinterval of the dyad of length at most H_*=R^β, 0<β≤1. For fixed graph degree, the same proof with a selectable W gives
+
+    #rows ≪ W + R^(1+ρ)/W + H_* R^(2+ρ)/W³,
+
+assuming W→∞, W=o(R), and subblock width ≍W²/R grows (native/ordinary-exterior uniqueness as before). Indeed analytic truncation degree D=O(R/W) is still chosen for absolute precision exp(−K'R), since p itself may be exponential in R, but now there are only O(1+H_* D²/R) interpolation blocks inside the actual exponent interval. Each block uses O(D R^ρ) primes from the same final marker, with no change in graph coefficient assumptions. Critical bands contribute O(W) within the interval or at most H_* trivially.
+
+Take W=R^((β+2+ρ)/4). When β>(2+ρ)/3, this gives
+
+    #rows = O(R^((β+2+ρ)/4)),                        (2)
+
+a power gain over the interval length. The second term is dominated because β≥ρ under this condition. For β≤(2+ρ)/3 the trivial O(H_*+1) bound is at least as good; combine with any independent forward graph cofactor logarithmic-height bound. This supplies a better count per short block in the new diagonal three-coordinate determinant: for exponential primes, log C≈R^β with β>2/3 and retained neighbor mass just a fixed factor above log C, its O(R^(γ+1−β+o)) graphs each occur on a block of length O(R^β), so (2) gives total row bound R^(γ+3/2−3β/4+o). This is density zero for γ<3β/4−1/2. No new hypotheses beyond the actual determinant production and square-owner graph needed.
