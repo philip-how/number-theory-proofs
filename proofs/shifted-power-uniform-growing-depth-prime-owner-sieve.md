@@ -1,0 +1,144 @@
+# Uniform growing-depth exclusions for actual shifted-power prime owners
+
+A conditional quantitative strengthening of the actual variable-depth residual. The only nonclassical hypothesis is Dirichlet GRH for the prime arithmetic progressions used below; the remaining inputs are the classical multiplicative large sieve and the direct weighted Matveev depth estimate in the companion proof. In particular it is uniform in a growing power divisor, not an unquantified fixed-depth diagonal. The complementary §5 proves a stronger **all-depth** exclusion for a fixed absolute γ₀>1, using a shared moving cofactor in the prime palette; this includes arbitrarily large prime depths through the real-logarithm cap. No arbitrary intermediate squareowner or fixed-shift squarefree-infinitude assertion.
+
+## Theorem
+
+Fix b≥2 an integer and c≠0 a nonzero signed integer. Fix 0≤λ<1 and γ<4/(3+λ), γ>0. Assume Dirichlet GRH. Then for some κ>0 the number of integer rows X<n≤2X with an actual relation
+
+    b^n+c = p^e H,       p prime, e≥2, H≥1, H≤(2X)^γ,
+
+and some integer m dividing e with 2≤m≤(log X)^λ is O_{b,c,λ,γ}(X^(1−κ)). For λ=0 this literal list is empty; the argument also applies to any fixed finite menu of m by taking arbitrarily small positive λ.
+
+In particular take any λ>1/2 and γ<4/(3+λ). The weighted real logarithm bound gives e=O_{b,c,γ}(log X loglog X), so every composite e has a prime divisor at most √e≤(log X)^λ for large X. Outside a set of power-saving size all such actual near-maximal prime-power owners have prime depth e>(log X)^λ. Thus any prescribed γ<8/7 admits a λ>1/2 for which every composite depth in this complementary-cofactor range is excluded on density-one integer and relative-density-one prime rows. Prime depths larger than the cutoff are not ruled out.
+
+## 1. A uniform genuinely smooth period palette with moving m
+
+Take A satisfying 1+λ<A<2, close enough to 2 that
+
+    γ(1+(λ+1)/A)/2 < 1.                                    (1)
+
+This is possible by the assumed γ bound. Set Q=(log X)^A and choose fixed θ with 1/2<θ<1/A. For every m in the theorem put M=lcm(2,m), so M≤2(log X)^λ. We need a palette P_m of primes q∼Q with q≡1 mod M, (q−1)/M all of whose prime factors are ≤Q^θ, and cardinal
+
+    t_m ≫ Q/(φ(M)log Q) ≥ (log X)^(A−λ−o(1)),             (2)
+
+with a uniform constant. This follows from the uniform medium-prime argument, specialized to rational prime arithmetic progressions. Write μ=log M/log Q; thus 0≤μ≤λ/A+o(1). Choose ε>0 fixed so small that 2ε<θ−1/2, and set
+    β0=1−μ−θ+ε,   β1=1−μ−θ+2ε.
+Uniformly, β0 is bounded below by a positive constant since μ+θ<(λ+1)/A+o(1)<1; β1<θ and β1<1/2−μ by a fixed margin. For each prime ℓ∈(Q^β0,Q^β1] not dividing M, count primes q∼Q with q≡1 mod Mℓ.
+
+The standard Dirichlet-GRH PNT in arithmetic progressions gives the prime count with main term [Li(2Q)−Li(Q)]/φ(Mℓ) and error O(√Q log^O(1)(QMℓ)) uniformly in reduced progressions and their moduli here. Summing over ℓ, the main term is
+
+    (c_β+o(1)) Q/(φ(M) log Q),    c_β = log(β1/β0)>0,
+
+uniformly bounded below; the O(1) prime divisors of M in the interval have negligible omitted reciprocal sum. The total error O(Q^(1/2+β1) log^O(1)Q) is negligible relative to Q/(φ(M)log Q) because β1<1/2−μ with a fixed gap. Each q is counted at most O(1) times, since its predecessor cannot have more than O(1/β0) prime factors of size ≥Q^β0. The product Mℓ divides q−1, with (q−1)/(Mℓ)≤2Q^(θ−ε), and ℓ itself<Q^θ. This proves (2) with the stated residual smoothness and no reliance on moving-modulus versions of a fixed-modulus smooth shifted-prime theorem.
+
+Omit primes dividing fixed bc (when needed). Let L_m be the least common multiple of q−1 over this palette. Because q−1=M k_q with all prime factors of k_q≤Q^θ and k_q≤2Q, prime-power support gives
+
+    log L_m ≤ log M + Σ_(ℓ≤Q^θ prime) floor(log(2Q)/log ℓ) log ℓ
+            ≪ log M+Q^θ=o(log X)
+
+uniformly in m. The exponent may thus be frozen in only X^o(1) classes. Note that m itself may grow, but it is the common divisor M of all periods; its possible large prime factors do not impose a separate loss for each palette prime.
+
+## 2. Actual owners have large roots and very few palette zeros
+
+The direct weighted real-logarithm theorem (proofs/shifted-power-variable-depth-direct-real-logarithm.md; fixed b,c, leading coefficient a=1) implies
+
+    e ≪ (1+log H)[1+log(1+min(log p,log H))]
+      ≪_{b,c,γ} log X loglog X
+
+on every actual relation in the theorem. Consequently
+
+    log p = [log(b^n+c)−log H]/e ≫ X/(log X loglog X),
+
+and p>2Q for every sufficiently large X. At each q∈P_m, choose a nontrivial character χ_q modulo q of exact order m (possible since m|q−1; any nontrivial character modulo the prime q is primitive). If q divides the row value, it must divide H since q≠p. There are at most log H/log Q=O(log X/loglog X) such distinct palette factors. This is o(t_m) by A−λ>1 in (2). In all remaining cases
+
+    χ_q(H)=χ_q(b^n+c),
+
+since χ_q(p^e)=1 when m|e. Within any exponent class modulo L_m, the values b^n+c modulo palette primes are exactly frozen (q∤b), as is the set of zero primes. Thus if the class has candidates at all, discard its common zero primes and retain at least t_m/2 fixed primes. Every distinct actual H in the class satisfies all their identical nonzero character conditions. It is not necessary for H to be m-free.
+
+## 3. Multiplicative large sieve, independent of growing character order
+
+Let B=ceil((2X)^γ) and D=√B. Put k=floor(log D/log(2Q)). For large X this is (γ/2+o(1))log X/log Q and is o(t_m), uniformly. For each subset of k distinct retained primes, form d=product q≤D, with character χ_d=product χ_q under CRT. Because every χ_q is primitive, this is primitive modulo d; distinct subsets give distinct moduli/characters. Thus there are
+
+    G≥binom(floor(t_m/2),k)
+
+such characters. Over the set S of distinct literal positive H≤B in a frozen class, every sum Σ_(H∈S) χ_d(H) has absolute value |S| by the common nonzero values. Apply the classical multiplicative large sieve in its ordinary rational Dirichlet-character form:
+
+    Σ_(d≤D) [d/φ(d)] Σ_(χ primitive mod d)
+       |Σ_(h≤B) a_h χ(h)|² ≪ (B+D²) Σ_(h≤B)|a_h|².
+
+Take a_h=1_S(h). Each d/φ(d)≥1. This yields G|S|²≪B|S|, i.e. |S|≪B/G. There is no parameter in this estimate depending on m or the class number of a cyclotomic field.
+
+Using (2), the binomial lower bound log G≥k(log(t_m/2)−log k) gives
+
+    log G ≥ (γ/2)(1−(λ+1)/A−o(1))log X.
+
+Hence each class contributes no more than
+
+    X^[γ(1+(λ+1)/A)/2+o(1)]
+
+distinct actual H. By (1) this is a power saving. The number of exponent classes is X^o(1), uniformly, and the number of allowed m is polylogarithmic.
+
+## 4. Uniform actual physical row multiplicity, without a fixed-m S-unit constant
+
+For a fixed m≥2 and positive H, consider actual rows b^n+c=H z^m, z≥1 integral (here z=p^(e/m)). Uniformly for large n,
+
+    |z−H^(−1/m)b^(n/m)| ≪_{b,c} H^(−1/m)b^(−(1−1/m)n).
+
+This follows from the mean-value bound for (1+c b^(−n))^(1/m) near 1, with derivative bounded uniformly for m≥2. Suppose n_2>n_1 are congruent modulo m, with both in a subinterval where n_2≤(3/2)n_1. Then t=(n_2−n_1)/m is a positive integer, and the two estimates give
+
+    |z_2−b^t z_1| ≪_{b,c} b^(n_2/m−n_1) ≤ b^(−n_1/4)·O_{b,c}(1)<1.
+
+The left side is an integer. Therefore z_2=b^t z_1, which implies b^(n_2)+c=b^(mt)(b^(n_1)+c)=b^(n_2)+b^(mt)c, impossible since c≠0. Split X<n≤2X into two intervals with endpoint ratio at most 3/2. For each of the m residue classes at most one row occurs in each. Thus the actual row multiplicity at each fixed (H,m) is at most 2m, uniformly in H and all growing m, with no additional analytic input.
+
+Multiply the preceding distinct-H count by 2m≤polylog X, sum over L_m frozen classes and all m≤(log X)^λ. The exponent remains strictly less than 1 by (1), proving the theorem.
+
+## Scope
+
+The real-logarithm bound caps e, and the new argument quantitatively eliminates all its small divisors up through any fixed power λ<1 of log X, for the stated γ tradeoff. In particular the elementary composite-e argument gives the advertised residual of prime depths larger than the cutoff when γ<8/7. This is conditional on Dirichlet GRH; it neither controls prime depths above that cutoff nor the complementary cofactors beyond the polynomial interval. Arbitrary depth-two owners with very large complement remain. The fixed-shift squarefree-infinitude questions are open.
+
+## 5. All prime-power depths at a fixed strictly superlinear complement bound
+
+There exists an absolute γ₀>1 such that, for every fixed b,c and every fixed 0<γ<γ₀, the number of rows X<n≤2X with any actual relation b^n+c=p^e H, e≥2 prime-power depth, H≤(2X)^γ, is O_{b,c,γ}(X^(1−κ)) for some κ>0, under Dirichlet GRH. Unlike the first theorem, this requires no bounded divisor of e and excludes even prime depths in this complement range.
+
+We change only the palette construction. Write L=log X, W=log L. By the effective weighted real-logarithm bound, the actual depth e satisfies e≤C L W for a fixed C depending on b,c,γ. It suffices to build palettes for **all** m≤C L W; take m=e in the final argument. Put M=lcm(2,m) so M≤2C L W. Choose a sufficiently small fixed absolute ε>0 (determined by the absolute upper-sieve constant below), and set
+
+    Q=M L^(1+ε),      Y=L/W².
+
+We claim uniformly that a positive proportion of primes q∼Q, q≡1 mod M have P⁺((q−1)/M)≤Y. Under Dirichlet GRH the full progression has cardinal (1+o(1))Q/(φ(M)log Q). Indeed its error O(√Q log^O(1)(QM)) relative to this main is at most L^(−ε/2) times a fixed power of W, since M≤2C L W. In particular the full cardinal is ≫ L^(1+ε)/W.
+
+If the quotient has a prime ℓ>Y, write q=Mkℓ+1, where 1≤k≤2Q/(MY)=2L^ε W². We use the classical uniform two-prime upper sieve, for example Banks, Harcharras and Shparlinski, “Smooth values of shifted primes in arithmetic progressions”, Michigan Math. J. 52 (2004), Lemma 6:
+https://projecteuclid.org/journals/michigan-mathematical-journal/volume-52/issue-3/Smooth-values-of-shifted-primes-in-arithmetic-progressions/10.1307/mmj/1100623415.pdf
+Take trivial progression, multiplier Mk (even), shift 1, and prime variable ℓ≤2Q/(Mk). The bound, with its absolute singular-factor constant absorbed, is
+
+    #{ℓ≤2Q/(Mk): ℓ and Mkℓ+1 prime}
+        ≪ Q/[φ(Mk) log²(2Q/(Mk))].
+
+For completeness the usual singular factor ∏_{p|Mk,p>2}(p−1)/(p−2) is O(Mk/φ(Mk)), since the ratio is a convergent product ∏_{p>2}(1+1/[p(p−2)]). The restriction ℓ>Y implies 2Q/(Mk)≥Y and hence log(2Q/(Mk))≥(1−o(1))W uniformly. Summing over k gives the removed fraction relative to Q/(φ(M)log Q) at most
+
+    C_1 [log Q/W²] Σ_(k≤2L^ε W²) φ(M)/φ(Mk)
+        ≪ [log Q/W²] log(2L^ε W²)
+        ≤ C_2 ε+o(1),
+
+where C_1,C_2 are absolute constants (restrict ε<1), since φ(M)/φ(Mk)≤1/φ(k), Σ_{k≤Z}1/φ(k)≪log(2Z), and log Q≤(2+ε+o(1))W. The latter harmonic inequality follows directly from k/φ(k)=Σ_{d|k} μ²(d)/φ(d). Choose ε>0 so small that this upper bound is less than 1/2 eventually. This proves the claim. The absolute ε is independent of b,c,γ and the range constant C, which affects only sufficiently large thresholds.
+
+The resulting palette has
+
+    t_m ≫ L^(1+ε)/W
+
+uniformly in m. Its period has logarithm o(L): every q−1=M k_q with k_q≤2L^(1+ε) and P⁺(k_q)≤Y, so
+
+    log lcm(q−1) ≤ log M + π(Y) log(2L^(1+ε)) ≪ W+Y = o(L).
+
+The roots p under the actual hypothesis are much larger than 2Q by the real-logarithm depth bound, so the zero-prime count remains O(L/W)=o(t_m). Apply exactly the primitive character products and congruence freeze of §§2–3, with any m in the new range, k=floor(log B/(2log(2Q))) and B=ceil((2X)^γ). In particular
+
+    k ≥ (γ/[2(2+ε+o(1))]) L/W,
+    log(t_m/2)−log k ≥ (ε−o(1))W,
+
+so log G≥(γ ε/[2(2+ε)]−o(1))L. The multiplicative large sieve gives the distinct-H exponent
+
+    γ [1−ε/(2(2+ε))]+o(1).
+
+Define γ₀=1/[1−ε/(2(2+ε))]=(4+2ε)/(4+ε)>1. For γ<γ₀ the exponent is strictly below 1. The freeze has X^o(1) classes, the row multiplicity from §4 is at most 2m, and there are O(L W) allowed m. All these costs are subpowers. Summing and choosing m=e proves the all-depth theorem.
+
+This argument deliberately uses a small absolute ε from the uniform two-prime sieve; no optimized numerical value of γ₀ is claimed. Its utility is that the complement bound is a fixed power strictly greater than n for **every** genuine prime-power depth, including all large prime depths, with a power-saving exceptional count. The first theorem can give larger γ for the smaller divisor sector. The remaining large complementary factors at depth two and other intermediate heights are not excluded.
