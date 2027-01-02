@@ -102,3 +102,55 @@ This works every k>=1 and every actual depth h>=1, with trivial factors omitted.
 ## Scope
 
 All statements are forced by the literal arithmetic of an actual exterior prime of n!+c. The genus invariant factors are exact only within the specified finite rational radical extensions; (4) is a lower bound by a concrete unramified quotient of the class group, which may have other unrelated directions. The result applies regardless of prime height and does not imply that square owners occur rarely or that any fixed shift is infinitely often squarefree.
+
+
+---
+
+## Addendum: All-level source-prime Frobenius in marked literal factorial genus fields
+
+2 January 2027. Exact all-level source-Frobenius extension of the radical genus theorem above. It determines the largest marked rational-genus quotient in which EVERY prime above every literal factorial prime splits. In higher wild levels the source-split rank can drop to zero even while the full marked genus grows. This is exact capacity accounting, not owner rarity.
+
+Use the all-level notation: fixed c≠0, p>n actual exterior prime of n!+c, U=−n!/c, h=v_p(n!+c). For fixed k≥1 set A_k=Z/p^k, V=A_k^(Qset) where Qset is all rational primes q≤n, a_q=v_q(U)∈{1,...,p−1}, M multiquadratic split at p, C=Mζ_(p^k), B=C(U^(1/p^k)), K=C((Uζ_(p^k))^(1/p^k)), F=C(q^(1/p^k):q≤n). Let F0 be the field of the kernel of λ:V→A_k with
+
+    λ(e)=Σ_q e_q log(q^(p−1))/p modp^k.
+
+The main theorem gives maximal unramified F0K/K, group dual to kerλ. The untwisted maximal unramified extension within F/B is F0B/B, with explicit invariant factors. We now impose actual source splitting at all q≤n, at every place.
+
+For each q≤n define f_{q,0}=ord_p(q) and the integer
+
+    d_q=v_p(q^(f_{q,0})−1)≥1,
+    ρ_q=min(k,max(0,d_q−k)).
+
+Then the largest subextension of F0K/K in which every place over every q≤n splits completely has exact group
+
+    ∏_(q≤n prime) C_(p^(ρ_q)).                                      (1)
+
+In particular at k=1 it has rank equal to the number of Wieferich bases among the small primes (d_q≥2), recovering the earlier exact formula. At any k greater than max_q d_q it is trivial. The untwisted rational-genus extension F0B/B is already split at every such place for every k. These statements concern the specified rational genus fields, not all unramified extensions of K or B.
+
+## 1. Local rational units and q-root absorption
+
+For every q≤n<p and every place of M over q, residue degree f_M≤2 because M/Q is multiquadratic. Hence p does not divide q^(f_M)−1 (both q−1 and q+1 are below p for n large; q=p−1 impossible for primes q and large odd p). The residue-unit and principal-unit groups are p^k-divisible at q, the latter by Hensel because q≠p. Thus every rational q-adic unit is a p^kth power in M_q, and hence in C. In particular all generators r≠q of F are trivial locally at q. As a_q is a p-unit, U=q^a_q times a p^kth-power unit, giving B/C the full q-radical local extension of degree p^k. Every source place therefore splits in F/B and in its subextension F0B/B.
+
+In the marked local K, the q class in K_v^×/(K_v^×)^(p^k) is equal to the class of ζ_(p^k)^(−a_q^(-1)): their relation is imposed by a p^kroot of Uζ_(p^k), and the rational unit part of U has a p^kroot already in C. The marked extension over C_v is totally ramified degree p^k at q since the radicand has valuation e(C/Q) a_q prime to p. Consequently its residue field is unchanged.
+
+## 2. Exact marked source Frobenius functional
+
+Let f_q be the residue degree of C/Q at q. Since C is a compositum of M and the cyclotomic field unramified at q, f_q=lcm(f_M,ord_(p^k)(q)); in particular v_p f_q=max(0,k−d_q) by elementary lifting of the order modulo powers of p. By LTE,
+
+    v_p(q^(f_q)−1)=max(k,d_q).
+
+Let ω_q=(q^(f_q)−1)/p^k modp^k, so its truncated p-adic valuation in A_k is ρ_q. Arithmetic Frobenius in an unramified extension of K_v acts on ζ_(p^(2k)) by q^(f_q)th power, so its μ_(p^k)-multiplier exponent is ω_q. By the local q class relation from Section 1, its action on q^(1/p^k) has exponent −a_q^(-1) ω_q. Other rational prime roots are already present. Consequently on every global kerλ radicand with exponent vector e, the Frobenius at a place of K above q in F0K/K is the exact functional
+
+    Frob_q(e)=−a_q^(-1) ω_q e_q modp^k.
+
+All these extensions unramified at q by the general theorem. The formula does not depend on root choices because changing roots multiplies by μ_(p^k) already in the base. Each f_q is common across q-places because C/Q Galois; the computation uses the globally chosen root of unity.
+
+## 3. Source splitting annihilator
+
+A Kummer subfield of F0K/K splits at every q-place if and only if its corresponding submodule of kerλ is killed by every source Frobenius functional. The largest such submodule is
+
+    W={e∈kerλ: ω_q e_q=0 in A_k for every q≤n}.
+
+The individual coordinate constraints mean e_q∈p^(k−ρ_q) A_k, of order p^(ρ_q). They AUTOMATICALLY imply e∈kerλ. Indeed the truncated valuation of λ(q)=log(q^(p−1))/p is min(k,d_q−1). If d_q≤k then ρ_q=0, hence e_q=0. If k<d_q<2k then v_p e_q≥2k−d_q, so v_p(λ(q)e_q)≥(d_q−1)+(2k−d_q)=2k−1≥k. If d_q≥2k then λ(q)=0 modulo p^k outright. Therefore W is precisely the unrestricted direct product of those coordinate submodules, and duality yields (1).
+
+For k=1 the earlier arithmetic normalized Frobenii and their single relation in the nonzero λ branch follow by reducing the formula. For general k, (1) shows that almost the entire explicit rational genus contribution may disappear under prescribed splitting of the literal source primes, depending on the small-prime Fermat depths d_q. By contrast the tame ramification absorption by the untwisted B already gives actual source splitting. The CM anti-ray construction may provide other independently S-split extensions, but cannot treat the full marked genus as source-split. This exact distinction is compatible with actual square depth and gives no contradiction to it.
