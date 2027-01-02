@@ -184,3 +184,69 @@ Hence by (3),
 The fixed coefficient 4γ/log2 is strictly smaller than 1/(2log2). Choose B between them and invoke (1). PNT implies relative-density-zero of the excluded prime ranks. This proves (2).
 
 The theorem is still confined to actual p=1+r2^a and a in its near-maximal high-height sector, even at depth≥2. It gives an explicit growing additive height deficit instead of a qualitative diagonal. It does not treat general coindices or prove fixed-shift squarefree infinitude.
+
+
+---
+
+# Uniform Vinogradov–Korobov strengthening of the pure-dyadic coindex height deficit
+
+2 January 2027. AI-assisted refinement. This replaces the classical variable-order estimate in the preceding exact growing logarithmic gap note by a genuinely uniform Vinogradov–Korobov bilinear estimate. It improves the logarithmic-order gap to almost a three-halves power of the logarithm. The genuine squareowner equation and marker reduction remain unchanged. No generic high-coindex Wieferich rarity or fixed-shift squarefree infinitude claim.
+
+Fix C≥1 integral, c a signed nonzero integer, κ>0, ε>0, and B>0. For odd integers r∈[X,2X] and actual prime square owners
+    n=Cr, p=1+r 2^a, p²|2^n+c≠0, a≥κ sqrt(X log X),
+let j=floor(n/a), u=n−ja and t=[c r^j+(−1)^j2^u(1−jp)]/p² ∈ Z, the same exact marker as in the preceding proof. Put L=log X, A=sqrt(X L), W=L^(1/2)/(log L)^(1/2+ε), Z=exp(B L W). Then for EVERY fixed M>0,
+    #{r with such an actual owner and |t|≤Z} ≪_(C,c,κ,ε,B,M) X/L^M.       (1)
+
+**Explicit consequence.** On all but a relative-density-zero set of prime ranks r in each dyad, for every fixed γ>0 (the excluded set may depend on γ),
+    a < sqrt(Cr log₂r/2) − γ (log r)^(3/2)/(loglog r)^(1/2+ε)            (2)
+for every such actual squareowner of pure-dyadic coindex shape. The exceptional count on each dyad is O(X/L^M) for every fixed M. Log without subscript is natural. This gives a qualitatively wider deficit than the earlier log r·loglog r bound.
+
+## 1. Exact marker and pair inventory
+
+The exact marker argument is in the preceding section. Briefly n>2a, 2≤j<r, t is integral by r2^a=p−1 and the binomial expansion mod p², and its numerator mod r is (−1)^j 2^u(1−j)≠0, so t≠0. The error |t−c r^j/p²|≪1/a implies a≍A, j≍X/A. With z=|t|≥1 and F(r)=|c|r^(j−2)2^(−2a), replacing p by r2^a leads to
+    |F(r)−z|≪1/A,   2a=(j−2)log₂r+log₂|c|−log₂z+O(1/(Az)).          (3)
+Uniformity holds even with the larger Z because log Z=B L W=o(A), so the replacement's absolute error O(Z·2^-a/r)=o(1/A). The resulting identity
+    g_j(r)=Cr−[j(j−2)/2]log₂r
+          =(j/2)(log₂|c|−log₂z)+u+O(j/(Az))
+implies g_j(r)=O(AW) as j≍X/A, log z≤B L W and u<a≪A. Its derivative C+O(1/L) is bounded away from zero. For fixed j, all eligible r lie in an interval of length O(AW), hence (j−2)log₂r/2 varies by O(W); log₂z by O(LW), so there are O(LW) choices of integer a. The number of j is O(X/A). Total eligible (j,a) pairs is therefore O(AW) since A²=XL. The small z≤X^(1/8) sector is unchanged: fixed j,z places r in length O(A), a in O(1) choices, and fixed j,z,a places r in O(1/z) length by (3) and F'/F≍1/A. Thus total O(X^(5/8)/sqrt L), negligible.
+
+For the remaining sector, fix an eligible pair (j,a) and the interval
+    I=[X,2X]∩[ja/C,(j+1)a/C)∩{ r:X^(1/8)/2≤F(r)≤2Z }.
+This is length O(A), and F varies by at most a fixed multiplicative constant throughout I since F'/F=(j−2)/r≍1/A. We must count its integers with ||F(r)||≪1/A.
+
+## 2. Named uniform bilinear input
+
+Use Terence Tao's explicit proof of the classical Vinogradov estimate (not a fixed-order modern derivative theorem with unknown constants): '254A, Notes 5: Bounding exponential sums and the zeta function', 7 Feb 2015, https://terrytao.wordpress.com/2015/02/07/254a-notes-5-bounding-exponential-sums-and-the-zeta-function/ , Theorem 11, equations (9)−(10). The theorem and proof, including the classical uniform VMVT Theorem 13, were inspected. For any fixed 0<c0<1, sufficiently large d, integer m≥1, and real coefficients α_1,...,α_d satisfying
+    m^{−(2−c0)l} ≤ |α_l| ≤ m^{−c0 l}
+for at least c0 d indices 1≤l≤d, it gives
+    |m^−2 Σ_(1≤b,c≤m) e(Σ_(l≤d) α_l b^l c^l)| ≪_(c0) m^{−c1/d²},
+with c1>0 depending only on c0. The constants are uniform in d and m; in its proof m<exp(C d²) is handled trivially, while larger m uses the classical explicit-constant Vinogradov mean-value estimate. We cite this specific bilinear theorem and reproduce its shift-and-Taylor reduction here. No assumption on derivative bounds past the degree of our polynomial F is needed.
+
+## 3. Uniform oscillation on each pair
+
+Fix any P>0 and frequency cutoff H=floor(L^(P+2)), and let h∈[1,H]. For any r0∈I define T=hF(r0), k=ceil(log T/log A). Then T>1 and k≤(2B+o(1))W+O_P(1). Uniformly over I, hF is within a constant factor of T. For bounded k (below a sufficiently large fixed absolute threshold k0), apply the classical derivative estimate of the preceding proof with derivative order floor(log T/log(r0/j))+2. This derivative order is bounded, chosen so λ∈[cA^-2, C A^-1], and when order two its lower bound improves to c A^(-2+1/8), since F≥X^(1/8)/2. The prior short-interval handling and relative saving yield |Σ_I e(hF)|≪_P A/L^(P+3). Independently of the bound k0, this is exactly the bounded-order subcase already peer checked.
+
+For k≥k0 let m=floor(A^(1/4)), d=3k. If I is too short to contain an interior further than m² from its right endpoint, the trivial length O(m²+1) gives the required bound. Otherwise average shifts r→r+bc, 1≤b,c≤m. For each shift the interval loses at most O(m²+1) boundary integers. Thus
+    Σ_(r∈I∩Z) e(hF(r))
+      = Σ_(r∈I∩Z, r≤sup I−m²−1) m^−2 Σ_(b,c≤m) e(hF(r+bc)) + O(m²+1).
+Endpoint rounding costs at most a constant. Taylor expand the inner phase about r:
+    hF(r+bc)=hF(r)+Σ_(l=1)^d α_l b^l c^l + O(A^-1),
+    α_l=hF(r) (j−2)(j−3)...(j−l−1)/(l! r^l).
+The polynomial F has degree j−2≫k; all indicated derivatives are valid. For the remainder, all intermediate arguments lie in I; hF≤C A^k and j/r≪1/A give error bounded by C A^k(C'/A)^(3k+1) (m²)^(3k+1), ignoring the factorial denominator only enlarges it. Since m²≤A^1/2, this is A^(-k/2-1/2+o(k)), at most A^-1 for large X and fixed k0≥4.
+
+The logarithmic size of coefficients over 1≤l≤3k is
+    log_A|α_l| = log_A(T) − l + O((1+l log(2l))/log A).
+Indeed the falling product is j^l(1+O(l²/j)) uniformly; j/r≍1/A; l! has log O(l log(2l)); and hF(r)/T has bounded ratio. Since k=O(W)≪sqrt L, its error is o(1) uniformly over these indices. Also k−1<log_A T≤k. For every integer l in [1.5k,1.6k], the exponent is between −.6k−1−o(1) and −.5k+o(1). Put c0=.01. As log_A m=1/4+o(1), these coefficients lie between m^(-(2−c0)l) and m^(-c0 l) when k0 is sufficiently large. There are ≥.09k≥.01d such indices. The uniform bilinear theorem thus gives
+    |Σ_(r∈I∩Z) e(hF(r))| ≪ A exp(−c log A/k²)+A^(1/2)+1 .
+The O(A^-1) phase remainder contributes O(1) in this sum. There is no unverified dependence on k in this estimate. Since k≪_(B)W, we have log A/k² ≫_(B) (log L)^(1+2ε), which dominates P log L for all fixed P. Therefore the oscillation bound ≪_P A/L^(P+3) holds uniformly over all h≤H and all eligible pairs, both bounded and growing k branches.
+
+Erdős–Turán for the two wraparound intervals ||F(r)||≪1/A gives O(A/L^(P+1)) candidates per pair (harmless constant N/A, discrepancy cutoff H, and weighted oscillatory sum; N≤C A). Multiply by O(AW) pairs, producing O(X W/L^P); choose P>M+2. Include the negligible small-z sector to prove (1).
+
+## 4. Height deficit
+
+The existing exact pointwise marker inequality gives a≤A0+O(1) for A0(r)=sqrt(Cr log₂r/2). Suppose instead of (2) that a≥A0−γ G(r), where G(r)=(log r)^(3/2)/(loglog r)^(1/2+ε). Here G=o(A0) even for fixed γ arbitrarily large. By j≤Cr/a,
+    log₂(F/|c|)=(j−2)log₂r−2a
+                  ≤2(A0²−a²)/a≤(4γ+o(1))G(r),
+uniformly on r∈[X,2X]. Then log|t|≤(4γ log 2+o(1))G(r), by (3). Since G(r)/G(X)→1 uniformly, choose fixed B>4γ log2. This lies in the cutoff Z=exp(BG(X)) covered in (1), which excludes the claimed height profile with arbitrary power-of-log saving. The same bound covers genuine higher square depth since p²|value is all the proof uses.
+
+The only new analytic mechanism beyond the previous marker proof is uniform bilinear Vinogradov–Korobov saving for a growing Taylor degree. It is a strict order improvement but remains confined to the actual p=1+r2^a shape and a near its existing maximal-height corridor. No claim on general residual coindices or fixed-shift closure.
