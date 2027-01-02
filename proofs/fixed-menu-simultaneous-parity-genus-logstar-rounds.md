@@ -72,3 +72,19 @@ The constants are uniform over this finite menu.
 After k stages, exactly k allocations have occurred, so ∑_i k_i(k)=k. For each label with nonzero allocation, let j_i<k be the last stage at which it was chosen. Its count at time k is k_i(j_i)+1, to which (4) applies if j_i is sufficiently large, and finitely many early allocations contribute only a fixed constant. Thus uniformly for all labels
     k_i(k) ≤ [β log(1+4C)/log4] k+O(log(k+2)).
 Summing over i gives k≤[r β log(1+4C)/log4]k+O_menu(log(k+2)), impossible as k→∞ by the choice of C. This contradiction proves (2). The construction never needed the polynomial small-kernel upper bound for the nondeficient labels; Euler exceptions were removed only in the actual deficient-label conductor range.
+
+## 5. Sharper sorted-coordinate growth potential
+
+Retain its notation for a menu of r fixed shifted powers, and use precisely the local progression/deficient-row argument of §4. Let a=4C, where the scale parameter C>1 can be fixed arbitrarily close to one. For each label i write B_i=log P_i for its selected parity-prime product. With A=log M≤A0+2ΣB_i, selecting a fresh prime from a deficient label gives
+    B_i'≤ 2C A+O(log(A+2))≤ a ΣB_i+O(log(ΣB_i+2)+1).
+Other coordinates are unchanged (the global P|M invariant stays valid). Fix any a'>a, absorb the additive error into (a'−a)ΣB_i+O(1), and replace each B_i by the positive coordinate x_i=B_i+L for a sufficiently large fixed L, so x_i'≤a'Σx_i, with other coordinates unchanged. Here all constants depend only on the fixed menu, deficiency parameters and initial state.
+
+Sort x_1≤...≤x_r. Whatever coordinate is replaced, the new sorted vector is bounded coordinatewise by
+    G(x)=(x_2,...,x_r,a' Σ_i x_i).
+Indeed removing the smallest coordinate gives the largest sorted r−1 remaining coordinates; the new coordinate is at most a'Σx_i≥max x_i. The map G is monotone on the positive cone and has positive exact eigenvector (1,ρ,...,ρ^(r−1)), with ρ>1 the unique positive root of
+    ρ^r = a' (1+ρ+...+ρ^(r−1)).
+Existence/uniqueness follows after dividing by ρ^r, as the right side is strictly decreasing from infinity to zero. Initial sorted x is bounded by a fixed multiple of that eigenvector. Induction therefore gives A_k≪ρ^k under the deficient label construction.
+
+At each label's last selection, the genus lower estimate and its deficiency upper estimate at that actual nonexceptional row m (from the exact same GS/CRT count as published §4) give k_i log4≤β loglog m+O(log_3 m+1), where k_i now counts selected primes after the increment (absorb log4). The bound A_k≪ρ^k and m≍M_j^C for j≤k yield k_i≤β k logρ/log4+O(log(k+2)). Summing r inequalities contradicts Σ k_i=k as k→∞ if β< log4/(r logρ). Choose C>1 close to 1 then a'>4C close to 4; continuity of unique positive root gives allowable
+    β < log4/(r log ρ_r),  ρ_r^r=4(1+ρ_r+...+ρ_r^(r−1)).
+For r=1 ρ_1=4 (the exact single-shift logarithmic exponent); for r=2 ρ_2=2+2√2≈4.828, yielding β<0.4402 rather than log4/(2log5)≈0.4307. Every finite r has ρ_r<5. The actual CRT and GS inputs are unchanged. No new squarefree conclusion.
